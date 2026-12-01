@@ -5,6 +5,7 @@ buildscript {
     dependencies {
         classpath("org.ow2.asm:asm:9.10.1")
         classpath("org.ow2.asm:asm-commons:9.10.1")
+        classpath("org.ow2.asm:asm-tree:9.10.1")
     }
 }
 
@@ -581,6 +582,18 @@ def patchRegistrateRegistryEntry = { File registrateJar ->
 
                 if (entry.name.endsWith(".class")) {
                     def reader = new org.objectweb.asm.ClassReader(bytes)
+                    boolean registryKeyAlreadySet = false
+                    if (entry.name in ["com/tterrag/registrate/builders/BlockBuilder.class",
+                                       "com/tterrag/registrate/builders/ItemBuilder.class"]) {
+                        def builderClass = new org.objectweb.asm.tree.ClassNode()
+                        reader.accept(builderClass, org.objectweb.asm.ClassReader.SKIP_DEBUG | org.objectweb.asm.ClassReader.SKIP_FRAMES)
+                        registryKeyAlreadySet = builderClass.methods.any { method ->
+                            method.name == "createEntry" && method.instructions.any { instruction ->
+                                instruction instanceof org.objectweb.asm.tree.MethodInsnNode && instruction.name == "setId"
+                                    && instruction.desc.startsWith("(Lnet/minecraft/resources/ResourceKey;)")
+                            }
+                        }
+                    }
                     def writer = new org.objectweb.asm.ClassWriter(reader, org.objectweb.asm.ClassWriter.COMPUTE_MAXS)
                     def visitor = new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, writer) {
                         @Override
@@ -688,7 +701,7 @@ def patchRegistrateRegistryEntry = { File registrateJar ->
                                         if (entry.name == "com/tterrag/registrate/builders/BlockBuilder.class"
                                                 && name == "createEntry"
                                                 && descriptor == "()Lnet/minecraft/world/level/block/Block;"
-                                                && localOneStores == 2) {
+                                                && localOneStores == 2 && !registryKeyAlreadySet) {
                                             patched = true
                                             emitRegistryKey("BLOCK",
                                                     "net/minecraft/world/level/block/state/BlockBehaviour\$Properties",
@@ -697,7 +710,7 @@ def patchRegistrateRegistryEntry = { File registrateJar ->
                                         if (entry.name == "com/tterrag/registrate/builders/ItemBuilder.class"
                                                 && name == "createEntry"
                                                 && descriptor == "()Lnet/minecraft/world/item/Item;"
-                                                && localOneStores == 2) {
+                                                && localOneStores == 2 && !registryKeyAlreadySet) {
                                             patched = true
                                             emitRegistryKey("ITEM",
                                                     "net/minecraft/world/item/Item\$Properties",
