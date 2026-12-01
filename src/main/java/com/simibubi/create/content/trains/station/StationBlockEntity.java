@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.station;
 
+import net.minecraft.util.Prediction;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -501,7 +502,7 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
 		if (sender != null && sender.getMainHandItem()
 			.isEmpty()) {
 			sender.getInventory()
-				.placeItemBackInInventory(schedule);
+				.placeItemBackInInventory(schedule, Prediction.SERVER_ONLY);
 			return;
 		}
 

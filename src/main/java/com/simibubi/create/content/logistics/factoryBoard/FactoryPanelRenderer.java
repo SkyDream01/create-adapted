@@ -184,9 +184,9 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 	private static void pushPanelTransform(PoseStack ms, BlockState state, PanelSlot slot) {
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getYRot(state)));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getXRot(state) + 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getYRot(state)));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(Mth.RAD_TO_DEG * FactoryPanelBlock.getXRot(state) + 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(slot.xOffset * .5, 0, slot.yOffset * .5);
 	}
@@ -202,13 +202,13 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(behaviour.slot.xOffset * .5, 0, behaviour.slot.yOffset * .5);
 		ms.translate(.25f, 2.05f / 16f, .25f);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
 		FlatGuiItemRenderer.submit(filter, ms, collector, light, .24f, 180);
 		ms.popPose();
 	}
@@ -228,9 +228,9 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 		float yRot = Mth.RAD_TO_DEG * FactoryPanelBlock.getYRot(state);
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRot + 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(slot.xOffset * .5, 0, slot.yOffset * .5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(model),
@@ -271,7 +271,7 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 			return cache.computeIfAbsent(direction, side -> wrapped.getQuads(side).stream().map(quad -> {
 				BakedQuad.MaterialInfo material = quad.materialInfo();
 				BakedQuad.MaterialInfo tinted = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-					material.itemRenderType(), 0, material.shade(), material.lightEmission(), material.ambientOcclusion());
+					material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), 0, material.shadeDirectionOverride(), material.lightEmission(), material.ambientOcclusion());
 				return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 					quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), tinted,
 					quad.bakedNormals(), quad.bakedColors());
@@ -302,7 +302,7 @@ public class FactoryPanelRenderer extends SmartBlockEntityRenderer<FactoryPanelB
 			TextureAtlasSprite target = AllSpriteShifts.FACTORY_PANEL_CONNECTIONS.getTarget();
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo shifted = new BakedQuad.MaterialInfo(target, material.layer(),
-				material.itemRenderType(), material.tintIndex(), material.shade(), material.lightEmission(),
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), material.tintIndex(), material.shadeDirectionOverride(), material.lightEmission(),
 				material.ambientOcclusion());
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				remap(quad.packedUV0(), source, target), remap(quad.packedUV1(), source, target),

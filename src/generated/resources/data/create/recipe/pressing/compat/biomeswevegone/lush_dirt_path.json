@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:lush_dirt"
-      ]
-    }
+    "biomeswevegone:lush_dirt"
   ],
   "results": [
     {

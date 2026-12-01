@@ -8,6 +8,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.api.registrate.CreateRegistrateRegistrationCallback;
+import com.simibubi.create.infrastructure.gametest.CreateGameTests;
 import com.simibubi.create.compat.Mods;
 import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
 import com.simibubi.create.compat.curios.Curios;
@@ -89,7 +90,7 @@ public class Create {
 	/**
 	 * <b>Other mods should not use this field!</b> If you are an addon developer, create your own instance of
 	 * {@link CreateRegistrate}.
-	 * </br
+	 * <p>
 	 * If you were using this instance to register a callback listener use {@link CreateRegistrateRegistrationCallback#register} instead.
 	 */
 	private static final CreateRegistrate REGISTRATE = initRegistrate();
@@ -219,6 +220,7 @@ public class Create {
 		CreateExactVersionPayload.register(modEventBus, CreateBuildInfo.VERSION);
 		modEventBus.addListener(EventPriority.HIGHEST, CreateDataGen26::prepareRegistrateData);
 		modEventBus.addListener(RecipeData26::gatherData);
+		CreateGameTests.register(modEventBus);
 		modEventBus.addListener(CreateDataGen26::gatherData);
 		LOGGER.info("{} {} initializing! Commit hash: {}", NAME, CreateBuildInfo.VERSION, CreateBuildInfo.GIT_COMMIT);
 		ModLoadingContext modLoadingContext = ModLoadingContext.get();

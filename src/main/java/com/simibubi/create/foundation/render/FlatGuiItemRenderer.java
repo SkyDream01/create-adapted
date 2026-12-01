@@ -35,7 +35,7 @@ public class FlatGuiItemRenderer {
 		ms.pushPose();
 		ms.translate(0, 0, surfaceOffset);
 		if (zRotationDegrees != 0)
-			ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(zRotationDegrees));
+			ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(zRotationDegrees));
 
 		PoseStack squashed = new PoseStack();
 		squashed.last()

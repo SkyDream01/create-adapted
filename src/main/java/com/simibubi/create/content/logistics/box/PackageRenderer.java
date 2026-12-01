@@ -50,7 +50,7 @@ public class PackageRenderer extends EntityRenderer<PackageEntity, PackageRender
 			return;
 
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(-state.yaw - 90));
+		ms.rotate(Axis.YP.rotationDegrees(-state.yaw - 90));
 		ms.translate(0, .5, 0);
 		ItemStackRenderState itemState = new ItemStackRenderState();
 		Minecraft.getInstance()

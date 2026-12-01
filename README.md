@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/AlexSensey/create-adapted/releases/latest"><img src="https://img.shields.io/github/v/release/AlexSensey/create-adapted?logo=github&label=release&cacheSeconds=60" alt="Latest release"></a>
   <a href="https://github.com/AlexSensey/create-adapted/releases"><img src="https://img.shields.io/github/downloads/AlexSensey/create-adapted/total?logo=github&label=downloads&cacheSeconds=60" alt="GitHub downloads"></a>
-  <img src="https://img.shields.io/badge/Minecraft-26.2-62b47a" alt="Minecraft 26.2">
-  <img src="https://img.shields.io/badge/NeoForge-26.2-orange" alt="NeoForge 26.2">
+  <img src="https://img.shields.io/badge/Minecraft-26.3-62b47a" alt="Minecraft 26.3">
+  <img src="https://img.shields.io/badge/NeoForge-26.3-orange" alt="NeoForge 26.3">
 </p>
 
 # Create: Adapted
@@ -23,9 +23,9 @@ to versions not yet supported by the original project.
 
 ## Compatibility
 
-- NeoForge 26.2.0.57 or newer
-- The supported Minecraft version and required official Create asset version
-  are listed on each release page.
+- NeoForge 26.3.0.118 or newer in the 26.3 series
+- Minecraft 26.3 and Java 25
+- Official Create 6.0.10 for Minecraft 1.21.1 supplies client assets.
 - JEI integration is optional.
 
 Compatibility with every third-party mod is not guaranteed. Mods that
@@ -43,17 +43,14 @@ to older files.
 
 ## Installation
 
-1. Install NeoForge 26.2.0.57 or newer.
+1. Install NeoForge 26.3.0.118 or newer in the 26.3 series.
 2. Download the appropriate Create: Adapted jar from
    [GitHub Releases](https://github.com/AlexSensey/create-adapted/releases/latest)
    or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/create-adapted),
    then put it in the game instance's `mods` folder.
-3. Launch the game once. Create: Adapted will create a `create_original`
-   folder in the game directory.
-4. Download the official Create jar specified in the selected release notes
-   from the [official Create CurseForge page](https://www.curseforge.com/minecraft/mc-mods/create/files/all).
-5. Put the official jar in `<game directory>/create_original/` and restart the
-   game.
+3. Download [official Create 6.0.10 for Minecraft 1.21.1](https://modrinth.com/mod/create/version/6.0.10%2Bmc1.21.1).
+4. Put the official jar in `<game directory>/config/create-adapted/external-assets/`
+   and start the game. Existing `<game directory>/create_original/` folders also work.
 
 Do **not** put the original Create jar in `mods`. Both jars use the
 `create` mod id, so doing that would cause a duplicate-mod conflict.
@@ -82,7 +79,7 @@ See [EXTERNAL_ASSETS.md](EXTERNAL_ASSETS.md) for the complete asset setup.
 
 A dedicated server needs only the Create: Adapted jar in its `mods` folder.
 The official Create asset jar is client-side and is not required on the server.
-Every connecting player must configure their local `create_original` folder.
+Every connecting player must configure external assets on their client.
 
 ## Rendering
 
@@ -91,11 +88,17 @@ contraptions, trains, and animated components.
 
 ## Building
 
-Run:
-
 ```text
 ./gradlew build
+./gradlew runGameTestServer
 ```
+
+The GameTest task launches the packaged JAR and writes its report to
+`build/gameTestServer/create-gametest-report.xml`.
+
+The 26.3 port incorporates code and data changes from the official Create
+development branch through [commit `37ea4afcf`](https://github.com/Creators-of-Create/Create/commit/37ea4afcfe5bf85875d4b0749798a45330070a1f).
+Client artwork comes from the Create 6.0.10 release listed above.
 
 The public jar task contains an asset allowlist. Only the adaptation's JSON
 compatibility layer and original Create: Adapted branding are packaged.

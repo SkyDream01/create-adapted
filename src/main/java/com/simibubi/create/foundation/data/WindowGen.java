@@ -53,7 +53,7 @@ public class WindowGen {
 		return p.isValidSpawn(WindowGen::never)
 			.isRedstoneConductor(WindowGen::never)
 			.isSuffocating(WindowGen::never)
-			.isViewBlocking(WindowGen::never);
+			.isViewBlocking((state, level, pos, bounds) -> false);
 	}
 
 	private static boolean never(BlockState p_235436_0_, BlockGetter p_235436_1_, BlockPos p_235436_2_) {

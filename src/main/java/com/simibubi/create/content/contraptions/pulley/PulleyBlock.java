@@ -102,7 +102,7 @@ public class PulleyBlock extends HorizontalAxisKineticBlock implements IBE<Pulle
 
 		@Override
 		public PushReaction getPistonPushReaction(BlockState state) {
-			return PushReaction.BLOCK;
+			return PushReaction.IMMOVEABLE;
 		}
 
 		public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,

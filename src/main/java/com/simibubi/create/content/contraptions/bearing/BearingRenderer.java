@@ -84,7 +84,7 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 		Axis axis = shaftSide.getAxis();
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
+		ms.rotate(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
 		rotateHalfShaftTo(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), shaft, BlockModelRenderState.EMPTY_TINTS,
@@ -101,11 +101,11 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 		float angle = bearingBE.getInterpolatedAngle(partialTicks - 1) / 180f * (float) Math.PI;
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(facing.getAxis(), angle));
+		ms.rotate(rotation(facing.getAxis(), angle));
 		if (facing.getAxis()
 			.isHorizontal())
-			ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing.getOpposite())));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90 - AngleHelper.verticalAngle(facing)));
+			ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing.getOpposite())));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90 - AngleHelper.verticalAngle(facing)));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), top, BlockModelRenderState.EMPTY_TINTS,
 			state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -143,7 +143,7 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 			offset.y + normal.y / 32d + normal.y / 512d,
 			offset.z + normal.z / 32d + normal.z / 512d);
 		rotateOverlay(ms, state, side);
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 		ms.scale(-1, 1, 1);
 		collector.submitCustomGeometry(ms, RenderTypes.debugQuads(), BearingRenderer::renderScrollOptionFrame);
 
@@ -195,18 +195,18 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 		if (facing.getAxis()
 			.isVertical())
 			return;
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
 		case SOUTH -> {
 		}
-		case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-		case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-		case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(270));
-		case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(270));
-		case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+		case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+		case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+		case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(270));
+		case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(270));
+		case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 		}
 	}
 
@@ -249,11 +249,11 @@ public class BearingRenderer<T extends KineticBlockEntity & IBearingBlockEntity>
 
 	private void rotateHalfShaftTo(PoseStack ms, Direction direction) {
 		switch (direction) {
-		case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-		case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-		case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
-		case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
-		case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+		case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+		case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+		case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
+		case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
+		case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 		case SOUTH -> {
 		}
 		}

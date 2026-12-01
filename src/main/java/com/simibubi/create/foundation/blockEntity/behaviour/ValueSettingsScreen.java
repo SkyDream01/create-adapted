@@ -85,7 +85,8 @@ public class ValueSettingsScreen extends AbstractSimiScreen {
 	private void setCursor(Vec2 coordinate) {
 		Window window = minecraft.getWindow();
 		double scale = window.getGuiScale();
-		org.lwjgl.glfw.GLFW.glfwSetCursorPos(window.handle(), coordinate.x * scale, coordinate.y * scale);
+		org.lwjgl.sdl.SDLMouse.SDL_WarpMouseInWindow(window.handle(), (float) (coordinate.x * scale),
+			(float) (coordinate.y * scale));
 	}
 
 	private ValueSettings getClosestCoordinate(int mouseX, int mouseY) {

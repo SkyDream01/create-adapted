@@ -90,8 +90,8 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(xRot));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(xRot));
 		ms.translate(-.5f, -.5f, -.5f);
 
 		if (nixieState.signalState != null || nixieState.computerFirst != null) {
@@ -124,7 +124,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 		Direction facing = NixieTubeBlock.getFacing(state.blockState);
 		if (facing == Direction.DOWN) {
 			ms.translate(.5f, .5f, .5f);
-			ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+			ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 			ms.translate(-.5f, -.5f, -.5f);
 		}
 		submitModel(ms, collector, CreateStandaloneModels.NIXIE_SIGNAL_PANEL, RenderTypes.solidMovingBlock(), light,
@@ -287,7 +287,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 			false, false, 0).visit(new Font.GlyphVisitor() {
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
-					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL, true),
+					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL),
 						(pose, consumer) -> renderable.render(pose.pose(), consumer, light, false));
 				}
 			});
@@ -305,7 +305,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
 					renderable.render(ms.last()
-						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL, true)),
+						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL)),
 						LightCoordsUtil.pack(15, 15), false);
 				}
 			});
@@ -356,7 +356,7 @@ public class NixieTubeRenderer extends SafeBlockEntityRenderer<NixieTubeBlockEnt
 		private static BakedQuad tint(BakedQuad quad) {
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo tinted = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-				material.itemRenderType(), 0, material.shade(), material.lightEmission(), material.ambientOcclusion());
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), 0, material.shadeDirectionOverride(), material.lightEmission(), material.ambientOcclusion());
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), tinted,
 				quad.bakedNormals(), quad.bakedColors());

@@ -2,6 +2,7 @@ package com.simibubi.create.compat.computercraft.implementation.peripherals;
 
 import java.util.ArrayList;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.regex.PatternSyntaxException;
 
 import org.jetbrains.annotations.NotNull;
@@ -17,14 +18,13 @@ import com.simibubi.create.content.trains.schedule.Schedule;
 import com.simibubi.create.content.trains.station.GlobalStation;
 import com.simibubi.create.content.trains.station.StationBlockEntity;
 import com.simibubi.create.content.trains.station.TrainEditPacket;
-import net.createmod.catnip.platform.CatnipServices;
+import com.simibubi.create.foundation.utility.GlobCache;
 import com.simibubi.create.foundation.utility.StringHelper;
 
 import dan200.computercraft.api.lua.IArguments;
 import dan200.computercraft.api.lua.LuaException;
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.lua.MethodResult;
-import net.createmod.catnip.api.data.Glob;
 import net.createmod.catnip.api.data.Pair;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CollectionTag;
@@ -136,7 +136,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 	public final void setTrainName(String name) throws LuaException {
 		Train train = getTrainOrThrow();
 		train.name = Component.literal(name);
-		CatnipServices.NETWORK.sendToAllClients(new TrainEditPacket.TrainEditReturnPacket(train.id, name, train.icon.getId(), train.mapColorIndex));
+		net.createmod.catnip.api.network.NetworkHelper.INSTANCE.sendToAllClients(new TrainEditPacket.TrainEditReturnPacket(train.id, name, train.icon.getId(), train.mapColorIndex));
 	}
 
 	@LuaFunction
@@ -174,14 +174,14 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 	/**
 	 * @return Path (if available) and boolean indicating if destination exists at all.
 	 */
-	private Pair<@org.jetbrains.annotations.Nullable DiscoveredPath, @NotNull Boolean> findPath(String destinationFilter) throws LuaException {
+	private Pair<@Nullable DiscoveredPath, @NotNull Boolean> findPath(String destinationFilter) throws LuaException {
 		Train train = getTrainOrThrow();
-		String regex = Glob.toRegexPattern(destinationFilter, "");
+		Predicate<String> regex = GlobCache.getPredicate(destinationFilter);
 		boolean anyMatch = false;
 		ArrayList<GlobalStation> validStations = new ArrayList<>();
 		try {
 			for (GlobalStation globalStation : train.graph.getPoints(EdgePointType.STATION)) {
-				if (!globalStation.name.matches(regex))
+				if (!regex.test(globalStation.name))
 					continue;
 				anyMatch = true;
 				validStations.add(globalStation);
@@ -196,7 +196,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 
 	@LuaFunction
 	public MethodResult canTrainReach(String destinationFilter) throws LuaException {
-		Pair<@org.jetbrains.annotations.Nullable DiscoveredPath, @NotNull Boolean> path = findPath(destinationFilter);
+		Pair<@Nullable DiscoveredPath, @NotNull Boolean> path = findPath(destinationFilter);
 		if (path.getFirst() != null)
 			return MethodResult.of(true, null);
 		return MethodResult.of(false, path.getSecond() ? "cannot-reach" : "no-target");
@@ -204,7 +204,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 
 	@LuaFunction
 	public MethodResult distanceTo(String destinationFilter) throws LuaException {
-		Pair<@org.jetbrains.annotations.Nullable DiscoveredPath, @NotNull Boolean> path = findPath(destinationFilter);
+		Pair<@Nullable DiscoveredPath, @NotNull Boolean> path = findPath(destinationFilter);
 		if (path.getFirst() != null)
 			return MethodResult.of(path.getFirst().distance, null);
 		return MethodResult.of(null, path.getSecond() ? "cannot-reach" : "no-target");
@@ -230,18 +230,18 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 		byte type = tag.getId();
 
 		if (type == Tag.TAG_BYTE && key != null && key.equals("Count"))
-			return ((NumericTag) tag).getAsByte();
+			return ((NumericTag) tag).byteValue();
 		else if (type == Tag.TAG_BYTE)
-			return ((NumericTag) tag).getAsByte() != 0;
+			return ((NumericTag) tag).byteValue() != 0;
 		else if (type == Tag.TAG_SHORT || type == Tag.TAG_INT || type == Tag.TAG_LONG)
-			return ((NumericTag) tag).getAsLong();
+			return ((NumericTag) tag).longValue();
 		else if (type == Tag.TAG_FLOAT || type == Tag.TAG_DOUBLE)
-			return ((NumericTag) tag).getAsDouble();
+			return ((NumericTag) tag).doubleValue();
 		else if (type == Tag.TAG_STRING)
-			return tag.getAsString();
+			return tag.asString().orElseThrow();
 		else if (type == Tag.TAG_LIST || type == Tag.TAG_BYTE_ARRAY || type == Tag.TAG_INT_ARRAY || type == Tag.TAG_LONG_ARRAY) {
 			CreateLuaTable list = new CreateLuaTable();
-			CollectionTag<?> listTag = (CollectionTag<?>) tag;
+			CollectionTag listTag = (CollectionTag) tag;
 
 			for (int i = 0; i < listTag.size(); i++) {
 				list.put(i + 1, fromNBTTag(null, listTag.get(i)));
@@ -253,7 +253,7 @@ public class StationPeripheral extends SyncedPeripheral<StationBlockEntity> {
 			CreateLuaTable table = new CreateLuaTable();
 			CompoundTag compoundTag = (CompoundTag) tag;
 
-			for (String compoundKey : compoundTag.getAllKeys()) {
+			for (String compoundKey : compoundTag.keySet()) {
 				table.put(
 					StringHelper.camelCaseToSnakeCase(compoundKey),
 					fromNBTTag(compoundKey, compoundTag.get(compoundKey))

@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "betterendforge:pink_moss"
-      ]
-    }
+    "betterendforge:pink_moss"
   ],
   "results": [
     {

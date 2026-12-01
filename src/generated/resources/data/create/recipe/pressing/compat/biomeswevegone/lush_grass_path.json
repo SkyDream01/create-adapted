@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:lush_grass_block"
-      ]
-    }
+    "biomeswevegone:lush_grass_block"
   ],
   "results": [
     {

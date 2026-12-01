@@ -95,9 +95,9 @@ public abstract class AbstractPulleyRenderer<T extends KineticBlockEntity> exten
 	private static void rotateForShaft(PoseStack ms, Direction.Axis shaftAxis) {
 		ms.translate(.5, .5, .5);
 		if (shaftAxis == Direction.Axis.X)
-			ms.mulPose(Axis.YP.rotationDegrees(90));
+			ms.rotate(Axis.YP.rotationDegrees(90));
 		if (shaftAxis == Direction.Axis.Y)
-			ms.mulPose(Axis.XP.rotationDegrees(90));
+			ms.rotate(Axis.XP.rotationDegrees(90));
 		ms.translate(-.5, -.5, -.5);
 	}
 

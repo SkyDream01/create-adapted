@@ -6,7 +6,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 public class LegacyItemHandlerSerialization {
 	public static ItemStack readItemStack(HolderLookup.Provider registries, CompoundTag tag) {

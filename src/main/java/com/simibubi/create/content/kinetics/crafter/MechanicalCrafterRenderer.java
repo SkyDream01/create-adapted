@@ -90,7 +90,7 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 		ms.pushPose();
 		ms.translate(vec.x, vec.y, vec.z);
 		ms.scale(.5f, .5f, .5f);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		renderItemStacks(be, partialTicks, ms, collector, light);
 		ms.popPose();
 	}
@@ -105,7 +105,7 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 
 			ms.pushPose();
 			ms.translate(0, 0, -1 / 256f);
-			ms.mulPose(Axis.YP.rotationDegrees(180));
+			ms.rotate(Axis.YP.rotationDegrees(180));
 			submitItem(stack, ms, collector, light);
 			ms.popPose();
 			return;
@@ -151,7 +151,7 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 				offset = value == Pointing.UP ? -1 : value == Pointing.LEFT ? 2 : value == Pointing.RIGHT ? -2 : 1;
 			}
 
-			ms.mulPose(Axis.YP.rotationDegrees(180));
+			ms.rotate(Axis.YP.rotationDegrees(180));
 			ms.translate(0, 0, (x + y * 3 + offset * 9) / 1024f);
 			submitItem(entry.getValue(), ms, collector, light);
 			ms.popPose();
@@ -167,7 +167,7 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 		float lateProgress = Mth.clamp(progress * 2 - 1, 0, 1);
 
 		ms.pushPose();
-		ms.mulPose(Axis.ZP.rotationDegrees(earlyProgress * 2 * 360));
+		ms.rotate(Axis.ZP.rotationDegrees(earlyProgress * 2 * 360));
 		float upScaling = earlyProgress * 1.125f;
 		float downScaling = 1 + (1 - lateProgress) * .125f;
 		ms.scale(upScaling, upScaling, upScaling);
@@ -178,7 +178,7 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 			if (pair.getLeft() != 0 || pair.getRight() != 0)
 				continue;
 			ms.pushPose();
-			ms.mulPose(Axis.YP.rotationDegrees(180));
+			ms.rotate(Axis.YP.rotationDegrees(180));
 			submitItem(entry.getValue(), ms, collector, light);
 			ms.popPose();
 		}
@@ -247,9 +247,9 @@ public class MechanicalCrafterRenderer extends KineticBlockEntityRenderer<Mechan
 	private static void rotateCentered(PoseStack ms, float degrees, Direction axis) {
 		ms.translate(.5, .5, .5);
 		if (axis == Direction.UP)
-			ms.mulPose(Axis.YP.rotationDegrees(degrees));
+			ms.rotate(Axis.YP.rotationDegrees(degrees));
 		else if (axis == Direction.EAST)
-			ms.mulPose(Axis.XP.rotationDegrees(degrees));
+			ms.rotate(Axis.XP.rotationDegrees(degrees));
 		ms.translate(-.5, -.5, -.5);
 	}
 

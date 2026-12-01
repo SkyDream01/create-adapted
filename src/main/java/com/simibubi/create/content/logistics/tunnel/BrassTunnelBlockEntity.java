@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
+import net.minecraft.world.Clearable;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 
@@ -52,7 +53,7 @@ import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -60,7 +61,7 @@ import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHaveGoggleInformation {
+public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHaveGoggleInformation, Clearable {
 
 	SidedFilteringBehaviour filtering;
 
@@ -432,7 +433,7 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 					ItemEntity entity = new ItemEntity(level, outPos.x, outPos.y + 6 / 16f, outPos.z, ejected);
 					entity.setDeltaMovement(outMotion);
 					entity.setDefaultPickUpDelay();
-					entity.hurtMarked = true;
+					entity.syncVelocity = true;
 					level.addFreshEntity(entity);
 				}
 
@@ -743,6 +744,11 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements IHa
 		beltCapability = null;
 		tunnelResourceCapability = null;
 		invalidateCapabilities();
+	}
+
+	@Override
+	public void clearContent() {
+		((BrassTunnelItemHandler) tunnelCapability).clearContent();
 	}
 
 	@Override

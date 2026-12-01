@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:white_sage"
-      ]
-    }
+    "biomeswevegone:white_sage"
   ],
   "processing_time": 50,
   "results": [

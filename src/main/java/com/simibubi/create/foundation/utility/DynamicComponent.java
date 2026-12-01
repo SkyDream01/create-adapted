@@ -127,8 +127,8 @@ public class DynamicComponent {
 	}
 
 	public static CommandSourceStack getCommandSource(ServerLevel level, BlockPos pos) {
-		return new CommandSourceStack(CommandSource.NULL, Vec3.atCenterOf(pos), Vec2.ZERO, level, PermissionSet.ALL_PERMISSIONS, Create.ID,
-			Component.literal(Create.ID), level.getServer(), null);
+		return new CommandSourceStack(CommandSource.NULL, Vec3.atCenterOf(pos), Vec2.ZERO, level, PermissionSet.ALL_PERMISSIONS,
+			Component.literal(Create.ID), level.getServer());
 	}
 
 }

@@ -7,8 +7,8 @@ import net.minecraft.world.Container;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.wrapper.InvWrapper;
 
 public class ChestMountedStorageType extends SimpleMountedStorageType<ChestMountedStorage> {
 	public ChestMountedStorageType() {

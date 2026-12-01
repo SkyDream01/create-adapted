@@ -117,7 +117,7 @@ public class SchematicPrinter {
 			return;
 		}
 
-		BlockPos extraBounds = StructureTemplate.calculateRelativePosition(settings, new BlockPos(activeTemplate.getSize())
+		BlockPos extraBounds = StructureTemplate.calculateRelativePosition(settings, BlockPos.ZERO.offset(activeTemplate.getSize())
 			.offset(-1, -1, -1));
 		blockReader.setBounds(BBHelper.encapsulate(blockReader.getBounds(), extraBounds));
 

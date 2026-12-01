@@ -8,7 +8,8 @@ import com.simibubi.create.content.equipment.potatoCannon.PotatoCannonPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -130,27 +131,30 @@ public abstract class ShootableGadgetRenderHandler {
 		// closer 1.21 coordinates make the submitted arm enormous in the new pipeline.
 		poseStack.translate(flip * (xSwing + .64f), ySwing - .6f + equipProgress * -.6f,
 			zSwing - .72f + recoil);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * 45));
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * yRotation * 70));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * zRotation * -20));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * 45));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * yRotation * 70));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * zRotation * -20));
 		poseStack.translate(flip * -1, 3.6, 3.5);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * 120));
-		poseStack.mulPose(Axis.XP.rotationDegrees(200));
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * -135));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * 120));
+		poseStack.rotate(Axis.XP.rotationDegrees(200));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * -135));
 		poseStack.translate(flip * 5.6, 0, 0);
 		transformHand(poseStack, flip, equipProgress, recoil, event.getPartialTick());
 		// Submitted avatar parts are larger in the 26.2 pipeline than the former
 		// immediate-mode hand mesh. Scale only the mesh, preserving the grip position.
 		poseStack.scale(.625f, .625f, .625f);
 
-		AvatarRenderer<AbstractClientPlayer> renderer = mc.getEntityRenderDispatcher().getPlayerRenderer(player);
+		if (!(mc.getEntityRenderDispatcher().getRenderer(player) instanceof AvatarRenderer<?> renderer)) {
+			poseStack.popPose();
+			return;
+		}
 		var skin = player.getSkin().body().texturePath();
 		if (rightHand)
 			renderer.renderRightHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
-				player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE), player);
+				player.isModelPartShown(PlayerModelPart.RIGHT_SLEEVE));
 		else
 			renderer.renderLeftHand(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), skin,
-				player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE), player);
+				player.isModelPartShown(PlayerModelPart.LEFT_SLEEVE));
 		poseStack.popPose();
 
 		// Render the gadget in the same pass and cancel the native item pass. Letting
@@ -158,16 +162,16 @@ public abstract class ShootableGadgetRenderHandler {
 		poseStack.pushPose();
 		poseStack.translate(flip * (xSwing + .64f - .1f), ySwing - .4f + equipProgress * -.6f,
 			zSwing - .72f - .1f + recoil);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * yRotation * 70));
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * zRotation * -20));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * yRotation * 70));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * zRotation * -20));
 		transformTool(poseStack, flip, equipProgress, recoil, event.getPartialTick());
-		ItemInHandRenderer itemRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
+		ItemStackRenderState itemState = new ItemStackRenderState();
 		ItemDisplayContext context = rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
 			: ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 		renderingTool = true;
 		try {
-			itemRenderer.renderItem(player, event.getItemStack(), context, poseStack, event.getSubmitNodeCollector(),
-				event.getPackedLight());
+			Minecraft.getInstance().getItemModelResolver().updateForLiving(itemState, event.getItemStack(), context, player);
+			itemState.submit(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), OverlayTexture.NO_OVERLAY, 0);
 		} finally {
 			renderingTool = false;
 		}

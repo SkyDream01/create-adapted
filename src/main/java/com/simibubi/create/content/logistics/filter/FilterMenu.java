@@ -9,8 +9,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
+import com.simibubi.create.foundation.item.SlotItemHandler;
 
 public class FilterMenu extends AbstractFilterMenu {
 
@@ -65,15 +65,6 @@ public class FilterMenu extends AbstractFilterMenu {
 		super.saveData(filterItem);
 		filterItem.set(AllDataComponents.FILTER_ITEMS_RESPECT_NBT, respectNBT);
 		filterItem.set(AllDataComponents.FILTER_ITEMS_BLACKLIST, blacklist);
-
-		if (respectNBT || blacklist)
-			return;
-		for (int i = 0; i < ghostInventory.getSlots(); i++)
-			if (!ghostInventory.getStackInSlot(i)
-				.isEmpty())
-				return;
-		filterItem.remove(AllDataComponents.FILTER_ITEMS_RESPECT_NBT);
-		filterItem.remove(AllDataComponents.FILTER_ITEMS_BLACKLIST);
 	}
 
 }

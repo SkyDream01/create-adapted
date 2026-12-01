@@ -51,13 +51,15 @@ local.properties
 .codex/
 .tmp-mcsrc/
 META-INF/
+!src/main/templates/META-INF/
+!src/main/templates/META-INF/neoforge.mods.toml
 net/
 patches/
 build-public.stdout.log
 build-public.stderr.log
 
 # The upstream Create client assets are All Rights Reserved and must never be
-# committed to this public repository. The small 26.2 compatibility layer is
+# committed to this public repository. The small compatibility layer is
 # explicitly re-included below.
 src/main/resources/assets/**
 !src/main/resources/assets/create/
@@ -80,5 +82,8 @@ src/main/resources/assets/minecraft/atlases/**
 !src/main/resources/assets/minecraft/atlases/blocks.json
 !src/main/resources/assets/minecraft/atlases/particles.json
 !src/main/resources/assets/minecraft/atlases/armor_trims.json
+!src/main/resources/assets/minecraft/train_hat_info/
+src/main/resources/assets/minecraft/train_hat_info/**
+!src/main/resources/assets/minecraft/train_hat_info/cod.json
 
 src/generated/resources/assets/**

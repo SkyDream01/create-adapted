@@ -58,9 +58,9 @@ public class LecternControllerRenderer extends SafeBlockEntityRenderer<LecternCo
 
 		ms.pushPose();
 		ms.translate(0.5, 1.45, 0.5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) - 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) - 90));
 		ms.translate(0.28, 0, 0);
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-22));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(-22));
 
 		ItemStackRenderState itemState = new ItemStackRenderState();
 		LinkedControllerItemModel.beginLecternRender(controllerState.active);

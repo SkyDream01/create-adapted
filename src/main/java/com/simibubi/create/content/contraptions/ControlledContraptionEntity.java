@@ -262,9 +262,9 @@ public class ControlledContraptionEntity extends AbstractContraptionEntity {
 		if (axis != null) {
 			matrixStack.translate(.5f, .5f, .5f);
 			switch (axis) {
-			case X -> matrixStack.mulPose(com.mojang.math.Axis.XP.rotationDegrees(angle));
-			case Y -> matrixStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angle));
-			case Z -> matrixStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));
+			case X -> matrixStack.rotate(com.mojang.math.Axis.XP.rotationDegrees(angle));
+			case Y -> matrixStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(angle));
+			case Z -> matrixStack.rotate(com.mojang.math.Axis.ZP.rotationDegrees(angle));
 			}
 			matrixStack.translate(-.5f, -.5f, -.5f);
 		}

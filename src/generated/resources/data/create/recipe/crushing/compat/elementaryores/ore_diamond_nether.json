@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "elementaryores:ore_diamond_nether"
-      ]
-    }
+    "elementaryores:ore_diamond_nether"
   ],
   "processing_time": 350,
   "results": [

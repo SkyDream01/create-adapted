@@ -33,6 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.PackMetadataResources;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.FilePackResources.FileResourcesSupplier;
@@ -59,8 +60,8 @@ public final class ExternalCreateAssets {
    public static final String DIRECTORY_NAME = "create_original";
    public static final String OFFICIAL_CREATE_VERSION = "6.0.10";
    public static final String OFFICIAL_MINECRAFT_VERSION = "1.21.1";
-   public static final String TARGET_MINECRAFT_VERSION = "26.2";
-   public static final String TESTED_NEOFORGE_VERSION = "26.2.0.59";
+   public static final String TARGET_MINECRAFT_VERSION = "26.3";
+   public static final String TESTED_NEOFORGE_VERSION = "26.3.0.118";
    private static final List<String> REQUIRED_ENTRIES = List.of(
       "assets/create/lang/en_us.json", "assets/create/textures/block/andesite_casing.png", "assets/create/models/block/cogwheel.json"
    );
@@ -106,6 +107,13 @@ public final class ExternalCreateAssets {
    private static final String BLOCK_PACKAGE_TEXTURE_PREFIX = "textures/block/package/";
    private static final String ITEM_PACKAGE_TEXTURE_ID_PREFIX = "create:item/package/";
    private static final String BLOCK_PACKAGE_TEXTURE_ID_PREFIX = "create:block/package/";
+   private static final String ITEM_DEFINITION_PREFIX = "items/";
+   private static final String ITEM_MODEL_PREFIX = "models/item/";
+   private static final Set<String> FLAT_ITEMS = Set.of("schematic", "empty_schematic", "schematic_and_quill");
+   private static final Map<String, String> LEGACY_TRIM_MATERIALS = Map.of(
+      "0.1", "quartz", "0.2", "iron", "0.3", "netherite", "0.4", "redstone", "0.5", "copper",
+      "0.6", "gold", "0.7", "emerald", "0.8", "diamond", "0.9", "lapis", "1.0", "amethyst"
+   );
    private static final Map<String, String> GENERATED_JSON = Map.ofEntries(
       Map.entry(
          "models/block/empty.json",
@@ -337,12 +345,12 @@ public final class ExternalCreateAssets {
                   );
                   final FileResourcesSupplier delegate = new FileResourcesSupplier(jar);
                   ResourcesSupplier supplier = new ResourcesSupplier() {
-                     public PackResources openPrimary(PackLocationInfo info) {
-                        return new ExternalCreateAssets.AdaptedResources(delegate.openPrimary(info));
+                     public PackMetadataResources openMetadata(PackLocationInfo info) {
+                        return delegate.openMetadata(info);
                      }
 
-                     public PackResources openFull(PackLocationInfo info, Metadata metadata) {
-                        return new ExternalCreateAssets.AdaptedResources(delegate.openFull(info, metadata));
+                     public Stream<PackResources> openResources(PackLocationInfo info, Metadata metadata) {
+                        return delegate.openResources(info, metadata).map(ExternalCreateAssets.AdaptedResources::new);
                      }
                   };
                   Pack pack = Pack.readMetaAndCreate(location, supplier, PackType.CLIENT_RESOURCES, new PackSelectionConfig(true, Position.BOTTOM, false));
@@ -397,6 +405,19 @@ public final class ExternalCreateAssets {
             if (!location.getNamespace().equals("create")) {
                return adaptSupplier(location, source);
             }
+            String itemName = getItemName(location.getPath(), ITEM_DEFINITION_PREFIX);
+            if (source == null && itemName != null) {
+               IoSupplier<InputStream> legacyModel = this.delegate.getResource(type,
+                  Identifier.fromNamespaceAndPath("create", ITEM_MODEL_PREFIX + itemName + ".json"));
+               return legacyModel == null ? null : itemDefinition(itemName, legacyModel);
+            }
+            if (source == null && location.getPath().startsWith(ITEM_MODEL_PREFIX)
+               && location.getPath().endsWith("_flat.json")) {
+               String flatItem = location.getPath().substring(ITEM_MODEL_PREFIX.length(), location.getPath().length() - 10);
+               if (FLAT_ITEMS.contains(flatItem)) {
+                  return flatItemModel(flatItem);
+               }
+            }
             if (source == null) {
                String original = ExternalCreateAssets.RESOURCE_ALIASES.get(location.getPath());
                if (original != null) {
@@ -425,6 +446,27 @@ public final class ExternalCreateAssets {
       public void listResources(@NotNull PackType type, @NotNull String namespace, @NotNull String path, @NotNull ResourceOutput output) {
          this.delegate.listResources(type, namespace, path, (location, source) -> output.accept(location, adaptSupplier(location, source)));
          if (type == PackType.CLIENT_RESOURCES && namespace.equals("create")) {
+            if (path.isEmpty() || path.equals("items")) {
+               this.delegate.listResources(type, namespace, "models/item", (location, source) -> {
+                  String name = getItemName(location.getPath(), ITEM_MODEL_PREFIX);
+                  if (name == null) {
+                     return;
+                  }
+                  Identifier definition = Identifier.fromNamespaceAndPath(namespace, ITEM_DEFINITION_PREFIX + name + ".json");
+                  if (this.delegate.getResource(type, definition) == null) {
+                     output.accept(definition, itemDefinition(name, source));
+                  }
+               });
+            }
+            for (String item : FLAT_ITEMS) {
+               String model = ITEM_MODEL_PREFIX + item + "_flat.json";
+               if (isUnder(model, path)) {
+                  Identifier location = Identifier.fromNamespaceAndPath(namespace, model);
+                  if (this.delegate.getResource(type, location) == null) {
+                     output.accept(location, flatItemModel(item));
+                  }
+               }
+            }
             ExternalCreateAssets.RESOURCE_ALIASES.forEach((alias, original) -> {
                if (isUnder(alias, path)) {
                   Identifier originalLocation = Identifier.fromNamespaceAndPath("create", original);
@@ -455,6 +497,76 @@ public final class ExternalCreateAssets {
                   }
                );
          }
+      }
+
+      @Nullable
+      private static String getItemName(String path, String prefix) {
+         if (!path.startsWith(prefix) || !path.endsWith(".json")) {
+            return null;
+         }
+         String name = path.substring(prefix.length(), path.length() - 5);
+         return name.isEmpty() || name.contains("/") ? null : name;
+      }
+
+      private static IoSupplier<InputStream> flatItemModel(String name) {
+         JsonObject textures = new JsonObject();
+         textures.addProperty("layer0", "create:item/" + name);
+         JsonObject model = new JsonObject();
+         model.addProperty("parent", "minecraft:item/generated");
+         model.add("textures", textures);
+         return () -> jsonStream(model);
+      }
+
+      private static IoSupplier<InputStream> itemDefinition(String name, IoSupplier<InputStream> source) {
+         return () -> {
+            JsonObject item = new JsonObject();
+            JsonObject fallback = itemModel("create:item/" + name + (FLAT_ITEMS.contains(name) ? "_flat" : ""));
+            JsonObject legacy;
+            try (InputStream stream = source.get()) {
+               legacy = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+            }
+            JsonArray cases = new JsonArray();
+            if (legacy.has("overrides")) {
+               for (JsonElement entry : legacy.getAsJsonArray("overrides")) {
+                  JsonObject override = entry.getAsJsonObject();
+                  JsonElement trim = override.getAsJsonObject("predicate").get("minecraft:trim_type");
+                  String material = trim == null ? null : LEGACY_TRIM_MATERIALS.get(trim.getAsString());
+                  if (material != null) {
+                     cases.add(trimCase(material, override.get("model").getAsString()));
+                  }
+               }
+            }
+            if (cases.isEmpty()) {
+               item.add("model", fallback);
+            } else {
+               cases.add(trimCase("resin", "create:item/" + name + "_resin_trim"));
+               JsonObject select = new JsonObject();
+               select.addProperty("type", "minecraft:select");
+               select.addProperty("property", "minecraft:trim_material");
+               select.add("cases", cases);
+               select.add("fallback", fallback);
+               item.add("model", select);
+            }
+            return jsonStream(item);
+         };
+      }
+
+      private static JsonObject trimCase(String material, String model) {
+         JsonObject match = new JsonObject();
+         match.addProperty("when", "minecraft:" + material);
+         match.add("model", itemModel(model));
+         return match;
+      }
+
+      private static JsonObject itemModel(String location) {
+         JsonObject model = new JsonObject();
+         model.addProperty("type", "minecraft:model");
+         model.addProperty("model", location);
+         return model;
+      }
+
+      private static InputStream jsonStream(JsonObject json) {
+         return new ByteArrayInputStream(Create.GSON.toJson(json).getBytes(StandardCharsets.UTF_8));
       }
 
       private static boolean isUnder(String resource, String path) {

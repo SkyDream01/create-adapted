@@ -7,12 +7,7 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "autumnity:sappy_maple_log"
-      ]
-    }
+    "autumnity:sappy_maple_log"
   ],
   "processing_time": 50,
   "results": [

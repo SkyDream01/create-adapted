@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:hyssop"
-      ]
-    }
+    "regions_unexplored:hyssop"
   ],
   "processing_time": 50,
   "results": [

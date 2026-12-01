@@ -2,12 +2,13 @@ package net.createmod.catnip.api.client.render;
 
 import java.util.function.Consumer;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.pipeline.RenderPipeline.Builder;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 
 import net.createmod.catnip.api.Catnip;
 import net.createmod.catnip.api.client.platform.ModClientHooksHelper;
@@ -62,38 +63,48 @@ public class CatnipRenderPipelines {
 	}
 
 	private static RenderPipeline registerWithoutDepthWrite(String name, RenderPipeline base) {
-		Builder builder = RenderPipeline.builder()
+		DepthStencilState depth = base.getDepthStencilState();
+		RenderPipeline pipeline = copyOf(base)
 			.withLocation(Catnip.id("pipeline/" + name))
-			.withVertexShader(base.getVertexShader())
-			.withFragmentShader(base.getFragmentShader())
+			.withDepthStencilState(new DepthStencilState(depth.depthTest(), false,
+				depth.depthBiasScaleFactor(), depth.depthBiasConstant()))
+			.build();
+		RenderPipelineRegistry.INSTANCE.register(pipeline);
+		return pipeline;
+	}
+
+	public static Builder copyOf(RenderPipeline base) {
+		Builder builder = RenderPipeline.builder()
+			.withVertexShader(base.getShaders().get(ShaderType.VERTEX))
+			.withFragmentShader(base.getShaders().get(ShaderType.FRAGMENT))
 			.withPolygonMode(base.getPolygonMode())
 			.withCull(base.isCull())
-			.withPrimitiveTopology(base.getPrimitiveTopology());
+			.withPrimitiveTopology(base.getPrimitiveTopology())
+			.withDepthStencilState(java.util.Optional.ofNullable(base.getDepthStencilState()))
+			.withPushConstantSize(base.pushConstantSize());
 
 		base.getShaderDefines().flags().forEach(builder::withShaderDefine);
-		base.getShaderDefines().values().forEach((key, value) ->
-			builder.withShaderDefine(key, Float.parseFloat(value)));
+		base.getShaderDefines().values().forEach((key, value) -> {
+			try {
+				builder.withShaderDefine(key, Integer.parseInt(value));
+			} catch (NumberFormatException ignored) {
+				builder.withShaderDefine(key, Float.parseFloat(value));
+			}
+		});
 		base.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
 
 		var colorTargets = base.getColorTargetStates();
-		for (int i = 0; i < colorTargets.length; i++) {
-			if (colorTargets[i] == null)
+		for (int i = 0; i < colorTargets.size(); i++) {
+			if (colorTargets.get(i) == null)
 				builder.withUnusedColorTargetState(i);
 			else
-				builder.withColorTargetState(i, colorTargets[i]);
+				builder.withColorTargetState(i, colorTargets.get(i));
 		}
 
 		var vertexFormats = base.getVertexFormatBindings();
-		for (int i = 0; i < vertexFormats.length; i++)
-			if (vertexFormats[i] != null)
-				builder.withVertexBinding(i, vertexFormats[i]);
-
-		DepthStencilState depth = base.getDepthStencilState();
-		builder.withDepthStencilState(new DepthStencilState(depth.depthTest(), false,
-			depth.depthBiasScaleFactor(), depth.depthBiasConstant()));
-
-		RenderPipeline pipeline = builder.build();
-		RenderPipelineRegistry.INSTANCE.register(pipeline);
-		return pipeline;
+		for (int i = 0; i < vertexFormats.size(); i++)
+			if (vertexFormats.get(i) != null)
+				builder.withVertexBinding(i, vertexFormats.get(i));
+		return builder;
 	}
 }

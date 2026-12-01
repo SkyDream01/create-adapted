@@ -102,7 +102,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		orientPulleyToAxis(ms, axis);
-		ms.mulPose(com.mojang.math.Axis.YP.rotation(getAngleForBelt(be, axis, partialTicks)));
+		ms.rotate(com.mojang.math.Axis.YP.rotation(getAngleForBelt(be, axis, partialTicks)));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), pulley,
 			BlockModelRenderState.EMPTY_TINTS, light, OverlayTexture.NO_OVERLAY, 0);
@@ -121,10 +121,10 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 	private static void orientPulleyToAxis(PoseStack ms, Axis axis) {
 		switch (axis) {
 			case X -> {
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
-			case Z -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case Z -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Y -> {
 			}
 		}
@@ -165,12 +165,12 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 		if (slope == BeltSlope.VERTICAL) {
 			ms.pushPose();
 			ms.translate(.5, .5, .5);
-			ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(facing.toYRot()));
+			ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(facing.toYRot()));
 			// A vertical belt stores the direction from its controller to the other
 			// pulley in HORIZONTAL_FACING's axis direction. The generated strip grows
 			// along local +Z, so it must be tilted up or down to match that direction.
 			// Using a fixed +90 degrees made every vertical strip grow downward.
-			ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90 * facing.getAxisDirection()
+			ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90 * facing.getAxisDirection()
 				.getStep()));
 			ms.translate(-.5, -.5, -.5);
 			geometryFacing = Direction.SOUTH;
@@ -209,7 +209,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 			ms.pushPose();
 			ms.translate(segment * facing.getStepX(), segment * (upward ? 1 : -1), segment * facing.getStepZ());
 			ms.translate(.5, .5, .5);
-			ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(
+			ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(
 				net.createmod.catnip.api.math.AngleHelper.horizontalAngle(facing) + (upward ? 180 : 0)));
 			ms.translate(-.5, -.5, -.5);
 			collector.submitCustomGeometry(ms, com.simibubi.create.foundation.render.RenderTypes.belt(DIAGONAL_BELT_SCROLL_TEXTURE),
@@ -630,7 +630,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 			if (!renderUpright) {
 				boolean tiltForward = (slope == BeltSlope.DOWNWARD
 					^ beltFacing.getAxisDirection() == Direction.AxisDirection.POSITIVE) == (beltFacing.getAxis() == Axis.Z);
-				ms.mulPose((beltFacing.getAxis() == Axis.X ? com.mojang.math.Axis.ZP : com.mojang.math.Axis.XP)
+				ms.rotate((beltFacing.getAxis() == Axis.X ? com.mojang.math.Axis.ZP : com.mojang.math.Axis.XP)
 					.rotationDegrees(tiltForward ? -45 : 45));
 			}
 			ms.translate(0, 1 / 8f, 0);
@@ -641,7 +641,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 			Vec3 vectorForOffset = BeltHelper.getVectorForOffset(be, offset);
 			Vec3 diff = vectorForOffset.subtract(cameraPosition);
 			float yRot = (float) (Mth.atan2(diff.x, diff.z) + Math.PI);
-			ms.mulPose(com.mojang.math.Axis.YP.rotation(yRot));
+			ms.rotate(com.mojang.math.Axis.YP.rotation(yRot));
 			ms.translate(0, 3 / 32d, 1 / 16f);
 		}
 
@@ -658,7 +658,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 		Random random = new Random(0);
 
 		ms.pushPose();
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angle));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(angle));
 		boolean box = PackageItem.isPackage(itemStack);
 
 		for (int i = 0; i <= count; i++) {
@@ -675,7 +675,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 
 			if (!blockItem && !renderUpright) {
 				ms.translate(0, -3 / 16f, 0);
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
 
 			itemState.submit(ms, collector, light, OverlayTexture.NO_OVERLAY, 0);
@@ -683,7 +683,7 @@ public class BeltRenderer extends KineticBlockEntityRenderer<BeltBlockEntity> {
 
 			if (!renderUpright) {
 				if (!blockItem)
-					ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(10));
+					ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(10));
 				ms.translate(0, blockItem ? 1 / 64d : 1 / 16d, 0);
 			} else
 				ms.translate(0, 0, -1 / 16f);

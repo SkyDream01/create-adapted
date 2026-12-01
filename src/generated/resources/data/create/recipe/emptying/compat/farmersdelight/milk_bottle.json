@@ -7,12 +7,7 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "farmersdelight:milk_bottle"
-      ]
-    }
+    "farmersdelight:milk_bottle"
   ],
   "results": [
     {

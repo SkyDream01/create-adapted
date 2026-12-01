@@ -6,7 +6,7 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.Nullable;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline.Builder;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -61,7 +61,7 @@ public class FabricClientHooksHelper implements ModClientHooksHelper {
 	public boolean isKeyPressed(KeyMapping mapping) {
 		int keyCode = KeyMappingHelper.getBoundKeyOf(mapping).getValue();
 		Window window = Minecraft.getInstance().getWindow();
-		return InputConstants.isKeyDown(window, keyCode);
+		return InputConstants.isKeyDown(keyCode);
 	}
 
 	@Override

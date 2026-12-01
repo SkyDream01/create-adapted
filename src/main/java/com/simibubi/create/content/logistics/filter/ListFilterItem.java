@@ -18,7 +18,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 public class ListFilterItem extends FilterItem {
 	protected ListFilterItem(Properties properties) {
@@ -60,6 +60,11 @@ public class ListFilterItem extends FilterItem {
 	@Override
 	public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
 		return FilterMenu.create(id, inv, player.getMainHandItem());
+	}
+
+	@Override
+	public List<DataComponentType<?>> getComponentTypes() {
+		return List.of(AllDataComponents.FILTER_ITEMS, AllDataComponents.FILTER_ITEMS_BLACKLIST, AllDataComponents.FILTER_ITEMS_RESPECT_NBT);
 	}
 
 	@Override

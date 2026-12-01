@@ -8,7 +8,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollVa
 
 import it.unimi.dsi.fastutil.ints.IntList;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 import net.createmod.catnip.api.client.animation.AnimationTickHolder;
@@ -20,7 +19,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState.FoilType;
 import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -97,8 +96,8 @@ public class WrenchItemRenderer implements ItemModel {
 		}
 
 		@Override
-		public List<BakedQuad> prepareQuadList() {
-			return delegate.prepareQuadList();
+		public void setQuads(ItemQuads quads) {
+			delegate.setQuads(quads);
 		}
 
 		@Override

@@ -163,7 +163,7 @@ public class PulleyRenderer extends AbstractPulleyRenderer<PulleyBlockEntity> {
 
 		ms.pushPose();
 		ms.translate(offset.x, offset.y + 1 / 32d + 1 / 512d, offset.z);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(270));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(270));
 		collector.submitCustomGeometry(ms, RenderTypes.debugQuads(), (pose, consumer) -> {
 			renderModeFrame(pose, consumer);
 			renderMovementModeIcon(pose, consumer, pulley.getMovementModeIconIndex());

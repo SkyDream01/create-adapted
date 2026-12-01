@@ -2,8 +2,6 @@ package com.simibubi.create.content.logistics.packagePort.postbox;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -35,10 +33,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class PostboxBlock extends HorizontalDirectionalBlock
 	implements IBE<PostboxBlockEntity>, IWrenchable, ProperWaterloggedBlock {
-	public static MapCodec<PostboxBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-		BlockBehaviour.propertiesCodec(),
-		DyeColor.CODEC.fieldOf("color").forGetter(PostboxBlock::getColor)
-	).apply(instance, PostboxBlock::new));
 
 	public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
@@ -137,8 +131,4 @@ public class PostboxBlock extends HorizontalDirectionalBlock
 		super.affectNeighborsAfterRemoval(state, level, pos, isMoving);
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

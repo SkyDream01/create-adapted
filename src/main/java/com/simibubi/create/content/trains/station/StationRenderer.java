@@ -171,7 +171,7 @@ public class StationRenderer extends SafeBlockEntityRenderer<StationBlockEntity>
 		ms.pushPose();
 		transformFlag(ms, be, partialTicks, be.flagYRot, be.flagFlipped);
 		ms.translate(0.5f / 16, 0, 0);
-		ms.mulPose(Axis.YP.rotationDegrees(be.flagFlipped ? 0 : 180));
+		ms.rotate(Axis.YP.rotationDegrees(be.flagFlipped ? 0 : 180));
 		ms.translate(-0.5f / 16, 0, 0);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(part),
 			BlockModelRenderState.EMPTY_TINTS, light, 0, 0);
@@ -189,10 +189,10 @@ public class StationRenderer extends SafeBlockEntityRenderer<StationBlockEntity>
 
 		float nudge = 1 / 512f;
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(Axis.YP.rotationDegrees(yRot));
+		ms.rotate(Axis.YP.rotationDegrees(yRot));
 		ms.translate(nudge, 9.5f / 16f, flipped ? 14f / 16f - nudge : 2f / 16f + nudge);
 		ms.translate(-.5f, -.5f, -.5f);
-		ms.mulPose(Axis.XP.rotationDegrees((flipped ? 1 : -1) * (progress * 90 + 270)));
+		ms.rotate(Axis.XP.rotationDegrees((flipped ? 1 : -1) * (progress * 90 + 270)));
 	}
 
 	private static AABB flatTrackBox(BlockPos pos, Direction direction) {
@@ -247,7 +247,7 @@ public class StationRenderer extends SafeBlockEntityRenderer<StationBlockEntity>
 		private static BakedQuad tint(BakedQuad quad) {
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo tintedMaterial = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-				material.itemRenderType(), 0, material.shade(), material.lightEmission(), material.ambientOcclusion());
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), 0, material.shadeDirectionOverride(), material.lightEmission(), material.ambientOcclusion());
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(),
 				tintedMaterial, quad.bakedNormals(), quad.bakedColors());

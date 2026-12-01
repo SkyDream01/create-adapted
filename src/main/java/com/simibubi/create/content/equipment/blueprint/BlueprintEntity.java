@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.blueprint;
 
+import net.minecraft.util.Prediction;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -48,6 +49,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -67,9 +69,9 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemStackHandler;
+import com.simibubi.create.foundation.item.wrapper.InvWrapper;
 
 public class BlueprintEntity extends HangingEntity
 	implements IEntityWithComplexSpawn, SpecialEntityItemRequirement, ISyncPersistentData, IInteractionChecker {
@@ -423,7 +425,7 @@ public class BlueprintEntity extends HangingEntity
 
 					if (result.isEmpty()) {
 						success = false;
-					} else if (result.getCount() + amountCrafted > 64) {
+					} else if (result.getCount() + amountCrafted > Math.min(Item.ABSOLUTE_MAX_STACK_SIZE, result.getMaxStackSize())) {
 						success = false;
 					} else {
 						amountCrafted += result.getCount();
@@ -437,10 +439,10 @@ public class BlueprintEntity extends HangingEntity
 							level().playSound(null, player.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS,
 								.2f, 1f + level().getRandom().nextFloat());
 						player.getInventory()
-							.placeItemBackInInventory(result);
+							.placeItemBackInInventory(result, Prediction.SERVER_ONLY);
 						for (ItemStack itemStack : nonnulllist)
 							player.getInventory()
-								.placeItemBackInInventory(itemStack);
+								.placeItemBackInInventory(itemStack, Prediction.SERVER_ONLY);
 						firstPass = false;
 					}
 				}
@@ -602,7 +604,7 @@ public class BlueprintEntity extends HangingEntity
 
 	@Override
 	public boolean canPlayerUse(Player player) {
-		return player.distanceToSqr(this) <= 64;
+		return player.isWithinEntityInteractionRange(this, 8);
 	}
 
 }

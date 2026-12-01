@@ -1,9 +1,11 @@
 package com.simibubi.create.content.logistics.tableCloth;
 
+import net.minecraft.util.Prediction;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import net.minecraft.world.Clearable;
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.AllBlockEntityTypes;
@@ -58,7 +60,7 @@ import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
-public class TableClothBlockEntity extends SmartBlockEntity implements TransformableBlockEntity {
+public class TableClothBlockEntity extends SmartBlockEntity implements TransformableBlockEntity, Clearable {
 
 	public AbstractComputerBehaviour computerBehaviour;
 
@@ -238,7 +240,7 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 					player.setItemInHand(InteractionHand.MAIN_HAND, prevListItem);
 				else
 					player.getInventory()
-						.placeItemBackInInventory(prevListItem);
+						.placeItemBackInInventory(prevListItem, Prediction.SERVER_ONLY);
 			}
 
 			return ItemInteractionResult.SUCCESS;
@@ -284,7 +286,7 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 			player.setItemInHand(InteractionHand.MAIN_HAND, newListItem);
 		else
 			player.getInventory()
-				.placeItemBackInInventory(newListItem);
+				.placeItemBackInInventory(newListItem, Prediction.SERVER_ONLY);
 
 		return ItemInteractionResult.SUCCESS;
 	}
@@ -385,6 +387,11 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
 	public void invalidate() {
 		super.invalidate();
 		computerBehaviour.removePeripheral();
+	}
+
+	@Override
+	public void clearContent() {
+		manuallyAddedItems.clear();
 	}
 
 	public void transform(BlockEntity blockEntity, StructureTransform transform) {

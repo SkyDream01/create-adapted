@@ -1,6 +1,5 @@
 package com.simibubi.create.content.equipment.sandPaper;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 import org.joml.Matrix4f;
@@ -19,7 +18,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState.FoilType;
 import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ItemOwner;
@@ -110,7 +109,9 @@ public class SandPaperItemRenderer implements ItemModel {
 			this.transform = transform;
 		}
 
-		@Override public List<BakedQuad> prepareQuadList() { return delegate.prepareQuadList(); }
+		@Override public void setQuads(ItemQuads quads) {
+			delegate.setQuads(quads);
+		}
 		@Override public void setUsesBlockLight(boolean value) { delegate.setUsesBlockLight(value); }
 		@Override public void setExtents(Supplier<Vector3fc[]> extents) { delegate.setExtents(extents); }
 		@Override public void setParticleMaterial(Material.Baked material) { delegate.setParticleMaterial(material); }

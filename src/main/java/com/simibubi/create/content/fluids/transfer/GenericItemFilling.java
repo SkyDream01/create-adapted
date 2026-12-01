@@ -5,7 +5,6 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.potion.PotionFluidHandler;
 import com.simibubi.create.foundation.fluid.FluidHelper;
 
-import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,9 +16,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -28,35 +24,8 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public class GenericItemFilling {
 
-	/**
-	 * Checks if an ItemStack's IFluidHandlerItem is valid. Ideally, this check would
-	 * not be necessary. Unfortunately, some mods that copy the functionality of the
-	 * MilkBucketItem copy the FluidBucketWrapper capability that is patched in by
-	 * Forge without looking into what it actually does. In all cases this is
-	 * incorrect because having a non-bucket item turn into a bucket item does not
-	 * make sense.
-	 *
-	 * <p>This check is only necessary for filling since a FluidBucketWrapper will be
-	 * empty if it is initialized with a non-bucket item.
-	 *
-	 * @param stack The ItemStack.
-	 * @param fluidHandler The IFluidHandlerItem instance retrieved from the ItemStack.
-	 * @return If the IFluidHandlerItem is valid for the passed ItemStack.
-	 */
-	public static boolean isFluidHandlerValid(ItemStack stack, IFluidHandlerItem fluidHandler) {
-		// Not instanceof in case a correct subclass is made
-		if (fluidHandler.getClass() == FluidBucketWrapper.class) {
-			Item item = stack.getItem();
-			// Forge does not patch the FluidBucketWrapper onto subclasses of BucketItem
-			if (item.getClass() != BucketItem.class && item != Items.MILK_BUCKET) {
-				return false;
-			}
-		}
-		return true;
-	}
-
 	public static boolean canItemBeFilled(Level world, ItemStack stack) {
-		if (stack.getItem() == Items.GLASS_BOTTLE)
+		if (stack.is(Items.GLASS_BOTTLE) || stack.is(Items.BUCKET))
 			return true;
 		if (stack.getItem() == Items.MILK_BUCKET)
 			return false;
@@ -71,9 +40,6 @@ public class GenericItemFilling {
 	public static int getRequiredAmountForItem(Level world, ItemStack stack, FluidStack availableFluid) {
 		if (stack.getItem() == Items.GLASS_BOTTLE && canFillGlassBottleInternally(availableFluid))
 			return PotionFluidHandler.getRequiredAmountForFilledBottle(stack, availableFluid);
-		if (stack.getItem() == Items.BUCKET && canFillBucketInternally(availableFluid))
-			return 1000;
-
 		if (stack.getItem() == Items.BUCKET) {
 			Item filledBucket = availableFluid.getFluid()
 				.getBucket();
@@ -100,10 +66,6 @@ public class GenericItemFilling {
 			return true;
 		if (fluid.isSame(AllFluids.TEA.get()))
 			return true;
-		return false;
-	}
-
-	private static boolean canFillBucketInternally(FluidStack availableFluid) {
 		return false;
 	}
 

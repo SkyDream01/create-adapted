@@ -133,24 +133,24 @@ public class LinkRenderer {
 		switch (facing) {
 			case DOWN -> {
 				ms.translate(.5f, 1 - BUTTON_SURFACE_Y, first ? SECOND_BUTTON_Z : FIRST_BUTTON_Z);
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
 			case EAST -> {
 				ms.translate(BUTTON_SURFACE_Y, first ? FIRST_WALL_BUTTON_Y : SECOND_WALL_BUTTON_Y, .5f);
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
 			}
 			case NORTH -> {
 				ms.translate(.5f, first ? FIRST_WALL_BUTTON_Y : SECOND_WALL_BUTTON_Y, 1 - BUTTON_SURFACE_Y);
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 			}
 			case SOUTH -> ms.translate(.5f, first ? FIRST_WALL_BUTTON_Y : SECOND_WALL_BUTTON_Y, BUTTON_SURFACE_Y);
 			case UP -> {
 				ms.translate(.5f, BUTTON_SURFACE_Y, first ? FIRST_BUTTON_Z : SECOND_BUTTON_Z);
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
 			}
 			case WEST -> {
 				ms.translate(1 - BUTTON_SURFACE_Y, first ? FIRST_WALL_BUTTON_Y : SECOND_WALL_BUTTON_Y, .5f);
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
 			}
 		}
 

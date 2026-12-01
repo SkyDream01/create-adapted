@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:winter_succulent"
-      ]
-    }
+    "biomeswevegone:winter_succulent"
   ],
   "processing_time": 50,
   "results": [

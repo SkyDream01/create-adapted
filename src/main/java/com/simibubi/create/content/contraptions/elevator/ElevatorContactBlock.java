@@ -6,7 +6,6 @@ import org.jetbrains.annotations.Nullable;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -54,7 +53,6 @@ public class ElevatorContactBlock extends WrenchableDirectionalBlock
 	public static final BooleanProperty CALLING = BooleanProperty.create("calling");
 	public static final BooleanProperty POWERING = BrassDiodeBlock.POWERING;
 
-	public static final MapCodec<ElevatorContactBlock> CODEC = simpleCodec(ElevatorContactBlock::new);
 
 	public ElevatorContactBlock(Properties pProperties) {
 		super(pProperties);
@@ -195,7 +193,7 @@ public class ElevatorContactBlock extends WrenchableDirectionalBlock
 		return AllBlocks.REDSTONE_CONTACT.asStack();
 	}
 
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, @Nullable Direction side) {
+	public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, @Nullable Direction side) {
 		if (side == null)
 			return true;
 		return state.getValue(FACING) != side.getOpposite();
@@ -238,8 +236,4 @@ public class ElevatorContactBlock extends WrenchableDirectionalBlock
 		return state.getValue(POWERING) ? 10 : 0;
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends DirectionalBlock> codec() {
-		return CODEC;
-	}
 }

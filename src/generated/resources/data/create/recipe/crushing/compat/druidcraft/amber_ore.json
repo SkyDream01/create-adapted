@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "druidcraft:amber_ore"
-      ]
-    }
+    "druidcraft:amber_ore"
   ],
   "processing_time": 300,
   "results": [

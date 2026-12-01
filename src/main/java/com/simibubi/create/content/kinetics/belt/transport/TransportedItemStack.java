@@ -8,12 +8,12 @@ import com.simibubi.create.content.kinetics.belt.BeltHelper;
 import com.simibubi.create.content.kinetics.fan.processing.AllFanProcessingTypes;
 import com.simibubi.create.content.kinetics.fan.processing.FanProcessingType;
 import com.simibubi.create.content.logistics.box.PackageItem;
+import com.simibubi.create.foundation.item.ItemHelper;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
@@ -106,11 +106,11 @@ public class TransportedItemStack implements Comparable<TransportedItemStack> {
 
 	public static TransportedItemStack read(CompoundTag nbt, HolderLookup.Provider registries) {
 		ItemStack itemStack = ItemStack.EMPTY;
-		Tag stackTag = nbt.get("Stack");
-		if (stackTag != null)
-			itemStack = ItemStack.OPTIONAL_CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), stackTag)
+		var stackTag = nbt.getCompound("Stack").or(() -> nbt.getCompound("Item"));
+		if (stackTag.isPresent())
+			itemStack = ItemStack.OPTIONAL_CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE),
+					ItemHelper.migrateLegacyStack(stackTag.get()))
 				.resultOrPartial(error -> Create.LOGGER.error("Failed to deserialize transported item stack: {}", error))
-				.map(result -> result.getFirst())
 				.orElse(ItemStack.EMPTY);
 
 		TransportedItemStack transported = new TransportedItemStack(itemStack);

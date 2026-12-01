@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "silentgems:heliodor_ore"
-      ]
-    }
+    "silentgems:heliodor_ore"
   ],
   "processing_time": 350,
   "results": [

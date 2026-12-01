@@ -112,7 +112,7 @@ public final class CatnipNeoforgeClient {
 			GHOST_BUFFER.upload();
 			var executeInfo = GHOST_BUFFER.getExecuteInfo(draw);
 			if (executeInfo != null)
-				type.prepare().drawFromBuffer(executeInfo);
+				type.prepare().drawFromBuffer(executeInfo, event.getRenderPass());
 			GHOST_BUFFER.endFrame();
 		}
 

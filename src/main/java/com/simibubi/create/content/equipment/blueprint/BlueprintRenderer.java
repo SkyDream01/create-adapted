@@ -65,8 +65,8 @@ public class BlueprintRenderer
 			.getStandaloneModel(modelKey);
 
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(-state.yRot));
-		ms.mulPose(Axis.XP.rotationDegrees(90 + state.xRot));
+		ms.rotate(Axis.YP.rotationDegrees(-state.yRot));
+		ms.rotate(Axis.XP.rotationDegrees(90 + state.xRot));
 		ms.translate(-.5, -1 / 32f, -.5);
 		if (state.size == 2)
 			ms.translate(.5, 0, -.5);
@@ -84,8 +84,8 @@ public class BlueprintRenderer
 		int itemLight = Mth.floor(skyLight + .5) << 20 | (Mth.floor(blockLight + .5) & 0xf) << 4;
 
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(-state.yRot));
-		ms.mulPose(Axis.XP.rotationDegrees(state.xRot));
+		ms.rotate(Axis.YP.rotationDegrees(-state.yRot));
+		ms.rotate(Axis.XP.rotationDegrees(state.xRot));
 		ms.translate(0, 0, 1 / 32f + .001);
 		if (state.size == 3)
 			ms.translate(-1, -1, 0);

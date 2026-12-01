@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:richea"
-      ]
-    }
+    "biomeswevegone:richea"
   ],
   "processing_time": 50,
   "results": [

@@ -508,9 +508,9 @@ public class OrientedContraptionEntity extends AbstractContraptionEntity {
 		}
 
 		matrixStack.translate(.5f, .5f, .5f);
-		matrixStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angleYaw));
-		matrixStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(anglePitch));
-		matrixStack.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angleInitialYaw));
+		matrixStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(angleYaw));
+		matrixStack.rotate(com.mojang.math.Axis.ZP.rotationDegrees(anglePitch));
+		matrixStack.rotate(com.mojang.math.Axis.YP.rotationDegrees(angleInitialYaw));
 		matrixStack.translate(-.5f, -.5f, -.5f);
 	}
 

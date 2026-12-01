@@ -4,7 +4,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
 
 public class ItemHandlerContainer implements Container {
 	protected final IItemHandlerModifiable inv;

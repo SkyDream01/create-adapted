@@ -29,7 +29,7 @@ public class NeoforgeMeshEmitter extends MeshEmitter {
 	public void put(PoseStack.Pose pose, BakedQuad quad, QuadInstance instance, BlockAndTintGetter level,
 		BlockPos pos, BlockState state) {
 		var info = quad.materialInfo();
-		Material material = blockMaterialFunction.apply(renderType, info.shade(), info.ambientOcclusion());
+		Material material = blockMaterialFunction.apply(renderType, true, info.ambientOcclusion());
 		if (material == null)
 			return;
 

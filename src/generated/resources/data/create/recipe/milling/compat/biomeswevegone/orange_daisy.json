@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:orange_daisy"
-      ]
-    }
+    "biomeswevegone:orange_daisy"
   ],
   "processing_time": 50,
   "results": [

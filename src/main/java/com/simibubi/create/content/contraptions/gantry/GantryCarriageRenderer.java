@@ -74,13 +74,13 @@ public class GantryCarriageRenderer extends KineticBlockEntityRenderer<GantryCar
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees((alongFirst ^ facing.getAxis() == Axis.X) ? 0 : 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees((alongFirst ^ facing.getAxis() == Axis.X) ? 0 : 90));
 		ms.translate(0, -9 / 16f, 0);
 		// The submitted standalone model has the opposite local handedness from the
 		// Flywheel partial used by GantryCarriageVisual.
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(angleForBE));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(angleForBE));
 		ms.translate(0, 9 / 16f, 0);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), cogs, BlockModelRenderState.EMPTY_TINTS,

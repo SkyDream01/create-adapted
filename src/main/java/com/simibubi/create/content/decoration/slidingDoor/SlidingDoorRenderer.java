@@ -119,10 +119,10 @@ public class SlidingDoorRenderer extends SafeBlockEntityRenderer<SlidingDoorBloc
 			rotateCentered(ms, Axis.YP, AngleHelper.horizontalAngle(facing.getClockWise()));
 			if (flip)
 				ms.translate(0, 0, 1);
-			ms.mulPose(Axis.YP.rotationDegrees(91 * f * value * value));
+			ms.rotate(Axis.YP.rotationDegrees(91 * f * value * value));
 			if (!left) {
 				ms.translate(0, 0, f / 2f);
-				ms.mulPose(Axis.YP.rotationDegrees(-181 * f * value * value));
+				ms.rotate(Axis.YP.rotationDegrees(-181 * f * value * value));
 			}
 			if (flip)
 				ms.translate(0, 0, -1 / 2f);
@@ -141,7 +141,7 @@ public class SlidingDoorRenderer extends SafeBlockEntityRenderer<SlidingDoorBloc
 
 	private static void rotateCentered(PoseStack ms, com.mojang.math.Axis axis, float degrees) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(axis.rotationDegrees(degrees));
+		ms.rotate(axis.rotationDegrees(degrees));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 

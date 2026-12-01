@@ -5,9 +5,8 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-import org.jetbrains.annotations.Nullable;
-
 import org.apache.commons.lang3.mutable.MutableInt;
+import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.content.logistics.box.PackageEntity;
 import com.simibubi.create.foundation.block.IBE;
@@ -16,10 +15,12 @@ import com.simibubi.create.foundation.mixin.accessor.ItemStackHandlerAccessor;
 import net.createmod.catnip.api.data.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -27,13 +28,31 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class ItemHelper {
+	public static CompoundTag migrateLegacyStack(CompoundTag stack) {
+		boolean oldCount = stack.contains("Count") && !stack.contains("count");
+		CompoundTag components = stack.getCompoundOrEmpty("components");
+		var enchantments = components.getCompoundOrEmpty("minecraft:enchantments").getCompound("levels");
+		var storedEnchantments = components.getCompoundOrEmpty("minecraft:stored_enchantments").getCompound("levels");
+		if (!oldCount && enchantments.isEmpty() && storedEnchantments.isEmpty())
+			return stack;
+
+		CompoundTag migrated = stack.copy();
+		if (oldCount) {
+			migrated.putInt("count", migrated.getIntOr("Count", 1));
+			migrated.remove("Count");
+		}
+		CompoundTag migratedComponents = migrated.getCompoundOrEmpty("components");
+		enchantments.ifPresent(levels -> migratedComponents.put("minecraft:enchantments", levels.copy()));
+		storedEnchantments.ifPresent(levels -> migratedComponents.put("minecraft:stored_enchantments", levels.copy()));
+		return migrated;
+	}
 
 	public static boolean sameItem(ItemStack stack, ItemStack otherStack) {
 		return !otherStack.isEmpty() && stack.is(otherStack.getItem());
@@ -118,30 +137,32 @@ public class ItemHelper {
 	}
 
 	public static int calcRedstoneFromInventory(@Nullable IItemHandler inv) {
-		if (inv == null)
+		if (inv == null) {
 			return 0;
-		int i = 0;
-		float f = 0.0F;
-		int totalSlots = inv.getSlots();
+		} else {
+			float f = 0.0F;
+			int totalSlots = inv.getSlots();
 
-		for (int j = 0; j < inv.getSlots(); ++j) {
-			int slotLimit = inv.getSlotLimit(j);
-			if (slotLimit == 0) {
-				totalSlots--;
-				continue;
+			for (int i = 0; i < inv.getSlots(); i++) {
+				int slotLimit = inv.getSlotLimit(i);
+				if (slotLimit == 0) {
+					totalSlots--;
+					continue;
+				}
+
+				ItemStack stack = inv.getStackInSlot(i);
+				if (!stack.isEmpty()) {
+					int maxStackSize = Math.min(slotLimit, stack.getMaxStackSize());
+					f += Math.min(1f, (float) stack.getCount() / (float) maxStackSize);
+				}
 			}
-			ItemStack itemstack = inv.getStackInSlot(j);
-			if (!itemstack.isEmpty()) {
-				f += (float) itemstack.getCount() / (float) Math.min(slotLimit, itemstack.getMaxStackSize());
-				++i;
-			}
+
+			if (totalSlots == 0)
+				return 0;
+
+			f /= (float) totalSlots;
+			return Mth.lerpDiscrete(f, 0, 15);
 		}
-
-		if (totalSlots == 0)
-			return 0;
-
-		f = f / totalSlots;
-		return Mth.floor(f * 14.0F) + (i > 0 ? 1 : 0);
 	}
 
 	public static List<Pair<Ingredient, MutableInt>> condenseIngredients(NonNullList<Ingredient> recipeIngredients) {
@@ -199,7 +220,7 @@ public class ItemHelper {
 	}
 
 	public static ItemStack extract(IItemHandler inv, Predicate<ItemStack> test, boolean simulate) {
-		return extract(inv, test, ExtractionCountMode.UPTO, 64, simulate);
+		return extract(inv, test, ExtractionCountMode.UPTO, Item.ABSOLUTE_MAX_STACK_SIZE, simulate);
 	}
 
 	public static ItemStack extract(IItemHandler inv, Predicate<ItemStack> test, int exactAmount, boolean simulate) {
@@ -277,7 +298,7 @@ public class ItemHelper {
 	public static ItemStack extract(IItemHandler inv, Predicate<ItemStack> test,
 									Function<ItemStack, Integer> amountFunction, boolean simulate) {
 		ItemStack extracting = ItemStack.EMPTY;
-		int maxExtractionCount = 64;
+		int maxExtractionCount = Item.ABSOLUTE_MAX_STACK_SIZE;
 
 		for (int slot = 0; slot < inv.getSlots(); slot++) {
 			if (extracting.isEmpty()) {
@@ -342,7 +363,7 @@ public class ItemHelper {
 	}
 
 	public static void fillItemStackHandler(ItemContainerContents contents, ItemStackHandler inv) {
-		List<ItemStack> itemStacks = contents.allItemsCopyStream().toList();
+		List<ItemStack> itemStacks = contents.itemCopies().toList();
 
 		for (int i = 0; i < itemStacks.size(); i++) {
 			inv.setStackInSlot(i, itemStacks.get(i));

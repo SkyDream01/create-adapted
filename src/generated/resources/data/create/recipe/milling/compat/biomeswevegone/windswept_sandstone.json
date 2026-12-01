@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:windswept_sandstone"
-      ]
-    }
+    "biomeswevegone:windswept_sandstone"
   ],
   "processing_time": 150,
   "results": [

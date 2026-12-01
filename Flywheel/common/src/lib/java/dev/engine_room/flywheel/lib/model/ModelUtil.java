@@ -17,6 +17,7 @@ import dev.engine_room.flywheel.lib.memory.MemoryBlock;
 import dev.engine_room.flywheel.lib.vertex.PosVertexView;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.Sheets;
 
 public final class ModelUtil {
@@ -91,11 +92,9 @@ public final class ModelUtil {
 			return Materials.TRANSLUCENT_ENTITY;
 		}
 
-		if (renderType == RenderTypes.glint() || renderType == RenderTypes.glintTranslucent()) {
+		if (renderType == RenderTypes.itemCutoutGlint(TextureAtlas.LOCATION_ITEMS)
+			|| renderType == RenderTypes.itemTranslucentGlint(TextureAtlas.LOCATION_ITEMS)) {
 			return Materials.GLINT;
-		}
-		if (renderType == RenderTypes.entityGlint()) {
-			return Materials.GLINT_ENTITY;
 		}
 		return null;
 	}

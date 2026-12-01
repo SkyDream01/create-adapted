@@ -3,7 +3,7 @@ package com.simibubi.create.foundation.model;
 import java.util.Arrays;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.vertex.VertexFormat;
 
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.util.Mth;

@@ -69,7 +69,7 @@ public class BellRenderer<BE extends AbstractBellBlockEntity> extends SafeBlockE
 		ms.translate(.5, .5, .5);
 		if (bellState.isRinging && bellState.ringDirection != null)
 			rotateAround(ms, bellState.ringDirection.getCounterClockWise(), getSwingAngle(bellState.ringingTime));
-		ms.mulPose(Axis.YP.rotationDegrees(yRotation));
+		ms.rotate(Axis.YP.rotationDegrees(yRotation));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(bell),
 			BlockModelRenderState.EMPTY_TINTS, state.lightCoords, 0, 0);
@@ -79,9 +79,9 @@ public class BellRenderer<BE extends AbstractBellBlockEntity> extends SafeBlockE
 	private static void rotateAround(PoseStack ms, Direction axis, float angle) {
 		float signedAngle = axis.getAxisDirection() == Direction.AxisDirection.POSITIVE ? angle : -angle;
 		switch (axis.getAxis()) {
-		case X -> ms.mulPose(Axis.XP.rotation(signedAngle));
-		case Y -> ms.mulPose(Axis.YP.rotation(signedAngle));
-		case Z -> ms.mulPose(Axis.ZP.rotation(signedAngle));
+		case X -> ms.rotate(Axis.XP.rotation(signedAngle));
+		case Y -> ms.rotate(Axis.YP.rotation(signedAngle));
+		case Z -> ms.rotate(Axis.ZP.rotation(signedAngle));
 		}
 	}
 

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.mounted;
 
+import net.minecraft.util.Prediction;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,7 +8,6 @@ import org.jetbrains.annotations.Nullable;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
@@ -73,7 +73,6 @@ public class CartAssemblerBlock extends BaseRailBlock
 	public static final Property<CartAssembleRailType> RAIL_TYPE =
 		EnumProperty.create("rail_type", CartAssembleRailType.class);
 
-	public static final MapCodec<CartAssemblerBlock> CODEC = simpleCodec(CartAssemblerBlock::new);
 
 	public CartAssemblerBlock(Properties properties) {
 		super(true, properties);
@@ -182,7 +181,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 			if (!player.isCreative()) {
 				stack.shrink(1);
 				player.getInventory()
-					.placeItemBackInInventory(new ItemStack(previousItem));
+					.placeItemBackInInventory(new ItemStack(previousItem), Prediction.SERVER_ONLY);
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -235,7 +234,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 	@Override
 	@NotNull
 	public PushReaction getPistonPushReaction(@NotNull BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 	@Override
@@ -290,7 +289,7 @@ public class CartAssemblerBlock extends BaseRailBlock
 		if (player != null && !player.isCreative())
 			getDropsNoRail(state, (ServerLevel) world, pos, world.getBlockEntity(pos), player, context.getItemInHand())
 				.forEach(itemStack -> player.getInventory()
-					.placeItemBackInInventory(itemStack));
+					.placeItemBackInInventory(itemStack, Prediction.SERVER_ONLY));
 		if (world instanceof ServerLevel)
 			state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true);
 		world.setBlockAndUpdate(pos, getRailBlock(state));
@@ -373,8 +372,4 @@ public class CartAssemblerBlock extends BaseRailBlock
 		}
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends BaseRailBlock> codec() {
-		return CODEC;
-	}
 }

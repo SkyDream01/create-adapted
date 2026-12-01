@@ -3,7 +3,6 @@ package com.simibubi.create.content.contraptions.actors.plough;
 import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.contraptions.actors.AttachedActorBlock;
 
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +13,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class PloughBlock extends AttachedActorBlock {
 
-	public static final MapCodec<PloughBlock> CODEC = simpleCodec(PloughBlock::new);
 
 	public PloughBlock(Properties p_i48377_1_) {
 		super(p_i48377_1_);
@@ -34,8 +32,4 @@ public class PloughBlock extends AttachedActorBlock {
 
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

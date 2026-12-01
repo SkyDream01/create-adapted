@@ -4,7 +4,7 @@ import org.lwjgl.opengl.GL32;
 import org.lwjgl.opengl.GL46;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
-import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.renderpearl.backend.opengl.GlTexture;
 
 import dev.engine_room.flywheel.backend.NoiseTextures;
 import dev.engine_room.flywheel.backend.Samplers;
@@ -47,17 +47,7 @@ public class OitFramebuffer {
 	 * Set up the framebuffer.
 	 */
 	public void prepare() {
-		RenderTarget renderTarget;
-
-		if (Minecraft.getInstance().gameRenderer.gameRenderState().useShaderTransparency()) {
-			renderTarget = Minecraft.getInstance().levelRenderer.itemEntityTarget();
-
-			renderTarget.copyDepthFrom(Minecraft.getInstance()
-					.gameRenderer.mainRenderTarget());
-		} else {
-			renderTarget = Minecraft.getInstance()
-					.gameRenderer.mainRenderTarget();
-		}
+		RenderTarget renderTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 
 		maybeResizeFBO(renderTarget.width, renderTarget.height);
 
@@ -175,9 +165,7 @@ public class OitFramebuffer {
 	 * Composite the accumulated luminance onto the main framebuffer.
 	 */
 	public void composite() {
-		RenderTarget target = Minecraft.getInstance().gameRenderer.gameRenderState().useShaderTransparency()
-			? Minecraft.getInstance().levelRenderer.itemEntityTarget()
-			: Minecraft.getInstance().gameRenderer.mainRenderTarget();
+		RenderTarget target = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 		bindOutput(target);
 
 		// The composite shader writes out the closest depth to gl_FragDepth.

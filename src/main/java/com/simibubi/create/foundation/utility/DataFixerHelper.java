@@ -14,12 +14,20 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.DSL;
 import com.mojang.serialization.Dynamic;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.datafix.fixes.References;
 
 @ApiStatus.Internal
 public class DataFixerHelper {
 	private static final Set<BlockPosFixer> BLOCK_POS_FIXERS = new HashSet<>();
 	public static final Set<BlockPosFixer> BLOCK_POS_FIXERS_VIEW = Collections.unmodifiableSet(BLOCK_POS_FIXERS);
+
+	public static BlockPos readBlockPos(CompoundTag tag, String key) {
+		if (tag.get(key) instanceof CompoundTag pos)
+			return new BlockPos(pos.getIntOr("X", 0), pos.getIntOr("Y", 0), pos.getIntOr("Z", 0));
+		return tag.read(key, BlockPos.CODEC).orElse(BlockPos.ZERO);
+	}
 
 	static {
 		addBlockPosFixer(References.ENTITY, "minecraft:item", Set.of("BypassCrushingWheel"));

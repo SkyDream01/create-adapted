@@ -76,8 +76,8 @@ public class ChuteRenderer extends SafeBlockEntityRenderer<ChuteBlockEntity> {
 		} else {
 			ms.scale(.5f, .5f, .5f);
 			float angle = itemPosition * 180;
-			ms.mulPose(Axis.XP.rotationDegrees(angle));
-			ms.mulPose(Axis.YP.rotationDegrees(angle));
+			ms.rotate(Axis.XP.rotationDegrees(angle));
+			ms.rotate(Axis.YP.rotationDegrees(angle));
 		}
 
 		ItemStackRenderState itemState = new ItemStackRenderState();

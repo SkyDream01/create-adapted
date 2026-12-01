@@ -126,7 +126,7 @@ public class KineticBlockEntityRenderer<T extends KineticBlockEntity> extends Sa
 
 	protected void transformRotatingModel(T be, PoseStack ms, float partialTicks) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(getRotationAxisOf(be), getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be), partialTicks)));
+		ms.rotate(rotation(getRotationAxisOf(be), getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be), partialTicks)));
 		ms.translate(-.5, -.5, -.5);
 	}
 
@@ -140,7 +140,7 @@ public class KineticBlockEntityRenderer<T extends KineticBlockEntity> extends Sa
 		Axis axis = getRotationAxisOf(be);
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis)));
+		ms.rotate(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis)));
 		ms.translate(-.5, -.5, -.5);
 		superBuffer.reset()
 			.light(light)

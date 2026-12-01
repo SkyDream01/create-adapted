@@ -41,7 +41,7 @@ public class TurntableRenderer extends KineticBlockEntityRenderer<TurntableBlock
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(Axis.Y, getAngleForBe(be, be.getBlockPos(), Axis.Y, kineticState.partialTicks)));
+		ms.rotate(rotation(Axis.Y, getAngleForBe(be, be.getBlockPos(), Axis.Y, kineticState.partialTicks)));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), turntable, BlockModelRenderState.EMPTY_TINTS,
 			state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

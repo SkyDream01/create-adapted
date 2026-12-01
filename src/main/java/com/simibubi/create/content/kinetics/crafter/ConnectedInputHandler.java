@@ -29,9 +29,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.wrapper.CombinedInvWrapper;
 
 public class ConnectedInputHandler {
 

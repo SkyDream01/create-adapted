@@ -112,7 +112,7 @@ public class CreativeCrateRenderer extends SafeBlockEntityRenderer<CreativeCrate
 	}
 
 	private static void rotateToTop(PoseStack ms) {
-		ms.mulPose(Axis.XP.rotationDegrees(270));
+		ms.rotate(Axis.XP.rotationDegrees(270));
 	}
 
 	private static void renderFilterCorners(Pose pose, VertexConsumer consumer) {

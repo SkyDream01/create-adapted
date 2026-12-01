@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.mechanicalArm;
 
+import com.simibubi.create.foundation.item.BlockEntityPlacementItem;
 import net.createmod.catnip.platform.CatnipServices;
 
 import net.minecraft.core.BlockPos;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ArmItem extends BlockItem {
+public class ArmItem extends BlockItem implements BlockEntityPlacementItem {
 
 	public ArmItem(Block p_i48527_1_, Properties p_i48527_2_) {
 		super(p_i48527_1_, p_i48527_2_);
@@ -31,11 +32,11 @@ public class ArmItem extends BlockItem {
 		return super.useOn(ctx);
 	}
 
-	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack p_195943_4_,
+	public boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack p_195943_4_,
 		BlockState p_195943_5_) {
 		if (!world.isClientSide() && player instanceof ServerPlayer sp)
 			CatnipServices.NETWORK.sendToClient(sp, new ArmPlacementPacket.ClientBoundRequest(pos));
-		return super.updateCustomBlockEntityTag(pos, world, player, p_195943_4_, p_195943_5_);
+		return net.minecraft.world.item.BlockItem.updateCustomBlockEntityTag(world, player, pos, p_195943_4_);
 	}
 
 	public boolean canAttackBlock(BlockState state, Level world, BlockPos pos, Player p_195938_4_) {

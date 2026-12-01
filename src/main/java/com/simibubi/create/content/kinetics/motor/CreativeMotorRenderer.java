@@ -46,7 +46,7 @@ public class CreativeMotorRenderer extends KineticBlockEntityRenderer<CreativeMo
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(getRotationAxisOf(be), getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be),
+		ms.rotate(rotation(getRotationAxisOf(be), getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be),
 			kineticState.partialTicks)));
 		ms.translate(facing.getStepX() * .25, facing.getStepY() * .25, facing.getStepZ() * .25);
 		switch (facing.getAxis()) {

@@ -134,10 +134,10 @@ public class HarvesterRenderer extends SafeBlockEntityRenderer<HarvesterBlockEnt
 	private static void transform(BlockState blockState, float angle, PoseStack ms) {
 		Direction facing = blockState.getValue(HarvesterBlock.FACING);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(PIVOT.x, PIVOT.y, PIVOT.z);
-		ms.mulPose(Axis.XN.rotation(angle));
+		ms.rotate(Axis.XN.rotation(angle));
 		ms.translate(-PIVOT.x, -PIVOT.y, -PIVOT.z);
 	}
 

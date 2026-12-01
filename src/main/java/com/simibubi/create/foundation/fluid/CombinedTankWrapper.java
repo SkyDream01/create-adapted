@@ -2,8 +2,8 @@ package com.simibubi.create.foundation.fluid;
 
 import net.createmod.catnip.api.data.Iterate;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.EmptyFluidHandler;
 
 /**
  * Combines multiple IFluidHandlers into one interface (See CombinedInvWrapper

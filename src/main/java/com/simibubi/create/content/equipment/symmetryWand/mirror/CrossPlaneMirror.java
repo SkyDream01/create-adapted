@@ -97,7 +97,7 @@ public class CrossPlaneMirror extends SymmetryMirror {
 		if (((Align) orientation) == Align.Y)
 			return;
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(45));
+		ms.rotate(Axis.YP.rotationDegrees(45));
 		ms.translate(-.5, -.5, -.5);
 	}
 

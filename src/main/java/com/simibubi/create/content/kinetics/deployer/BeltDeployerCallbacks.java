@@ -154,7 +154,7 @@ public class BeltDeployerCallbacks {
 					player.setItemInHand(InteractionHand.MAIN_HAND, leftover);
 				} else {
 					if (!player.getInventory().add(leftover)) {
-						player.drop(leftover, false);
+						player.drop(leftover, false, net.minecraft.util.Prediction.SERVER_ONLY);
 					}
 				}
 			}

@@ -66,9 +66,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
@@ -567,7 +567,7 @@ public class PackagerBlockEntity extends SmartBlockEntity implements Clearable {
 		if (!(blockEntity instanceof SignBlockEntity sign))
 			return null;
 		for (boolean front : Iterate.trueAndFalse) {
-			SignText text = sign.getText(front);
+			SignText text = sign.getText(front ? net.minecraft.world.level.block.entity.SignTextSlot.FRONT : net.minecraft.world.level.block.entity.SignTextSlot.BACK);
 			String address = "";
 			for (Component component : text.getMessages(false)) {
 				String string = component.getString();

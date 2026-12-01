@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.sandPaper;
 
+import net.minecraft.util.Prediction;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import com.simibubi.create.AllDataComponents;
@@ -122,7 +123,7 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 
 			Inventory playerInv = player.getInventory();
 			if (!polished.isEmpty()) {
-				playerInv.placeItemBackInInventory(polished);
+				playerInv.placeItemBackInInventory(polished, Prediction.SERVER_ONLY);
 			}
 
 			stack.remove(AllDataComponents.SAND_PAPER_POLISHING);
@@ -148,7 +149,7 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 			ItemStack toPolish = stack.get(AllDataComponents.SAND_PAPER_POLISHING).item();
 			//noinspection DataFlowIssue - toPolish won't be null as we do call .has before calling .get
 			player.getInventory()
-				.placeItemBackInInventory(toPolish);
+				.placeItemBackInInventory(toPolish, Prediction.SERVER_ONLY);
 			stack.remove(AllDataComponents.SAND_PAPER_POLISHING);
 			return true;
 		}
@@ -163,12 +164,13 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 		BlockPos pos = context.getClickedPos();
 		BlockState state = level.getBlockState(pos);
 
-		BlockState newState = state.getToolModifiedState(context, ItemAbilities.AXE_SCRAPE, false);
+		BlockState newState = net.minecraft.world.level.block.WeatheringCopper.getPrevious(state).orElse(null);
 		if (newState != null) {
 			AllSoundEvents.SANDING_LONG.play(level, player, pos, 1, 1 + (level.getRandom().nextFloat() * 0.5f - 1f) / 5f);
 			level.levelEvent(player, LevelEvent.PARTICLES_SCRAPE, pos, 0); // Spawn particles
 		} else {
-			newState = state.getToolModifiedState(context, ItemAbilities.AXE_WAX_OFF, false);
+			var unwaxed = net.minecraft.world.item.HoneycombItem.WAX_OFF_BY_BLOCK.get().get(state.getBlock());
+			newState = unwaxed == null ? null : unwaxed.withPropertiesOf(state);
 			if (newState != null) {
 				AllSoundEvents.SANDING_LONG.play(level, player, pos, 1,
 					1 + (level.getRandom().nextFloat() * 0.5f - 1f) / 5f);
@@ -186,9 +188,6 @@ public class SandPaperItem extends Item implements CustomUseEffectsItem {
 		return InteractionResult.PASS;
 	}
 
-	public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
-		return itemAbility == ItemAbilities.AXE_SCRAPE || itemAbility == ItemAbilities.AXE_WAX_OFF;
-	}
 
 	@Override
 	public TriState shouldTriggerUseEffects(ItemStack stack, LivingEntity entity) {

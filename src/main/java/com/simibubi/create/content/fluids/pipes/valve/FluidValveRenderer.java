@@ -62,9 +62,9 @@ public class FluidValveRenderer extends KineticBlockEntityRenderer<FluidValveBlo
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(pointerRotationOffset + pointerRotation));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(pointerRotationOffset + pointerRotation));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), pointer, BlockModelRenderState.EMPTY_TINTS,
 			state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

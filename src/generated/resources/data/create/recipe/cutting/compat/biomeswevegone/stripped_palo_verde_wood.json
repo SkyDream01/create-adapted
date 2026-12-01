@@ -7,12 +7,7 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:stripped_palo_verde_wood"
-      ]
-    }
+    "biomeswevegone:stripped_palo_verde_wood"
   ],
   "processing_time": 50,
   "results": [

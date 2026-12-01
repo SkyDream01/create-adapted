@@ -20,7 +20,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
 
 public class SmartFluidTankBehaviour extends BlockEntityBehaviour {
 
@@ -281,12 +281,9 @@ public class SmartFluidTankBehaviour extends BlockEntityBehaviour {
 
 		public void readNBT(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
 			fluidLevel.readNBT(compound.getCompoundOrEmpty("Level"), clientPacket);
-			if (!compound.contains("Fluid")) {
-				tank.setFluid(FluidStack.EMPTY);
-				renderedFluid = FluidStack.EMPTY;
-				return;
-			}
 			Tag fluidTag = compound.get("Fluid");
+			if (fluidTag == null && compound.get("TankContent") instanceof CompoundTag legacyTank)
+				fluidTag = legacyTank.get("Fluid");
 			if (fluidTag == null) {
 				tank.setFluid(FluidStack.EMPTY);
 				renderedFluid = FluidStack.EMPTY;

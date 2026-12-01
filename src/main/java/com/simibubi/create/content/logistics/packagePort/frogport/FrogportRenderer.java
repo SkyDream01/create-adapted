@@ -169,14 +169,14 @@ public class FrogportRenderer extends SmartBlockEntityRenderer<FrogportBlockEnti
 
 	private static void transformAtHeadPivot(PoseStack ms, float pitch, float tongueScale) {
 		ms.translate(8 / 16f, 10 / 16f, 11 / 16f);
-		ms.mulPose(Axis.XP.rotationDegrees(pitch));
+		ms.rotate(Axis.XP.rotationDegrees(pitch));
 		ms.scale(1, 1, tongueScale);
 		ms.translate(-8 / 16f, -10 / 16f, -11 / 16f);
 	}
 
 	private static void rotateCenteredY(PoseStack ms, float yaw) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(yaw));
+		ms.rotate(Axis.YP.rotationDegrees(yaw));
 		ms.translate(-.5, -.5, -.5);
 	}
 

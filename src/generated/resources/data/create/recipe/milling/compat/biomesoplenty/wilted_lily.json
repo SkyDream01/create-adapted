@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomesoplenty:wilted_lily"
-      ]
-    }
+    "biomesoplenty:wilted_lily"
   ],
   "processing_time": 50,
   "results": [

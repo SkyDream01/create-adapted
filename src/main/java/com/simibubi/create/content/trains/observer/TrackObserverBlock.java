@@ -39,7 +39,7 @@ public class TrackObserverBlock extends Block implements IBE<TrackObserverBlockE
 		return blockState.getValue(POWERED) ? 15 : 0;
 	}
 
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		return true;
 	}
 

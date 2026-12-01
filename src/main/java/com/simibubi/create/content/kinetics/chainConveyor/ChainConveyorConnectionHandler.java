@@ -142,7 +142,7 @@ public class ChainConveyorConnectionHandler {
 			firstPos = pos;
 			firstDim = level.dimension();
 			lastStatusKey = null;
-			player.swing(player.getUsedItemHand());
+			player.swing(player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 			displayPreviewStatus("chain_conveyor.select_second", ChatFormatting.WHITE);
 			return true;
 		}

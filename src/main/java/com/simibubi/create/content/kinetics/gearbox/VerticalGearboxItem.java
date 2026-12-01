@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.gearbox;
 
+import com.simibubi.create.foundation.item.BlockEntityPlacementItem;
 import java.util.Map;
 
 import com.simibubi.create.AllBlocks;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-public class VerticalGearboxItem extends BlockItem {
+public class VerticalGearboxItem extends BlockItem implements BlockEntityPlacementItem {
 
 	public VerticalGearboxItem(Properties builder) {
 		super(AllBlocks.GEARBOX.get(), builder);
@@ -29,7 +30,7 @@ public class VerticalGearboxItem extends BlockItem {
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack stack, BlockState state) {
+	public boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack stack, BlockState state) {
 		Axis prefferedAxis = null;
 		for (Direction side : Iterate.horizontalDirections) {
 			BlockState blockState = world.getBlockState(pos.relative(side));
@@ -49,7 +50,7 @@ public class VerticalGearboxItem extends BlockItem {
 				.getClockWise()
 				.getAxis() : prefferedAxis == Axis.X ? Axis.Z : Axis.X;
 		world.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.AXIS, axis));
-		return super.updateCustomBlockEntityTag(pos, world, player, stack, state);
+		return net.minecraft.world.item.BlockItem.updateCustomBlockEntityTag(world, player, pos, stack);
 	}
 
 }

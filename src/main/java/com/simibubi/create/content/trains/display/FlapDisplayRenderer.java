@@ -62,10 +62,10 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(be.getBlockState()
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(be.getBlockState()
 			.getValue(FlapDisplayBlock.HORIZONTAL_FACING))));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
-		ms.mulPose(com.mojang.math.Axis.YP.rotation(
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
+		ms.rotate(com.mojang.math.Axis.YP.rotation(
 			getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be), partialTicks)));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(cogwheel),
@@ -77,7 +77,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 		float scale = 1 / 32f;
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(be.getBlockState()
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(be.getBlockState()
 			.getValue(FlapDisplayBlock.HORIZONTAL_FACING))));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(0, 1, 13 / 16f);
@@ -149,7 +149,7 @@ public class FlapDisplayRenderer extends KineticBlockEntityRenderer<FlapDisplayB
 			false, false, 0).visit(new Font.GlyphVisitor() {
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
-					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL, true),
+					collector.submitCustomGeometry(ms, renderable.renderType(Font.DisplayMode.NORMAL),
 						(pose, consumer) -> renderable.render(pose.pose(), consumer, light, false));
 				}
 			});

@@ -51,7 +51,7 @@ public class FlywheelRenderer extends KineticBlockEntityRenderer<FlywheelBlockEn
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, angle / 180 * (float) Math.PI));
+		ms.rotate(rotation(axis, angle / 180 * (float) Math.PI));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, getRotatingRenderType(parts), parts, BlockModelRenderState.EMPTY_TINTS,
 			state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

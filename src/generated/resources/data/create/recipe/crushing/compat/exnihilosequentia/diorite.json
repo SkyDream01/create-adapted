@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "minecraft:diorite"
-      ]
-    }
+    "minecraft:diorite"
   ],
   "processing_time": 350,
   "results": [

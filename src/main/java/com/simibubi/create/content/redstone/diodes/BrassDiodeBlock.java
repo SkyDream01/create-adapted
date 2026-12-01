@@ -2,7 +2,6 @@ package com.simibubi.create.content.redstone.diodes;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -31,7 +30,6 @@ public class BrassDiodeBlock extends AbstractDiodeBlock implements IBE<BrassDiod
 	public static final BooleanProperty POWERING = BooleanProperty.create("powering");
 	public static final BooleanProperty INVERTED = BooleanProperty.create("inverted");
 
-	public static final MapCodec<BrassDiodeBlock> CODEC = simpleCodec(BrassDiodeBlock::new);
 
 	public BrassDiodeBlock(Properties properties) {
 		super(properties);
@@ -89,7 +87,7 @@ public class BrassDiodeBlock extends AbstractDiodeBlock implements IBE<BrassDiod
 	}
 
 	@Override
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		if (side == null)
 			return false;
 		return side.getAxis() == state.getValue(FACING)
@@ -108,8 +106,4 @@ public class BrassDiodeBlock extends AbstractDiodeBlock implements IBE<BrassDiod
 				: AllBlockEntityTypes.PULSE_REPEATER.get();
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends DiodeBlock> codec() {
-		return CODEC;
-	}
 }

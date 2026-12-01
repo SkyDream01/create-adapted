@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.crafter;
 
+import net.minecraft.util.Prediction;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -208,7 +209,7 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 					crafter.sendData();
 					if (!player.isCreative())
 						player.getInventory()
-							.placeItemBackInInventory(AllItems.CRAFTER_SLOT_COVER.asStack());
+							.placeItemBackInInventory(AllItems.CRAFTER_SLOT_COVER.asStack(), Prediction.SERVER_ONLY);
 					return InteractionResult.SUCCESS;
 				}
 				return InteractionResult.PASS;
@@ -218,7 +219,7 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock
 			if (level.isClientSide())
 				return InteractionResult.SUCCESS;
 			player.getInventory()
-				.placeItemBackInInventory(inSlot);
+				.placeItemBackInInventory(inSlot, Prediction.SERVER_ONLY);
 			crafter.getInventory()
 				.setStackInSlot(0, ItemStack.EMPTY);
 			return InteractionResult.SUCCESS;

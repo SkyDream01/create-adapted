@@ -6,7 +6,6 @@ import java.util.Set;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -49,7 +48,6 @@ import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 
 public class WaterWheelStructuralBlock extends DirectionalBlock implements IWrenchable, IProxyHoveringInformation {
 
-	public static final MapCodec<WaterWheelStructuralBlock> CODEC = simpleCodec(WaterWheelStructuralBlock::new);
 
 	public WaterWheelStructuralBlock(Properties p_52591_) {
 		super(p_52591_.noTerrainParticles());
@@ -67,7 +65,7 @@ public class WaterWheelStructuralBlock extends DirectionalBlock implements IWren
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState pState) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 	@Override
@@ -215,7 +213,7 @@ public class WaterWheelStructuralBlock extends DirectionalBlock implements IWren
 		}
 
 		@Override
-		public boolean addHitEffects(BlockState state, Level level, HitResult target, ParticleEngine manager) {
+		public boolean addHitEffects(BlockState state, Level level, BlockPos pos, Direction face, ParticleEngine manager) {
 			return true;
 		}
 
@@ -239,9 +237,5 @@ public class WaterWheelStructuralBlock extends DirectionalBlock implements IWren
 	@Override
 	public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
 		return false;
-	}
-	@Override
-	protected @NotNull MapCodec<? extends DirectionalBlock> codec() {
-		return CODEC;
 	}
 }

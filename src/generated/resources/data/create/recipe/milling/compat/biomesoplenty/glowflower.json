@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomesoplenty:glowflower"
-      ]
-    }
+    "biomesoplenty:glowflower"
   ],
   "processing_time": 50,
   "results": [

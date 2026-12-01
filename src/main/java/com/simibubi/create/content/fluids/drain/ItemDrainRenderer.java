@@ -111,9 +111,9 @@ public class ItemDrainRenderer extends SmartBlockEntityRenderer<ItemDrainBlockEn
 			.getStep();
 		float verticalAngle = positive * offset * 360;
 		if (insertedFrom.getAxis() != Direction.Axis.X)
-			ms.mulPose(Axis.XP.rotationDegrees(verticalAngle));
+			ms.rotate(Axis.XP.rotationDegrees(verticalAngle));
 		if (insertedFrom.getAxis() != Direction.Axis.Z)
-			ms.mulPose(Axis.ZP.rotationDegrees(-verticalAngle));
+			ms.rotate(Axis.ZP.rotationDegrees(-verticalAngle));
 
 		if (renderUpright) {
 			Vec3 cameraPosition = Minecraft.getInstance().gameRenderer.mainCamera()
@@ -127,7 +127,7 @@ public class ItemDrainRenderer extends SmartBlockEntityRenderer<ItemDrainBlockEn
 				diff = VecHelper.rotate(diff, -verticalAngle, Direction.Axis.Z);
 
 			float yRot = (float) Mth.atan2(diff.z, -diff.x);
-			ms.mulPose(Axis.YP.rotation((float) (yRot - Math.PI / 2)));
+			ms.rotate(Axis.YP.rotation((float) (yRot - Math.PI / 2)));
 			ms.translate(0, 0, -1 / 16f);
 		}
 
@@ -150,7 +150,7 @@ public class ItemDrainRenderer extends SmartBlockEntityRenderer<ItemDrainBlockEn
 				ms.translate(random.nextFloat() * .0625f * i, 0, random.nextFloat() * .0625f * i);
 			ms.scale(.5f, .5f, .5f);
 			if (!blockItem && !renderUpright)
-				ms.mulPose(Axis.XP.rotationDegrees(90));
+				ms.rotate(Axis.XP.rotationDegrees(90));
 
 			ItemStackRenderState itemState = new ItemStackRenderState();
 			Minecraft.getInstance()
@@ -161,7 +161,7 @@ public class ItemDrainRenderer extends SmartBlockEntityRenderer<ItemDrainBlockEn
 
 			if (!renderUpright) {
 				if (!blockItem)
-					ms.mulPose(Axis.YP.rotationDegrees(10));
+					ms.rotate(Axis.YP.rotationDegrees(10));
 				ms.translate(0, blockItem ? 1 / 64d : 1 / 16d, 0);
 			} else
 				ms.translate(0, 0, -1 / 16f);

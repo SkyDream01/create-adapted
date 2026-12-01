@@ -970,9 +970,8 @@ public class PonderUI extends AbstractPonderScreen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (identifyMode && hoveredBlockPos != null && PonderIndex.editingModeActive()) {
-			Window window = minecraft.getWindow();
 			if (copiedBlockPos != null && event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
-				clipboardHelper.setClipboard(window,
+				clipboardHelper.setClipboard(
 					"util.select().fromTo(" + copiedBlockPos.getX() + ", " + copiedBlockPos.getY() + ", "
 						+ copiedBlockPos.getZ() + ", " + hoveredBlockPos.getX() + ", " + hoveredBlockPos.getY() + ", "
 						+ hoveredBlockPos.getZ() + ")");
@@ -981,10 +980,10 @@ public class PonderUI extends AbstractPonderScreen {
 			}
 
 			if (minecraft.hasShiftDown())
-				clipboardHelper.setClipboard(window, "util.select().position(" + hoveredBlockPos.getX() + ", "
+				clipboardHelper.setClipboard("util.select().position(" + hoveredBlockPos.getX() + ", "
 					+ hoveredBlockPos.getY() + ", " + hoveredBlockPos.getZ() + ")");
 			else
-				clipboardHelper.setClipboard(window, "util.grid().at(" + hoveredBlockPos.getX() + ", "
+				clipboardHelper.setClipboard("util.grid().at(" + hoveredBlockPos.getX() + ", "
 					+ hoveredBlockPos.getY() + ", " + hoveredBlockPos.getZ() + ")");
 			copiedBlockPos = hoveredBlockPos;
 			return true;

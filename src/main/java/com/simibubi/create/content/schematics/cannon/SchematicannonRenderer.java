@@ -83,15 +83,15 @@ public class SchematicannonRenderer extends SafeBlockEntityRenderer<Schematicann
 
 		poseStack.pushPose();
 		poseStack.translate(.5f, 0, .5f);
-		poseStack.mulPose(Axis.YP.rotationDegrees((float) yaw + 90));
+		poseStack.rotate(Axis.YP.rotationDegrees((float) yaw + 90));
 		poseStack.translate(-.5f, 0, -.5f);
 		submitParts(getConnector(), poseStack, collector, state.lightCoords);
 		poseStack.popPose();
 
 		poseStack.pushPose();
 		poseStack.translate(.5f, 15 / 16f, .5f);
-		poseStack.mulPose(Axis.YP.rotationDegrees((float) yaw + 90));
-		poseStack.mulPose(Axis.ZP.rotationDegrees((float) pitch));
+		poseStack.rotate(Axis.YP.rotationDegrees((float) yaw + 90));
+		poseStack.rotate(Axis.ZP.rotationDegrees((float) pitch));
 		poseStack.translate(-.5f, -15 / 16f, -.5f);
 		poseStack.translate(0, -recoil / 100, 0);
 		submitParts(getPipe(), poseStack, collector, state.lightCoords);
@@ -184,8 +184,8 @@ public class SchematicannonRenderer extends SafeBlockEntityRenderer<Schematicann
 			poseStack.pushPose();
 			poseStack.translate(location.x, location.y, location.z);
 			poseStack.translate(.125f, .125f, .125f);
-			poseStack.mulPose(Axis.YP.rotationDegrees(360 * progress));
-			poseStack.mulPose(Axis.XP.rotationDegrees(360 * progress));
+			poseStack.rotate(Axis.YP.rotationDegrees(360 * progress));
+			poseStack.rotate(Axis.XP.rotationDegrees(360 * progress));
 			poseStack.translate(-.125f, -.125f, -.125f);
 
 			if (launched instanceof ForBlockState blockLaunch) {

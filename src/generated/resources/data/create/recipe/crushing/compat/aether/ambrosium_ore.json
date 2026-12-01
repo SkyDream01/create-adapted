@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "aether:ambrosium_ore"
-      ]
-    }
+    "aether:ambrosium_ore"
   ],
   "processing_time": 150,
   "results": [

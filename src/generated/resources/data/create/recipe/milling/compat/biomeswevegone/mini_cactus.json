@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:mini_cactus"
-      ]
-    }
+    "biomeswevegone:mini_cactus"
   ],
   "processing_time": 50,
   "results": [

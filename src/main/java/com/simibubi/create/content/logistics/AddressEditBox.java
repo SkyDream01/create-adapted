@@ -2,7 +2,7 @@ package com.simibubi.create.content.logistics;
 
 import java.util.function.Consumer;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.simibubi.create.content.trains.schedule.DestinationSuggestions;
 
@@ -46,7 +46,7 @@ public class AddressEditBox extends EditBox {
 	public boolean keyPressed(KeyEvent event) {
 		if (destinationSuggestions.keyPressed(event))
 			return true;
-		if (isFocused() && event.key() == GLFW.GLFW_KEY_ENTER) {
+		if (isFocused() && event.key() == InputConstants.KEY_RETURN) {
 			setFocused(false);
 			moveCursorToEnd(false);
 			return true;
@@ -63,7 +63,7 @@ public class AddressEditBox extends EditBox {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && isMouseOver(event.x(), event.y())) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && isMouseOver(event.x(), event.y())) {
 			setValue("");
 			return true;
 		}

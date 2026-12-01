@@ -20,21 +20,16 @@ import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-public class GeneratedEntriesProvider extends DatapackBuiltinEntriesProvider {
+public class GeneratedEntriesProvider {
 	private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
 		.add(Registries.ENCHANTMENT, AllEnchantments::bootstrap)
 		.add(Registries.DAMAGE_TYPE, AllDamageTypes::bootstrap)
-		.add(Registries.CONFIGURED_FEATURE, AllConfiguredFeatures::bootstrap)
+		.add(Registries.FEATURE, AllConfiguredFeatures::bootstrap)
 		.add(Registries.PLACED_FEATURE, AllPlacedFeatures::bootstrap)
 		.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, AllBiomeModifiers::bootstrap)
 		.add(CreateRegistries.POTATO_PROJECTILE_TYPE, AllPotatoProjectileTypes::bootstrap);
 
-	public GeneratedEntriesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-		super(output, registries, BUILDER, Set.of(Create.ID));
-	}
-
-	@Override
-	public String getName() {
-		return "Create's Generated Registry Entries";
+	public static DatapackBuiltinEntriesProvider create(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		return DatapackBuiltinEntriesProvider.forWorldLayer(output, "Create registry entries", registries, BUILDER, Set.of(Create.ID));
 	}
 }

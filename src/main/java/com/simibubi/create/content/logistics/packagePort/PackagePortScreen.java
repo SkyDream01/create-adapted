@@ -53,8 +53,8 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 		super.init();
 		clearWidgets();
 
-		int x = getGuiLeft();
-		int y = getGuiTop();
+		int x = getLeftPos();
+		int y = getTopPos();
 
 		Consumer<String> onTextChanged = s -> addressBox.setX(nameBoxX(s, addressBox));
 		addressBox = new EditBox(font, x + 23, y - 11, background.getWidth() - 20, 10, Component.empty());
@@ -98,7 +98,7 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 	}
 
 	private int nameBoxX(String text, EditBox nameBox) {
-		return getGuiLeft() + background.getWidth() / 2 - (Math.min(font.width(text), nameBox.getWidth()) + 10) / 2;
+		return getLeftPos() + background.getWidth() / 2 - (Math.min(font.width(text), nameBox.getWidth()) + 10) / 2;
 	}
 
 	@Override
@@ -112,8 +112,8 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 
 	@Override
 	protected void renderBg(GuiGraphicsExtractor graphics, float partialTick, int mouseX, int mouseY) {
-		int x = getGuiLeft();
-		int y = getGuiTop();
+		int x = getLeftPos();
+		int y = getTopPos();
 
 		AllGuiTextures header = frogMode ? AllGuiTextures.FROGPORT_HEADER : AllGuiTextures.POSTBOX_HEADER;
 		header.render(graphics, x, y - header.getHeight());

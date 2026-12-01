@@ -105,7 +105,7 @@ public class CuckooClockRenderer extends KineticBlockEntityRenderer<CuckooClockB
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(shaftSide.getAxis(),
+		ms.rotate(rotation(shaftSide.getAxis(),
 			getAngleForBe(be, be.getBlockPos(), shaftSide.getAxis(), partialTicks)));
 		rotateHalfShaftTo(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
@@ -122,7 +122,7 @@ public class CuckooClockRenderer extends KineticBlockEntityRenderer<CuckooClockB
 		ms.pushPose();
 		rotateCentered(ms, yRot);
 		ms.translate(pivotX, pivotY, pivotZ);
-		ms.mulPose(Axis.XP.rotationDegrees(angle));
+		ms.rotate(Axis.XP.rotationDegrees(angle));
 		ms.translate(-pivotX, -pivotY, -pivotZ);
 		submitPart(key, ms, collector, state.lightCoords);
 		ms.popPose();
@@ -137,7 +137,7 @@ public class CuckooClockRenderer extends KineticBlockEntityRenderer<CuckooClockB
 		ms.pushPose();
 		rotateCentered(ms, yRot);
 		ms.translate(pivotX, pivotY, pivotZ);
-		ms.mulPose(Axis.YP.rotationDegrees(angle * (left ? -1 : 1)));
+		ms.rotate(Axis.YP.rotationDegrees(angle * (left ? -1 : 1)));
 		ms.translate(-pivotX, -pivotY, -pivotZ);
 		submitPart(key, ms, collector, state.lightCoords);
 		ms.popPose();
@@ -145,17 +145,17 @@ public class CuckooClockRenderer extends KineticBlockEntityRenderer<CuckooClockB
 
 	private static void rotateCentered(PoseStack ms, float yRot) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(yRot));
+		ms.rotate(Axis.YP.rotationDegrees(yRot));
 		ms.translate(-.5, -.5, -.5);
 	}
 
 	private static void rotateHalfShaftTo(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

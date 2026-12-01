@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.lwjgl.opengl.GL32;
 
-import com.mojang.blaze3d.opengl.GlTexture;
+import com.mojang.renderpearl.backend.opengl.GlTexture;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 
 import dev.engine_room.flywheel.api.backend.Engine;
@@ -150,7 +150,8 @@ public class EngineImpl implements Engine {
 	}
 
 	private void triggerFallback() {
-		drawManager.triggerFallback();
+		// A backend reset invalidates level rendering state. Queue it after the active frame.
+		Minecraft.getInstance().schedule(drawManager::triggerFallback);
 	}
 
 	public <I extends Instance> Instancer<I> instancer(Environment environment, InstanceType<I> type, Model model, int bias) {

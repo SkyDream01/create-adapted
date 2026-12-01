@@ -235,7 +235,7 @@ public class BlazeBurnerBlockEntity extends SmartBlockEntity {
 			newBurnTime = 3200;
 			newFuel = FuelType.SPECIAL;
 		} else {
-			newBurnTime = level != null ? level.fuelValues().burnDuration(itemStack) : 0;
+			newBurnTime = com.simibubi.create.foundation.item.CookingFuelHelper.burnDuration(level, worldPosition, itemStack);
 			if (newBurnTime > 0) {
 				newFuel = FuelType.NORMAL;
 			} else if (AllItemTags.BLAZE_BURNER_FUEL_REGULAR.matches(itemStack)) {

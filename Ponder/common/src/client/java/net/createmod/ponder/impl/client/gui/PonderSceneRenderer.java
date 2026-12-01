@@ -65,7 +65,7 @@ public class PonderSceneRenderer extends PictureInPictureRenderer<PonderSceneRen
 //			poseStack.pushPose();
 //			poseStack.scale(-1, 1, 1);
 //			poseStack.translate(0, -3, -4);
-//			poseStack.mulPose(Axis.YP.rotationDegrees(-90));
+//			poseStack.rotate(Axis.YP.rotationDegrees(-90));
 //			poseStack.translate(-8, -2, 2 / 64f);
 //			for (int z = 0; z <= bounds.getZSpan(); z++) {
 //				poseStack.translate(16, 0, 0);
@@ -76,12 +76,12 @@ public class PonderSceneRenderer extends PictureInPictureRenderer<PonderSceneRen
 //			// DIRECTIONS
 //			poseStack.pushPose();
 //			poseStack.translate(bounds.getXSpan() * -8, 0, bounds.getZSpan() * 8);
-//			poseStack.mulPose(Axis.YP.rotationDegrees(-90));
+//			poseStack.rotate(Axis.YP.rotationDegrees(-90));
 //			for (Direction d : Iterate.horizontalDirections) {
-//				poseStack.mulPose(Axis.YP.rotationDegrees(90));
+//				poseStack.rotate(Axis.YP.rotationDegrees(90));
 //				poseStack.pushPose();
 //				poseStack.translate(0, 0, bounds.getZSpan() * 16);
-//				poseStack.mulPose(Axis.XP.rotationDegrees(-90));
+//				poseStack.rotate(Axis.XP.rotationDegrees(-90));
 //				graphics.text(font, d.name().substring(0, 1), 0, 0, 0x66FFFFFF, false);
 //				graphics.text(font, "|", 2, 10, 0x44FFFFFF, false);
 //				graphics.text(font, ".", 2, 14, 0x22FFFFFF, false);

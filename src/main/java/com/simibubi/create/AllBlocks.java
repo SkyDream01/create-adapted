@@ -315,7 +315,7 @@ import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.CopyNameFunction;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -343,7 +343,7 @@ public class AllBlocks {
 				LootItemCondition.Builder survivesExplosion = ExplosionCondition.survivesExplosion();
 				lt.add(block, builder.withPool(LootPool.lootPool()
 					.when(survivesExplosion)
-					.setRolls(ConstantValue.exactly(1))
+					.setRolls(net.minecraft.core.Holder.direct(new ConstantValue(1)))
 					.add(LootItem.lootTableItem(AllBlocks.SCHEMATICANNON.get()
 							.asItem()))));
 			})
@@ -687,7 +687,7 @@ public class AllBlocks {
 				.noLootTable()
 				.air()
 				.noCollision()
-				.pushReaction(PushReaction.BLOCK))
+				.pushReaction(PushReaction.IMMOVEABLE))
 			.blockstate((c, p) -> {})
 			.register();
 
@@ -2095,7 +2095,7 @@ public class AllBlocks {
 			.loot((lt, block) -> {
 				lt.add(block, LootTable.lootTable().withPool(LootPool.lootPool()
 						.when(ExplosionCondition.survivesExplosion())
-						.setRolls(ConstantValue.exactly(1))
+						.setRolls(net.minecraft.core.Holder.direct(new ConstantValue(1)))
 						.add(LootItem.lootTableItem(block))
 				));
 			})
@@ -2195,7 +2195,7 @@ public class AllBlocks {
 			.blockstate(GirderBlockStateGenerator::blockStateWithShaft)
 			.loot((p, b) -> p.add(b, p.createSingleItemTable(METAL_GIRDER.get())
 				.withPool(p.applyExplosionCondition(SHAFT.get(), LootPool.lootPool()
-					.setRolls(ConstantValue.exactly(1.0F))
+					.setRolls(net.minecraft.core.Holder.direct(new ConstantValue(1)))
 					.add(LootItem.lootTableItem(SHAFT.get()))))))
 			.onRegister(CreateRegistrate.blockModel(() -> ConnectedGirderModel::new))
 			.register();
@@ -2432,7 +2432,7 @@ public class AllBlocks {
 			.tag(Tags.Blocks.STORAGE_BLOCKS)
 			.tag(AllBlockTags.CARDBOARD_STORAGE_BLOCKS.tag)
 			.item()
-			.burnTime(4000)
+			.properties(p -> p.cookingFuel(com.simibubi.create.foundation.item.CookingFuelHelper.key(4000)))
 			.tag(AllItemTags.CARDBOARD_STORAGE_BLOCKS.tag)
 			.tag(Tags.Items.STORAGE_BLOCKS)
 			.build()
@@ -2449,16 +2449,16 @@ public class AllBlocks {
 			.blockstate(BlockStateGen.horizontalAxisBlockProvider(false))
 			.loot((r, b) -> r.add(b, LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-					.setRolls(ConstantValue.exactly(1.0F))
+					.setRolls(net.minecraft.core.Holder.direct(new ConstantValue(1)))
 					.add(LootItem.lootTableItem(b)
 						.when(((BlockLootSubProviderAccessor) r).create$hasSilkTouch())
 						.otherwise(r.applyExplosionCondition(b, LootItem.lootTableItem(Items.STRING)))))
 				.withPool(r.applyExplosionCondition(b, LootPool.lootPool()
-					.setRolls(ConstantValue.exactly(1.0F))
+					.setRolls(net.minecraft.core.Holder.direct(new ConstantValue(1)))
 					.add(LootItem.lootTableItem(AllBlocks.CARDBOARD_BLOCK.asItem()))
-					.when(((BlockLootSubProviderAccessor) r).create$hasSilkTouch().invert())))))
+					.when(((BlockLootSubProviderAccessor) r).create$doesNotHaveSilkTouch())))))
 			.item()
-			.burnTime(4000)
+			.properties(p -> p.cookingFuel(com.simibubi.create.foundation.item.CookingFuelHelper.key(4000)))
 			.build()
 			.lang("Bound Block of Cardboard")
 			.register();

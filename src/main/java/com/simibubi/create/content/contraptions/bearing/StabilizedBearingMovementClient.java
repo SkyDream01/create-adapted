@@ -45,7 +45,7 @@ public final class StabilizedBearingMovementClient {
 		PoseStack ms = matrices.getModel();
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation);
+		ms.rotate(rotation);
 		ms.translate(-.5, -.5, -.5);
 		renderModel(top, ms, buffer.getBuffer(RenderTypes.cutoutMovingBlock()),
 			LightCoordsUtil.getLightCoords(world, context.localPos));
@@ -59,7 +59,7 @@ public final class StabilizedBearingMovementClient {
 		Direction facing = context.state.getValue(BlockStateProperties.FACING);
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(context, facing));
+		ms.rotate(rotation(context, facing));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), top, BlockModelRenderState.EMPTY_TINTS,
 			light, OverlayTexture.NO_OVERLAY, 0);

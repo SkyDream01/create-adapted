@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.millstone;
 
+import net.minecraft.util.Prediction;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
@@ -27,7 +28,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -63,7 +64,7 @@ public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEn
 				if (!stackInSlot.isEmpty())
 					emptyOutput = false;
 				player.getInventory()
-					.placeItemBackInInventory(stackInSlot);
+					.placeItemBackInInventory(stackInSlot, Prediction.SERVER_ONLY);
 				inv.setStackInSlot(slot, ItemStack.EMPTY);
 			}
 
@@ -71,7 +72,7 @@ public class MillstoneBlock extends KineticBlock implements IBE<MillstoneBlockEn
 				inv = millstone.inputInv;
 				for (int slot = 0; slot < inv.getSlots(); slot++) {
 					player.getInventory()
-						.placeItemBackInInventory(inv.getStackInSlot(slot));
+						.placeItemBackInInventory(inv.getStackInSlot(slot), Prediction.SERVER_ONLY);
 					inv.setStackInSlot(slot, ItemStack.EMPTY);
 				}
 			}

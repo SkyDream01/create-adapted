@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:purple_amaranth"
-      ]
-    }
+    "biomeswevegone:purple_amaranth"
   ],
   "processing_time": 50,
   "results": [

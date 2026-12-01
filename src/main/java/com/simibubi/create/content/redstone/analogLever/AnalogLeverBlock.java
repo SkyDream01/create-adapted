@@ -1,7 +1,6 @@
 package com.simibubi.create.content.redstone.analogLever;
 
 
-import com.mojang.serialization.MapCodec;
 
 import org.jetbrains.annotations.NotNull;
 import com.simibubi.create.AllBlockEntityTypes;
@@ -35,7 +34,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class AnalogLeverBlock extends FaceAttachedHorizontalDirectionalBlock implements IBE<AnalogLeverBlockEntity> {
 
-	public static final MapCodec<AnalogLeverBlock> CODEC = simpleCodec(AnalogLeverBlock::new);
 
 	public AnalogLeverBlock(Properties p_i48402_1_) {
 		super(p_i48402_1_);
@@ -153,8 +151,4 @@ public class AnalogLeverBlock extends FaceAttachedHorizontalDirectionalBlock imp
 		return false;
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 }

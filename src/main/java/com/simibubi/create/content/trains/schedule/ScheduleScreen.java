@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -300,7 +300,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 
 		editorSubWidgets.reset();
 		field.initConfigurationWidgets(editorSubWidgets.newLineBuilder(
-			font, getGuiLeft() + 77, getGuiTop() + 92
+			font, getLeftPos() + 77, getTopPos() + 92
 		).speechBubble());
 		editorSubWidgets.load(field.getData());
 
@@ -327,14 +327,14 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				continue;
 			if (destination == field)
 				continue;
-			String filter = destination.getFilterForRegex();
-			if (filter.isBlank())
+			if (destination.getRegexString().isBlank())
 				continue;
+			Predicate<String> regex = destination.getFilterForRegex();
 			Graphs:
 			for (Iterator<TrackGraph> iterator = viableGraphs.iterator(); iterator.hasNext(); ) {
 				TrackGraph trackGraph = iterator.next();
 				for (GlobalStation station : trackGraph.getPoints(EdgePointType.STATION)) {
-					if (station.name.matches(filter))
+					if (regex.test(station.name))
 						continue Graphs;
 				}
 				iterator.remove();
@@ -881,7 +881,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		GuiEventListener focused = editorSubWidgets.getFocused();
 		if (focused == null)
 			focused = getFocused();
-		boolean hitEnter = focused instanceof EditBox && (pKeyCode == GLFW.GLFW_KEY_ENTER || pKeyCode == GLFW.GLFW_KEY_KP_ENTER);
+		boolean hitEnter = focused instanceof EditBox && (pKeyCode == InputConstants.KEY_RETURN || pKeyCode == InputConstants.KEY_NUMPADENTER);
 		boolean hitE = focused == null || minecraft.options.keyInventory.isActiveAndMatches(mouseKey);
 		if (hitEnter) {
 			onEditorClose.accept(true);
@@ -911,8 +911,8 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 			return editorSubWidgets.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY)
 				|| super.mouseScrolled(pMouseX, pMouseY, pScrollX, pScrollY);
 
-		if (InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_SHIFT)) {
+		if (InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+			|| InputConstants.isKeyDown(InputConstants.KEY_RSHIFT)) {
 			List<ScheduleEntry> entries = schedule.entries;
 			int y = (int) (pMouseY - topPos - 25 + scroll.getValue());
 			for (int i = 0; i < entries.size(); i++) {
@@ -1048,8 +1048,8 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		}
 
 		matrices.pushMatrix();
-		matrices.translate(0, getGuiTop() + 87);
-		editorSubWidgets.renderBg(getGuiLeft() + 77, graphics);
+		matrices.translate(0, getTopPos() + 87);
+		editorSubWidgets.renderBg(getLeftPos() + 77, graphics);
 		matrices.popMatrix();
 
 		matrices.popMatrix();

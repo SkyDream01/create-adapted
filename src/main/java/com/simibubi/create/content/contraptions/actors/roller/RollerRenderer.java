@@ -172,7 +172,7 @@ public class RollerRenderer extends SmartBlockEntityRenderer<RollerBlockEntity> 
 		Direction facing = blockState.getValue(RollerBlock.FACING);
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), frame, BlockModelRenderState.EMPTY_TINTS, light,
 			OverlayTexture.NO_OVERLAY, 0);
@@ -191,11 +191,11 @@ public class RollerRenderer extends SmartBlockEntityRenderer<RollerBlockEntity> 
 		ms.translate(Vec3.atLowerCornerOf(facing.getUnitVec3i())
 			.scale(17 / 16f));
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		ms.translate(-.5, -.5, -.5);
-		ms.mulPose(Axis.XN.rotation(angle));
+		ms.rotate(Axis.XN.rotation(angle));
 		ms.translate(0, -.5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), wheel, BlockModelRenderState.EMPTY_TINTS, light,
 			OverlayTexture.NO_OVERLAY, 0);
 		ms.popPose();
@@ -209,7 +209,7 @@ public class RollerRenderer extends SmartBlockEntityRenderer<RollerBlockEntity> 
 		Direction facing = blockState.getValue(RollerBlock.FACING);
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), frame, BlockModelRenderState.EMPTY_TINTS, light,
 			OverlayTexture.NO_OVERLAY, 0);
@@ -228,11 +228,11 @@ public class RollerRenderer extends SmartBlockEntityRenderer<RollerBlockEntity> 
 		ms.translate(Vec3.atLowerCornerOf(facing.getUnitVec3i())
 			.scale(17 / 16f));
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		ms.translate(-.5, -.5, -.5);
-		ms.mulPose(Axis.XN.rotation(getWheelAngle(speed, partialTicks)));
+		ms.rotate(Axis.XN.rotation(getWheelAngle(speed, partialTicks)));
 		ms.translate(0, -.5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), wheel, BlockModelRenderState.EMPTY_TINTS, light,
 			OverlayTexture.NO_OVERLAY, 0);
 		ms.popPose();
@@ -308,16 +308,16 @@ public class RollerRenderer extends SmartBlockEntityRenderer<RollerBlockEntity> 
 		double normalOffset, float scale) {
 		ms.translate(offset.x, offset.y + normalOffset, offset.z);
 		Direction facing = blockState.getValue(RollerBlock.FACING);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(270));
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(270));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
 		ms.scale(scale, scale, scale);
 	}
 
 	private static void applyTopQuadTransform(PoseStack ms, BlockState blockState, Vec3 offset) {
 		ms.translate(offset.x, offset.y + 1 / 32d + 1 / 512d, offset.z);
-		ms.mulPose(Axis.XP.rotationDegrees(270));
+		ms.rotate(Axis.XP.rotationDegrees(270));
 		Direction facing = blockState.getValue(RollerBlock.FACING);
-		ms.mulPose(Axis.ZP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
+		ms.rotate(Axis.ZP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
 	}
 
 	private static Vec3 getValueBoxOffset(BlockState blockState, int horizontalOffset) {

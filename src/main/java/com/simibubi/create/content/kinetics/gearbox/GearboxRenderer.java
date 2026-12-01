@@ -76,7 +76,7 @@ public class GearboxRenderer extends KineticBlockEntityRenderer<GearboxBlockEnti
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(direction.getAxis(), getGearboxAngle(be, direction, partialTicks)));
+		ms.rotate(rotation(direction.getAxis(), getGearboxAngle(be, direction, partialTicks)));
 		rotateHalfShaftTo(ms, direction);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), shaftHalf, BlockModelRenderState.EMPTY_TINTS,
@@ -113,11 +113,11 @@ public class GearboxRenderer extends KineticBlockEntityRenderer<GearboxBlockEnti
 
 	private static void rotateHalfShaftTo(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

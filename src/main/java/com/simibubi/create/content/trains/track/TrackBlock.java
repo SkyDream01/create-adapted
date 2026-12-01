@@ -191,7 +191,7 @@ public class TrackBlock extends Block
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState pState) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 	@Override
@@ -791,8 +791,8 @@ public class TrackBlock extends Block
 			angles);
 
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotation((float) angles.y));
-		ms.mulPose(com.mojang.math.Axis.XP.rotation((float) angles.x));
+		ms.rotate(com.mojang.math.Axis.YP.rotation((float) angles.y));
+		ms.rotate(com.mojang.math.Axis.XP.rotation((float) angles.x));
 		ms.translate(-.5, -.5, -.5);
 
 		if (axis != null)
@@ -801,7 +801,7 @@ public class TrackBlock extends Block
 			ms.translate(0, 4 / 16f, 0);
 			if (direction == AxisDirection.NEGATIVE) {
 				ms.translate(.5, .5, .5);
-				ms.mulPose(com.mojang.math.Axis.YP.rotation(Mth.PI));
+				ms.rotate(com.mojang.math.Axis.YP.rotation(Mth.PI));
 				ms.translate(-.5, -.5, -.5);
 			}
 		}
@@ -812,7 +812,7 @@ public class TrackBlock extends Block
 			for (BezierConnection bc : trackTE.connections.values())
 				yOffset += bc.starts.getFirst().y - pos.getY();
 			ms.translate(.5, .5, .5);
-			ms.mulPose(com.mojang.math.Axis.XP.rotation(AngleHelper.rad((float) (-direction.getStep() * trackTE.tilt.smoothingAngle.get()))));
+			ms.rotate(com.mojang.math.Axis.XP.rotation(AngleHelper.rad((float) (-direction.getStep() * trackTE.tilt.smoothingAngle.get()))));
 			ms.translate(-.5, -.5, -.5);
 			ms.translate(0, yOffset / 2, 0);
 		}

@@ -1,5 +1,6 @@
 package com.simibubi.create.foundation.fluid;
 
+import net.minecraft.util.Prediction;
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.content.fluids.tank.CreativeFluidTankBlockEntity;
@@ -25,9 +26,9 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler.FluidAction;
+import com.simibubi.create.foundation.fluid.IFluidHandlerItem;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
@@ -150,7 +151,7 @@ public class FluidHelper {
 			else {
 				player.setItemInHand(handIn, copyOfHeld);
 				player.getInventory()
-					.placeItemBackInInventory(emptyingResult.getSecond());
+					.placeItemBackInInventory(emptyingResult.getSecond(), Prediction.SERVER_ONLY);
 			}
 		}
 		be.notifyUpdate();
@@ -185,7 +186,7 @@ public class FluidHelper {
 			FluidStack fluid = capability.getFluidInTank(i);
 			if (fluid.isEmpty())
 				continue;
-			int requiredAmountForItem = GenericItemFilling.getRequiredAmountForItem(world, heldItem, fluid.copy());
+			int requiredAmountForItem = GenericItemFilling.getRequiredAmountForItem(world, heldItem.copyWithCount(1), fluid.copy());
 			if (requiredAmountForItem == -1)
 				continue;
 			if (requiredAmountForItem > fluid.getAmount())
@@ -204,7 +205,7 @@ public class FluidHelper {
 
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(out);
+					.placeItemBackInInventory(out, Prediction.SERVER_ONLY);
 			be.notifyUpdate();
 			return true;
 		}

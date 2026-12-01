@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "environmental:pink_delphinium"
-      ]
-    }
+    "environmental:pink_delphinium"
   ],
   "processing_time": 50,
   "results": [

@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:begonia"
-      ]
-    }
+    "biomeswevegone:begonia"
   ],
   "processing_time": 50,
   "results": [

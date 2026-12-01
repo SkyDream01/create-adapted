@@ -114,7 +114,7 @@ public class FluidDrainingBehaviour extends FluidManipulationBehaviour {
 					fluid = flowingFluid.fluid;
 				else {
 					affectedArea = BBHelper.encapsulate(affectedArea, BoundingBox.fromCorners(currentPos, currentPos));
-					if (!blockEntity.isVirtual())
+					if (!simulate && !blockEntity.isVirtual())
 						world.setBlock(currentPos, emptied, 2 | 16);
 					queue.dequeue();
 					if (queue.isEmpty()) {
@@ -261,6 +261,7 @@ public class FluidDrainingBehaviour extends FluidManipulationBehaviour {
 		reset();
 		rootPos = root;
 		affectedArea = BoundingBox.fromCorners(rootPos, rootPos);
+		isValid = checkValid(getWorld(), root);
 		if (isValid)
 			frontier.add(new BlockPosEntry(root, 0));
 	}
@@ -360,6 +361,10 @@ public class FluidDrainingBehaviour extends FluidManipulationBehaviour {
 	}
 
 	public FluidStack getDrainableFluid(BlockPos rootPos) {
+		if (!Objects.equals(rootPos, this.rootPos) || fluid == null && !isSearching() && isValid) {
+			rebuildContext(rootPos);
+			return FluidStack.EMPTY;
+		}
 		return fluid == null || isSearching() || !pullNext(rootPos, true) ? FluidStack.EMPTY
 			: new FluidStack(fluid, 1000);
 	}

@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "silentgems:opal_ore"
-      ]
-    }
+    "silentgems:opal_ore"
   ],
   "processing_time": 350,
   "results": [

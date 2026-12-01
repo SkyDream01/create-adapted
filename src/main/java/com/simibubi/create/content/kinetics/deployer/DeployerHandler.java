@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.deployer;
 
+import net.minecraft.util.Prediction;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -218,7 +219,7 @@ public class DeployerHandler {
 
 			entity.captureDrops(null);
 			capturedDrops.forEach(drop -> player.getInventory()
-				.placeItemBackInInventory(drop.getItem()));
+				.placeItemBackInInventory(drop.getItem(), Prediction.SERVER_ONLY));
 			if (success)
 				return;
 		}
@@ -397,7 +398,7 @@ public class DeployerHandler {
 		if (!canHarvest)
 			return true;
 		Block.getDrops(state, level, pos, blockEntity, player, previousHeldItem)
-			.forEach(drop -> player.getInventory().placeItemBackInInventory(drop));
+			.forEach(drop -> player.getInventory().placeItemBackInInventory(drop, Prediction.SERVER_ONLY));
 		state.spawnAfterBreak(level, pos, previousHeldItem, true);
 		return true;
 	}
@@ -409,7 +410,7 @@ public class DeployerHandler {
 		try {
 			InteractionResult result = BlockHelper.invokeUse(state, world, player, hand, ray);
 			for (ItemEntity itemEntity : drops)
-				player.getInventory().placeItemBackInInventory(itemEntity.getItem());
+				player.getInventory().placeItemBackInInventory(itemEntity.getItem(), Prediction.SERVER_ONLY);
 			return result;
 		} finally {
 			CAPTURED_BLOCK_DROPS.remove(pos);

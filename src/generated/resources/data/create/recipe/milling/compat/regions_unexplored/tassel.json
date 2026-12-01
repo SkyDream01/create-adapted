@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:tassel"
-      ]
-    }
+    "regions_unexplored:tassel"
   ],
   "processing_time": 50,
   "results": [

@@ -1,6 +1,6 @@
 package com.simibubi.create.content.schematics.client;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.simibubi.create.AllItems;
 import com.simibubi.create.CreateClient;
@@ -84,7 +84,7 @@ public class SchematicPromptScreen extends AbstractSimiScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER) {
+		if (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER) {
 			confirm(false);
 			return true;
 		}

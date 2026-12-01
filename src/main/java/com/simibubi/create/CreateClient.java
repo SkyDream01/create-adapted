@@ -133,6 +133,7 @@ public class CreateClient {
 		modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers event) ->
 			com.simibubi.create.content.equipment.hats.CreateHatArmorLayer.register(event));
 		modEventBus.addListener(ClientEvents::registerGuiOverlays);
+		modEventBus.addListener(ClientEvents::registerReloadListeners);
 		modEventBus.addListener(CreateStandaloneModels::register);
 		// Flywheel's own mod bus cannot see partials created by Create in time on NeoForge 26.2.
 		modEventBus.addListener(PartialModelEventHandler::onRegisterStandalone);

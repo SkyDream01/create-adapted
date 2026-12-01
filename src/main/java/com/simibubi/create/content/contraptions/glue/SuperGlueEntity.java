@@ -44,11 +44,11 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DirectionalBlock;
-import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -58,8 +58,9 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, SpecialEntityItemRequirement {
+import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 
+public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, SpecialEntityItemRequirement {
 	public static AABB span(BlockPos startPos, BlockPos endPos) {
 		return new AABB(Vec3.atLowerCornerOf(startPos), Vec3.atLowerCornerOf(endPos)).expandTowards(1, 1, 1);
 	}
@@ -96,12 +97,12 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 		return glue;
 	}
 
-	public SuperGlueEntity(EntityType<?> type, Level world) {
-		super(type, world);
+	public SuperGlueEntity(EntityType<?> type, Level level) {
+		super(type, level);
 	}
 
-	public SuperGlueEntity(Level world, AABB boundingBox) {
-		this(AllEntityTypes.SUPER_GLUE.get(), world);
+	public SuperGlueEntity(Level level, AABB boundingBox) {
+		this(AllEntityTypes.SUPER_GLUE.get(), level);
 		setBoundingBox(boundingBox);
 		resetPositionToBB();
 	}
@@ -114,19 +115,19 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	@Override
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {}
 
-	public static boolean isValidFace(Level world, BlockPos pos, Direction direction) {
-		BlockState state = world.getBlockState(pos);
-		if (BlockMovementChecks.isBlockAttachedTowards(state, world, pos, direction))
+	public static boolean isValidFace(Level level, BlockPos pos, Direction direction) {
+		BlockState state = level.getBlockState(pos);
+		if (BlockMovementChecks.isBlockAttachedTowards(state, level, pos, direction))
 			return true;
-		if (!BlockMovementChecks.isMovementNecessary(state, world, pos))
+		if (!BlockMovementChecks.isMovementNecessary(state, level, pos))
 			return false;
 		if (BlockMovementChecks.isNotSupportive(state, direction))
 			return false;
 		return true;
 	}
 
-	public static boolean isSideSticky(Level world, BlockPos pos, Direction direction) {
-		BlockState state = world.getBlockState(pos);
+	public static boolean isSideSticky(Level level, BlockPos pos, Direction direction) {
+		BlockState state = level.getBlockState(pos);
 		if (AllBlocks.STICKY_MECHANICAL_PISTON.has(state))
 			return state.getValue(DirectionalKineticBlock.FACING) == direction;
 
@@ -160,6 +161,11 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 
 	public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
 		return false;
+	}
+
+	@Override
+	public boolean ignoreExplosion(Explosion explosion) {
+		return true; // Fix lag created by useless explosion checks, as glue entities cannot be hurt
 	}
 
 	@Override
@@ -205,11 +211,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	@Override
-	public void push(Entity entityIn) {
-		super.push(entityIn);
-	}
-
-	public InteractionResult interact(Player player, InteractionHand hand) {
+	public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
 		return InteractionResult.PASS;
 	}
 
@@ -275,12 +277,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 	}
 
 	@Override
-	public float mirror(Mirror transformMirror) {
-		return super.mirror(transformMirror);
-	}
-
-	@Override
-	public void thunderHit(ServerLevel world, LightningBolt lightningBolt) {}
+	public void thunderHit(ServerLevel level, LightningBolt lightningBolt) {}
 
 	@Override
 	public void refreshDimensions() {}
@@ -319,7 +316,7 @@ public class SuperGlueEntity extends Entity implements IEntityWithComplexSpawn, 
 
 	@Override
 	public PushReaction getPistonPushReaction() {
-		return PushReaction.IGNORE;
+		return PushReaction.IGNORE_ENTITY;
 	}
 
 	public void spawnParticles() {

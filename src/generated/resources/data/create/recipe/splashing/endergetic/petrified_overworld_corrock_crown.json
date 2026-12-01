@@ -7,12 +7,7 @@
   ],
   "type": "create:splashing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "endergetic:overworld_corrock_crown"
-      ]
-    }
+    "endergetic:overworld_corrock_crown"
   ],
   "results": [
     {

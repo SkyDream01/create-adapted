@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "betterendforge:amber_moss"
-      ]
-    }
+    "betterendforge:amber_moss"
   ],
   "results": [
     {

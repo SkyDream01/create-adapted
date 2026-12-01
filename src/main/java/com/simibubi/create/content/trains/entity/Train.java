@@ -81,10 +81,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler.FluidAction;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
 
 public class Train {
 	public static final StreamCodec<RegistryFriendlyByteBuf, Train> STREAM_CODEC = CatnipLargerStreamCodecs.composite(
@@ -1131,8 +1131,7 @@ public class Train {
 
 			for (int slot = 0; slot < fuelItems.getSlots(); slot++) {
 				ItemStack stack = fuelItems.extractItem(slot, 1, true);
-				int burnTime = level.fuelValues()
-					.burnDuration(stack);
+				int burnTime = com.simibubi.create.foundation.item.CookingFuelHelper.burnDuration(level, BlockPos.ZERO, stack);
 				if (burnTime <= 0)
 					continue;
 

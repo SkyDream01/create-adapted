@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:incan_lily"
-      ]
-    }
+    "biomeswevegone:incan_lily"
   ],
   "processing_time": 50,
   "results": [

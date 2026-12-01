@@ -98,7 +98,7 @@ public class ScrollValueLabelRenderer {
 			case EAST -> 270;
 			default -> 0;
 		};
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(rotation + 180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(rotation + 180));
 		ms.scale(.5f, .5f, .5f);
 		int digitAlpha = overlay.fade > 0 ? 255 : 0;
 		String ticks = behaviour.formatValue();
@@ -383,7 +383,7 @@ public class ScrollValueLabelRenderer {
 			offset.y + normal.y / 32d + normal.y / 512d,
 			offset.z + normal.z / 32d + normal.z / 512d);
 		rotateToFace(ms, hitFace);
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 		ms.scale(-1, 1, 1);
 		collector.submitCustomGeometry(ms, RenderTypes.debugQuads(),
 			(pose, vertexConsumer) -> renderCorners(pose, vertexConsumer, EJECTOR_OVERLAY));
@@ -411,7 +411,7 @@ public class ScrollValueLabelRenderer {
 			case EAST -> 270;
 			default -> 0;
 		};
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(angle));
 	}
 
 	private static OverlayState getBehaviourOverlay(ScrollValueBehaviour behaviour, boolean active) {
@@ -629,17 +629,17 @@ public class ScrollValueLabelRenderer {
 			case EAST -> 270;
 			default -> 0;
 		};
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(angle));
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
-			case SOUTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(0));
-			case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case SOUTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(0));
+			case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 		}
 	}
 

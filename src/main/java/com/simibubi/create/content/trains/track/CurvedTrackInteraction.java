@@ -72,7 +72,7 @@ public class CurvedTrackInteraction {
 
 			int progress = (int) (breakProgress * 10.0F) - 1;
 			level.destroyBlockProgress(player.getId(), breakPos, progress);
-			player.swing(InteractionHand.MAIN_HAND);
+			player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 
 			if (breakProgress >= 1) {
 				ClientNetworkHelper.INSTANCE.sendToServer(new CurvedTrackDestroyPacket(breakPos, result.loc()
@@ -121,11 +121,11 @@ public class CurvedTrackInteraction {
 			if (AllTags.AllBlockTags.TRACKS.matches(heldItem)) {
 				com.simibubi.create.content.trains.TrainMessages.actionBar(player, CreateLang.translateDirect("track.turn_start")
 					.withStyle(ChatFormatting.RED));
-				player.swing(InteractionHand.MAIN_HAND);
+				player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 				return true;
 			}
 			if (item instanceof TrackTargetingBlockItem && TrackTargetingClient.useOnCurve(result)) {
-				player.swing(InteractionHand.MAIN_HAND);
+				player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 				return true;
 			}
 			if (AllItems.WRENCH.isIn(heldItem) && player.isShiftKeyDown()) {
@@ -133,7 +133,7 @@ public class CurvedTrackInteraction {
 					.getBlockPos(), result.loc()
 						.curveTarget(), BlockPos.containing(result.vec()), true));
 				resetBreakProgress();
-				player.swing(InteractionHand.MAIN_HAND);
+				player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 				return true;
 			}
 		}

@@ -28,7 +28,6 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.DispensibleContainerItem;
 import net.minecraft.world.item.ItemStack;
@@ -182,10 +181,10 @@ public class AllFluids {
 	public static abstract class TintedFluidType extends FluidType {
 
 		protected static final int NO_TINT = 0xffffffff;
-		private final ResourceLocation stillTexture;
-		private final ResourceLocation flowingTexture;
+		private final Identifier stillTexture;
+		private final Identifier flowingTexture;
 
-		public TintedFluidType(Properties properties, ResourceLocation stillTexture, ResourceLocation flowingTexture) {
+		public TintedFluidType(Properties properties, Identifier stillTexture, Identifier flowingTexture) {
 			super(properties);
 			this.stillTexture = stillTexture;
 			this.flowingTexture = flowingTexture;
@@ -194,11 +193,11 @@ public class AllFluids {
 		public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
 			consumer.accept(new IClientFluidTypeExtensions() {
 
-				public ResourceLocation getStillTexture() {
+				public Identifier getStillTexture() {
 					return stillTexture;
 				}
 
-				public ResourceLocation getFlowingTexture() {
+				public Identifier getFlowingTexture() {
 					return flowingTexture;
 				}
 
@@ -261,7 +260,7 @@ public class AllFluids {
 
 		private SolidRenderedPlaceableFluidType(Properties properties, Identifier stillTexture,
 												Identifier flowingTexture) {
-			super(properties, ResourceLocation.fromIdentifier(stillTexture), ResourceLocation.fromIdentifier(flowingTexture));
+			super(properties, stillTexture, flowingTexture);
 		}
 
 		@Override

@@ -369,18 +369,18 @@ public class BeltTunnelRenderer extends SmartBlockEntityRenderer<BeltTunnelBlock
 		if (!state.hasProperty(BeltTunnelBlock.HORIZONTAL_AXIS))
 			return;
 		float angle = state.getValue(BeltTunnelBlock.HORIZONTAL_AXIS) == Direction.Axis.X ? 90 : 0;
-		ms.mulPose(Axis.ZP.rotationDegrees(angle));
+		ms.rotate(Axis.ZP.rotationDegrees(angle));
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
 			case SOUTH -> {
 			}
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 		}
 	}
 
@@ -451,14 +451,14 @@ public class BeltTunnelRenderer extends SmartBlockEntityRenderer<BeltTunnelBlock
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(horizontalAngle));
+		ms.rotate(Axis.YP.rotationDegrees(horizontalAngle));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(FlapStuffs.X_OFFSET, 0, 0);
 
 		for (int segment = 0; segment < FlapStuffs.FLAP_COUNT; segment++) {
 			ms.pushPose();
 			ms.translate(FlapStuffs.TUNNEL_PIVOT.x, FlapStuffs.TUNNEL_PIVOT.y, FlapStuffs.TUNNEL_PIVOT.z);
-			ms.mulPose(Axis.XP.rotationDegrees(FlapStuffs.flapAngle(flapness, segment)));
+			ms.rotate(Axis.XP.rotationDegrees(FlapStuffs.flapAngle(flapness, segment)));
 			ms.translate(-FlapStuffs.TUNNEL_PIVOT.x, -FlapStuffs.TUNNEL_PIVOT.y, -FlapStuffs.TUNNEL_PIVOT.z);
 			collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), flap,
 				BlockModelRenderState.EMPTY_TINTS, light, OverlayTexture.NO_OVERLAY, 0);

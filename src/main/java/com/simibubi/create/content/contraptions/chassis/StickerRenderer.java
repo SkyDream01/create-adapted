@@ -77,8 +77,8 @@ public class StickerRenderer extends SafeBlockEntityRenderer<StickerBlockEntity>
 		Direction facing = blockState.getValue(StickerBlock.FACING);
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing) + 90));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing) + 90));
 		ms.translate(-.5f, -.5f, -.5f);
 		ms.translate(0, (offset * offset) * 4 / 16f, 0);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(head), BlockModelRenderState.EMPTY_TINTS,

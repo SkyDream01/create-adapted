@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "buzzier_bees:white_clover"
-      ]
-    }
+    "buzzier_bees:white_clover"
   ],
   "processing_time": 50,
   "results": [

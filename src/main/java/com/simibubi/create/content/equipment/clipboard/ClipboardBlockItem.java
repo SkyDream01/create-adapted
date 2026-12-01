@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.clipboard;
 
+import com.simibubi.create.foundation.item.BlockEntityPlacementItem;
 import java.util.function.Consumer;
 
 import org.jetbrains.annotations.NotNull;
@@ -26,7 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ClipboardBlockItem extends BlockItem implements SupportsItemCopying {
+public class ClipboardBlockItem extends BlockItem implements SupportsItemCopying, BlockEntityPlacementItem {
 
 	public ClipboardBlockItem(Block pBlock, Properties pProperties) {
 		super(pBlock, pProperties);
@@ -47,7 +48,7 @@ public class ClipboardBlockItem extends BlockItem implements SupportsItemCopying
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos pPos, Level pLevel, Player pPlayer, ItemStack pStack,
+	public boolean updateCustomBlockEntityTag(BlockPos pPos, Level pLevel, Player pPlayer, ItemStack pStack,
 		BlockState pState) {
 		if (pLevel.isClientSide())
 			return false;

@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.jspecify.annotations.NonNull;
-import org.lwjgl.glfw.GLFW;
 
 import com.mojang.blaze3d.platform.ClipboardManager;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -117,7 +116,7 @@ public class ValueEntry<T> extends ConfigScreenList.LabeledEntry {
 		}
 
 		Window window = Minecraft.getInstance().getWindow();
-		if (!InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_CONTROL)) {
+		if (!InputConstants.isKeyDown(InputConstants.KEY_LCONTROL)) {
 			return false;
 		}
 

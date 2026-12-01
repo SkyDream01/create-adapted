@@ -79,19 +79,12 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 	private int arrivalSoundTicks;
 
 	private Vec3 serverPrevPos;
-	private final InterpolationHandler noopVanillaPositionInterpolation;
 
 	public CarriageSounds sounds;
 	public CarriageParticles particles;
 
 	public CarriageContraptionEntity(EntityType<?> type, Level world) {
 		super(type, world);
-		noopVanillaPositionInterpolation = new InterpolationHandler(this) {
-			@Override
-			public void interpolateTo(Vec3 position, float yRot, float xRot) {
-				cancel();
-			}
-		};
 		validForRender = false;
 		firstPositionUpdate = true;
 		arrivalSoundTicks = Integer.MIN_VALUE;
@@ -104,8 +97,8 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 	}
 
 	@Override
-	public InterpolationHandler getInterpolation() {
-		return noopVanillaPositionInterpolation;
+	protected InterpolationHandler createInterpolationHandler() {
+		return InterpolationHandler.NO_OP;
 	}
 
 	@Override

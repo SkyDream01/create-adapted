@@ -66,10 +66,10 @@ public class PostboxRenderer extends SmartBlockEntityRenderer<PostboxBlockEntity
 		float progress = flagProgress(postboxState.flagValue, postboxState.flagTarget, postboxState.flagSettled);
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(rotation));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(rotation));
 		ms.translate(-.5f, -.5f, -.5f);
 		ms.translate(0, 10 / 16f, 2 / 16f);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-progress * 90));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-progress * 90));
 		ms.translate(0, -10 / 16f, -2 / 16f);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(flag),
 			BlockModelRenderState.EMPTY_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);

@@ -164,7 +164,7 @@ public class BlazeBurnerRenderer extends SafeBlockEntityRenderer<BlazeBurnerBloc
 				ms.pushPose();
 				ms.translate(0, headY + .75f, 0);
 				ms.translate(.5, .5, .5);
-				ms.mulPose(Axis.YP.rotation(horizontalAngle + Mth.PI));
+				ms.rotate(Axis.YP.rotation(horizontalAngle + Mth.PI));
 				ms.translate(-.5, -.5, -.5);
 				submitPart(ms, collector, hat, fullLight);
 				ms.popPose();
@@ -217,7 +217,7 @@ public class BlazeBurnerRenderer extends SafeBlockEntityRenderer<BlazeBurnerBloc
 		ms.pushPose();
 		ms.translate(0, y, 0);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotation(horizontalAngle));
+		ms.rotate(Axis.YP.rotation(horizontalAngle));
 		ms.translate(-.5, -.5, -.5);
 		submitPart(ms, collector, part, light);
 		ms.popPose();
@@ -240,7 +240,7 @@ public class BlazeBurnerRenderer extends SafeBlockEntityRenderer<BlazeBurnerBloc
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotation(horizontalAngle));
+		ms.rotate(Axis.YP.rotation(horizontalAngle));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitCustomGeometry(ms, com.simibubi.create.foundation.render.RenderTypes.scrollingCutout(texture),
 			(pose, consumer) -> renderScrollingFlame(pose, consumer, uScroll, vScroll, light));

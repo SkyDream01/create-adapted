@@ -5,7 +5,7 @@ import static org.lwjgl.opengl.GL13.GL_TEXTURE0;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
 
-import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 
 public enum GlTextureUnit {
 	T0(0),

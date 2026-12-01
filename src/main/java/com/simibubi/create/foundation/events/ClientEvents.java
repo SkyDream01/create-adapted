@@ -38,8 +38,11 @@ import com.simibubi.create.content.redstone.displayLink.ClickToLinkBlockItem;
 import com.simibubi.create.content.redstone.displayLink.ClickToLinkClient;
 import com.simibubi.create.content.equipment.blueprint.BlueprintOverlayRenderer;
 import com.simibubi.create.content.trains.TrainHUD;
+import com.simibubi.create.content.trains.CameraDistanceModifier;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import com.simibubi.create.content.trains.entity.CarriageCouplingRenderer;
 import com.simibubi.create.content.trains.entity.TrainRelocator;
+import com.simibubi.create.content.trains.schedule.hat.TrainHatInfoReloadListener;
 import com.simibubi.create.content.trains.track.CurvedTrackInteraction;
 import com.simibubi.create.content.trains.track.TrackBlockOutline;
 import com.simibubi.create.content.trains.track.TrackPlacementClient;
@@ -65,6 +68,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
@@ -73,6 +78,7 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 @EventBusSubscriber(Dist.CLIENT)
@@ -137,6 +143,27 @@ public class ClientEvents {
 		RadialWrenchHandler.clientTick();
 		CouplingHandlerClient.tick();
 		ContraptionPlayerPassengerRotation.tick();
+		CameraDistanceModifier.tick();
+	}
+
+	@SubscribeEvent
+	public static void onMount(EntityMountEvent event) {
+		if (!event.getLevel().isClientSide() || event.getEntityMounting() != Minecraft.getInstance().player)
+			return;
+		if (event.isDismounting())
+			CameraDistanceModifier.reset();
+		else if (event.getEntityBeingMounted() instanceof CarriageContraptionEntity)
+			CameraDistanceModifier.zoomOut();
+	}
+
+	@SubscribeEvent
+	public static void onLogOut(ClientPlayerNetworkEvent.LoggingOut event) {
+		CameraDistanceModifier.reset();
+	}
+
+	public static void registerReloadListeners(AddClientReloadListenersEvent event) {
+		event.addListener(Create.asResource("client_resources"), CreateClient.RESOURCE_RELOAD_LISTENER);
+		event.addListener(Create.asResource("train_hat_info"), TrainHatInfoReloadListener.LISTENER);
 	}
 
 	@SubscribeEvent
@@ -246,7 +273,7 @@ public class ClientEvents {
 			GoggleOverlayRenderer.OVERLAY);
 		event.registerAbove(VanillaGuiLayers.AIR_LEVEL, Create.asResource("remaining_air"),
 			RemainingAirOverlay.OVERLAY);
-		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("train_hud"),
+		event.registerAbove(VanillaGuiLayers.EXPERIENCE_LEVEL, Create.asResource("train_hud"),
 			TrainHUD.OVERLAY);
 		event.registerAbove(VanillaGuiLayers.HOTBAR, Create.asResource("track_placement"),
 			TrackPlacementOverlay.INSTANCE);

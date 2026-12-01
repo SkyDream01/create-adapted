@@ -7,12 +7,7 @@
   ],
   "type": "create:filling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:peat_dirt"
-      ]
-    },
+    "regions_unexplored:peat_dirt",
     {
       "ingredient": "minecraft:water",
       "amount": 500

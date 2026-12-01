@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "druidcraft:fiery_glass_ore"
-      ]
-    }
+    "druidcraft:fiery_glass_ore"
   ],
   "processing_time": 300,
   "results": [

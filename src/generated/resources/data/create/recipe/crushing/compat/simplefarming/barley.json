@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "simplefarming:barley"
-      ]
-    }
+    "simplefarming:barley"
   ],
   "processing_time": 150,
   "results": [

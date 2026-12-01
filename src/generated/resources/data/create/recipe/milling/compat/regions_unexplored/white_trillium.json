@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:white_trillium"
-      ]
-    }
+    "regions_unexplored:white_trillium"
   ],
   "processing_time": 50,
   "results": [

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.wrench;
 
+import net.minecraft.util.Prediction;
 import org.jetbrains.annotations.NotNull;
 
 import com.simibubi.create.AllItems;
@@ -67,7 +68,7 @@ public class WrenchItem extends Item {
 			return InteractionResult.SUCCESS;
 		if (player != null && !player.isCreative())
 			Block.getDrops(state, (ServerLevel) world, pos, world.getBlockEntity(pos), player, context.getItemInHand())
-				.forEach(itemStack -> player.getInventory().placeItemBackInInventory(itemStack));
+				.forEach(itemStack -> player.getInventory().placeItemBackInInventory(itemStack, Prediction.SERVER_ONLY));
 		state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true);
 		world.destroyBlock(pos, false);
 		AllSoundEvents.WRENCH_REMOVE.playOnServer(world, pos, 1, Create.RANDOM.nextFloat() * .5f + .5f);

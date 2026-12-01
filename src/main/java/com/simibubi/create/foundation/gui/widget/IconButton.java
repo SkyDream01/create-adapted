@@ -30,7 +30,7 @@ public class IconButton extends AbstractSimiWidget {
 			isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
 
 			AllGuiTextures button = !active ? AllGuiTextures.BUTTON_DISABLED
-				: isHovered && AllKeys.isMouseButtonDown(0) ? AllGuiTextures.BUTTON_DOWN
+				: isHovered && AllKeys.isMouseButtonDown(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) ? AllGuiTextures.BUTTON_DOWN
 					: isHovered ? AllGuiTextures.BUTTON_HOVER
 						: green ? AllGuiTextures.BUTTON_GREEN : AllGuiTextures.BUTTON;
 

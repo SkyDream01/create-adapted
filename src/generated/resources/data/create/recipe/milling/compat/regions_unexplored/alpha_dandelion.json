@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:alpha_dandelion"
-      ]
-    }
+    "regions_unexplored:alpha_dandelion"
   ],
   "processing_time": 50,
   "results": [

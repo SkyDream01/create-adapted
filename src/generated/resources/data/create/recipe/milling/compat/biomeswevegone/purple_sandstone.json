@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:purple_sandstone"
-      ]
-    }
+    "biomeswevegone:purple_sandstone"
   ],
   "processing_time": 150,
   "results": [

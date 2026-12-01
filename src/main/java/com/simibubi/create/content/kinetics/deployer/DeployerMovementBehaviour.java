@@ -49,7 +49,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.extensions.IBaseRailBlockExtension;
 import net.neoforged.neoforge.common.util.BlockSnapshot;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
 
 public class DeployerMovementBehaviour implements MovementBehaviour {
 

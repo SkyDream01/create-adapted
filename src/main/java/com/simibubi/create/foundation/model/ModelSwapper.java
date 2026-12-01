@@ -603,7 +603,7 @@ public class ModelSwapper {
 			TextureAtlasSprite source = quad.materialInfo().sprite();
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo replaced = new BakedQuad.MaterialInfo(target, material.layer(),
-				material.itemRenderType(), material.tintIndex(), material.shade(), material.lightEmission());
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), material.tintIndex(), material.shadeDirectionOverride(), material.lightEmission());
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				remapUv(quad.packedUV0(), source), remapUv(quad.packedUV1(), source),
 				remapUv(quad.packedUV2(), source), remapUv(quad.packedUV3(), source), quad.direction(), replaced);

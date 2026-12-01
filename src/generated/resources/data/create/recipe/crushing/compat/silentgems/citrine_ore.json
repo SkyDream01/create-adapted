@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "silentgems:citrine_ore"
-      ]
-    }
+    "silentgems:citrine_ore"
   ],
   "processing_time": 350,
   "results": [

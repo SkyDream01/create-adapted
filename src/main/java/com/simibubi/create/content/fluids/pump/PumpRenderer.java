@@ -37,15 +37,15 @@ public class PumpRenderer extends KineticBlockEntityRenderer<PumpBlockEntity> {
 	protected void transformRotatingModel(PumpBlockEntity be, PoseStack ms, float partialTicks) {
 		Axis axis = getRotationAxisOf(be);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
+		ms.rotate(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
 		orientToAxis(axis, ms);
 		ms.translate(-.5, -.5, -.5);
 	}
 
 	private static void orientToAxis(Axis axis, PoseStack ms) {
 		switch (axis) {
-			case X -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case Y -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case X -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case Y -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Z -> {
 			}
 		}

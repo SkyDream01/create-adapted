@@ -29,7 +29,7 @@ import dev.engine_room.flywheel.backend.gl.array.GlVertexArray;
 import dev.engine_room.flywheel.backend.gl.shader.GlProgram;
 import dev.engine_room.flywheel.lib.material.SimpleMaterial;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.model.ModelBakery;
+import net.minecraft.resources.Identifier;
 
 public class InstancedDrawManager extends DrawManager<InstancedInstancer<?>> {
 	private static final Comparator<InstancedDraw> DRAW_COMPARATOR = Comparator.comparingInt(InstancedDraw::bias)
@@ -265,7 +265,7 @@ public class InstancedDrawManager extends DrawManager<InstancedInstancer<?>> {
 
 			for (var progressEntry : byProgress.int2ObjectEntrySet()) {
 				Samplers.CRUMBLING.makeActive();
-				TextureBinder.bind(ModelBakery.BREAKING_LOCATIONS.get(progressEntry.getIntKey()));
+				TextureBinder.bind(Identifier.withDefaultNamespace("block/destroy_stage_" + progressEntry.getIntKey()));
 
 				for (var instanceHandlePair : progressEntry.getValue()) {
 					InstancedInstancer<?> instancer = instanceHandlePair.getFirst();

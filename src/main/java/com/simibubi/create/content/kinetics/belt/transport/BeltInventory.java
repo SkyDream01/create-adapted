@@ -3,9 +3,11 @@ package com.simibubi.create.content.kinetics.belt.transport;
 import static com.simibubi.create.content.kinetics.belt.transport.BeltTunnelInteractionHandler.flapTunnel;
 
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
 import org.jetbrains.annotations.Nullable;
@@ -34,6 +36,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public class BeltInventory {
 
@@ -41,6 +45,29 @@ public class BeltInventory {
 	private final List<TransportedItemStack> items;
 	final List<TransportedItemStack> toInsert;
 	final List<TransportedItemStack> toRemove;
+	private final SnapshotJournal<TransferSnapshot> transferJournal = new SnapshotJournal<>() {
+		@Override
+		protected TransferSnapshot createSnapshot() {
+			Map<TransportedItemStack, ItemStack> stacks = new IdentityHashMap<>();
+			items.forEach(item -> stacks.put(item, item.stack.copy()));
+			toInsert.forEach(item -> stacks.put(item, item.stack.copy()));
+			return new TransferSnapshot(List.copyOf(toInsert), List.copyOf(toRemove), stacks);
+		}
+
+		@Override
+		protected void revertToSnapshot(TransferSnapshot snapshot) {
+			snapshot.stacks().forEach((transported, stack) -> transported.stack = stack);
+			toInsert.clear();
+			toInsert.addAll(snapshot.pendingInsertions());
+			toRemove.clear();
+			toRemove.addAll(snapshot.pendingRemovals());
+		}
+
+		@Override
+		protected void onRootCommit(TransferSnapshot snapshot) {
+			belt.notifyUpdate();
+		}
+	};
 	boolean beltMovementPositive;
 	final float SEGMENT_WINDOW = .75f;
 
@@ -377,6 +404,10 @@ public class BeltInventory {
 		toInsert.add(newStack);
 	}
 
+	void updateTransferSnapshots(TransactionContext transaction) {
+		transferJournal.updateSnapshots(transaction);
+	}
+
 	private void insert(TransportedItemStack newStack) {
 		if (items.isEmpty())
 			items.add(newStack);
@@ -392,9 +423,14 @@ public class BeltInventory {
 	}
 
 	public TransportedItemStack getStackAtOffset(int offset) {
+		TransportedItemStack stack = getStackAtOffset(items, offset);
+		return stack != null ? stack : getStackAtOffset(toInsert, offset);
+	}
+
+	private TransportedItemStack getStackAtOffset(List<TransportedItemStack> candidates, int offset) {
 		float min = offset;
 		float max = offset + 1;
-		for (TransportedItemStack stack : items) {
+		for (TransportedItemStack stack : candidates) {
 			if (toRemove.contains(stack))
 				continue;
 			if (stack.beltPosition > max)
@@ -443,7 +479,7 @@ public class BeltInventory {
 		ItemEntity entity = new ItemEntity(belt.getLevel(), outPos.x, outPos.y + 6 / 16f, outPos.z, ejected);
 		entity.setDeltaMovement(outMotion);
 		entity.setDefaultPickUpDelay();
-		entity.hurtMarked = true;
+		entity.syncVelocity = true;
 		belt.getLevel()
 			.addFreshEntity(entity);
 	}
@@ -488,5 +524,8 @@ public class BeltInventory {
 	public TransportedItemStack getLazyClientItem() {
 		return lazyClientItem;
 	}
+
+	private record TransferSnapshot(List<TransportedItemStack> pendingInsertions,
+		List<TransportedItemStack> pendingRemovals, Map<TransportedItemStack, ItemStack> stacks) {}
 
 }

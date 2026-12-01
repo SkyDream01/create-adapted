@@ -4,7 +4,10 @@ plugins {
 }
 
 neoForge {
-    version = libs.versions.neoforge.get()
+    enable {
+        version = libs.versions.neoforge.get()
+        setDisableRecompilation(true)
+    }
 
     accessTransformers.from(file("src/main/resources/META-INF/accesstransformer.cfg"))
 

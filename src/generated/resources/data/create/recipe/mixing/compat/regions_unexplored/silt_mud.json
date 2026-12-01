@@ -7,12 +7,7 @@
   ],
   "type": "create:mixing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:silt_dirt"
-      ]
-    },
+    "regions_unexplored:silt_dirt",
     {
       "ingredient": "minecraft:water",
       "amount": 250

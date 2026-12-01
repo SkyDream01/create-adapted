@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.mounted;
 
+import net.minecraft.util.Prediction;
 import java.util.List;
 import java.util.Optional;
 
@@ -273,7 +274,7 @@ public class MinecartContraptionItem extends Item {
 			AllAdvancements.CART_PICKUP.awardTo(player);
 
 		player.getInventory()
-			.placeItemBackInInventory(generatedStack);
+			.placeItemBackInInventory(generatedStack, Prediction.SERVER_ONLY);
 		oce.discard();
 		entity.discard();
 		event.setCancellationResult(InteractionResult.SUCCESS);

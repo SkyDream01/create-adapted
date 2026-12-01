@@ -62,12 +62,12 @@ public class PlacardRenderer extends SafeBlockEntityRenderer<PlacardBlockEntity>
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		if (face == AttachFace.CEILING)
-			ms.mulPose(Axis.YP.rotationDegrees(180));
-		ms.mulPose(Axis.YP.rotationDegrees(180 + AngleHelper.horizontalAngle(facing)));
+			ms.rotate(Axis.YP.rotationDegrees(180));
+		ms.rotate(Axis.YP.rotationDegrees(180 + AngleHelper.horizontalAngle(facing)));
 		if (face == AttachFace.CEILING)
-			ms.mulPose(Axis.XP.rotationDegrees(-90));
+			ms.rotate(Axis.XP.rotationDegrees(-90));
 		else if (face == AttachFace.FLOOR)
-			ms.mulPose(Axis.XP.rotationDegrees(90));
+			ms.rotate(Axis.XP.rotationDegrees(90));
 		ms.translate(0, 0, 4.5 / 16f);
 		float scale = blockItem ? .5f : .375f;
 		ms.scale(scale, scale, scale);

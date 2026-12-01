@@ -40,8 +40,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
@@ -92,7 +92,7 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 		ms.pushPose();
 		BlockPos pos = basin.getBlockPos();
 		ms.translate(.5, .2f, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(basin.ingredientRotation.getValue(partialTicks)));
+		ms.rotate(Axis.YP.rotationDegrees(basin.ingredientRotation.getValue(partialTicks)));
 
 		RandomSource r = RandomSource.create(pos.hashCode());
 		Vec3 baseVector = new Vec3(.125, level, 0);
@@ -132,8 +132,8 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 
 			Vec3 itemPosition = VecHelper.rotate(baseVector, anglePartition * itemCount, Direction.Axis.Y);
 			ms.translate(itemPosition.x, itemPosition.y, itemPosition.z);
-			ms.mulPose(Axis.YP.rotationDegrees(anglePartition * itemCount + 35));
-			ms.mulPose(Axis.XP.rotationDegrees(65));
+			ms.rotate(Axis.YP.rotationDegrees(anglePartition * itemCount + 35));
+			ms.rotate(Axis.XP.rotationDegrees(65));
 
 			for (int i = 0; i <= stack.getCount() / 8; i++) {
 				ms.pushPose();
@@ -178,8 +178,8 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 			ms.translate(0, Math.max(-.55f, -(progress * progress * 2)), 0);
 			ms.translate(directionVec.x * progress * .5f, directionVec.y * progress * .5f,
 				directionVec.z * progress * .5f);
-			ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
-			ms.mulPose(Axis.XP.rotationDegrees(progress * 180));
+			ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
+			ms.rotate(Axis.XP.rotationDegrees(progress * 180));
 			renderItem(ms, collector, light, intAttached.getValue(), ItemDisplayContext.GROUND);
 			ms.popPose();
 		}
@@ -274,18 +274,18 @@ public class BasinRenderer extends SmartBlockEntityRenderer<BasinBlockEntity> {
 		switch (face) {
 			case SOUTH -> {
 			}
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 		}
 	}
 
 	private static void renderFilterItemStack(ItemStack filter, PoseStack ms, SubmitNodeCollector collector, int light) {
 		ms.pushPose();
 		if (AllBlocks.HAND_CRANK.isIn(filter))
-			ms.mulPose(Axis.YP.rotationDegrees(180));
+			ms.rotate(Axis.YP.rotationDegrees(180));
 		FlatGuiItemRenderer.submit(filter, ms, collector, light, .5f);
 		ms.popPose();
 	}

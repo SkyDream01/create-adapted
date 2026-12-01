@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:day_lily"
-      ]
-    }
+    "regions_unexplored:day_lily"
   ],
   "processing_time": 50,
   "results": [

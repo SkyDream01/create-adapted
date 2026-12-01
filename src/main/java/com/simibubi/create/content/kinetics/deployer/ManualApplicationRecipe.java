@@ -37,7 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.simibubi.create.foundation.item.wrapper.RecipeWrapper;
 
 @EventBusSubscriber
 public class ManualApplicationRecipe extends ItemApplicationRecipe {
@@ -115,7 +115,7 @@ public class ManualApplicationRecipe extends ItemApplicationRecipe {
 					player.setItemInHand(hand, leftover);
 				} else {
 					if (!player.getInventory().add(leftover)) {
-						player.drop(leftover, false);
+						player.drop(leftover, false, net.minecraft.util.Prediction.SERVER_ONLY);
 					}
 				}
 			}

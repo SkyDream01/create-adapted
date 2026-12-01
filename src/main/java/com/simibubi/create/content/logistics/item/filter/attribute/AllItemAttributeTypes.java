@@ -58,7 +58,7 @@ public class AllItemAttributeTypes {
 			EquipmentSlot.Type type = equippable != null ? equippable.slot().getType() : EquipmentSlot.MAINHAND.getType();
 			return type != EquipmentSlot.Type.HAND;
 		}),
-		FURNACE_FUEL = singleton("furnace_fuel", (s, w) -> w.fuelValues().burnDuration(s) > 0),
+		FURNACE_FUEL = singleton("furnace_fuel", (s, w) -> s.has(net.minecraft.core.component.DataComponents.COOKING_FUEL)),
 		WASHABLE = singleton("washable", AllFanProcessingTypes.SPLASHING::canProcess),
 		HAUNTABLE = singleton("hauntable", AllFanProcessingTypes.HAUNTING::canProcess),
 		CRUSHABLE = singleton("crushable", (s, w) -> testRecipe(s, w, AllRecipeTypes.CRUSHING.getType())
@@ -69,7 +69,7 @@ public class AllItemAttributeTypes {
 			.propertySet(RecipePropertySet.SMOKER_INPUT).test(s)),
 		BLASTABLE = singleton("blastable", (s, w) -> w.recipeAccess()
 			.propertySet(RecipePropertySet.BLAST_FURNACE_INPUT).test(s)),
-		COMPOSTABLE = singleton("compostable", s -> ComposterBlock.getValue(s) > 0),
+		COMPOSTABLE = singleton("compostable", s -> s.has(net.minecraft.core.component.DataComponents.COMPOSTABLE)),
 
 	IN_TAG = register("in_tag", new InTagAttribute.Type()),
 		IN_ITEM_GROUP = register("in_item_group", new InItemGroupAttribute.Type()),

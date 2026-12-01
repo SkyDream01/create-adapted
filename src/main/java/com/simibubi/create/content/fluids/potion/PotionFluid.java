@@ -15,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -70,7 +69,7 @@ public class PotionFluid extends VirtualFluid {
 	public static class PotionFluidType extends TintedFluidType {
 
 		public PotionFluidType(net.neoforged.neoforge.fluids.FluidType.Properties properties, Identifier stillTexture, Identifier flowingTexture) {
-			super(properties, ResourceLocation.fromIdentifier(stillTexture), ResourceLocation.fromIdentifier(flowingTexture));
+			super(properties, stillTexture, flowingTexture);
 		}
 
 		@Override

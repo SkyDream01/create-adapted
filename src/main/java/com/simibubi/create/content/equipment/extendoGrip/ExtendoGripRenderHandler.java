@@ -7,7 +7,8 @@ import com.simibubi.create.AllItems;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -70,13 +71,13 @@ public class ExtendoGripRenderHandler {
 		poseStack.translate(flip * .54000005f, -.4f, -.41999996f);
 
 		poseStack.pushPose();
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * 75));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * 75));
 		poseStack.translate(flip * -1, 3.6f, 3.5f);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(flip * 120));
-		poseStack.mulPose(Axis.XP.rotationDegrees(200));
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * -135));
+		poseStack.rotate(Axis.ZP.rotationDegrees(flip * 120));
+		poseStack.rotate(Axis.XP.rotationDegrees(200));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * -135));
 		poseStack.translate(flip * 5.6f, 0, 0);
-		poseStack.mulPose(Axis.YP.rotationDegrees(flip * 40));
+		poseStack.rotate(Axis.YP.rotationDegrees(flip * 40));
 		poseStack.translate(flip * .05f, -.3f, -.3f);
 		if (Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player) instanceof AvatarRenderer avatarRenderer) {
 			if (rightHand)
@@ -90,12 +91,12 @@ public class ExtendoGripRenderHandler {
 
 		poseStack.pushPose();
 		poseStack.translate(flip * -.1f, 0, -.3f);
-		ItemInHandRenderer itemRenderer = Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer();
+		ItemStackRenderState itemState = new ItemStackRenderState();
 		ItemDisplayContext context = rightHand ? ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
 			: ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
 		ItemStack gripStack = extendoInOffhand ? offhandStack : renderedStack;
-		itemRenderer.renderItem(player, gripStack, context, poseStack, event.getSubmitNodeCollector(),
-			event.getPackedLight());
+		Minecraft.getInstance().getItemModelResolver().updateForLiving(itemState, gripStack, context, player);
+		itemState.submit(poseStack, event.getSubmitNodeCollector(), event.getPackedLight(), OverlayTexture.NO_OVERLAY, 0);
 
 		poseStack.popPose();
 		poseStack.popPose();

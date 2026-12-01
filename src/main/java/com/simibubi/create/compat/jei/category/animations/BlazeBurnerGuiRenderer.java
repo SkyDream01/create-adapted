@@ -32,8 +32,8 @@ public class BlazeBurnerGuiRenderer extends PictureInPictureRenderer<BlazeBurner
 	@Override
 	protected void renderToTexture(BlazeBurnerGuiRenderState state, PoseStack pose, SubmitNodeCollector collector) {
 		pose.scale(1, 1, -1);
-		pose.mulPose(Axis.XP.rotationDegrees(-15.5f));
-		pose.mulPose(Axis.YP.rotationDegrees(22.5f));
+		pose.rotate(Axis.XP.rotationDegrees(-15.5f));
+		pose.rotate(Axis.YP.rotationDegrees(22.5f));
 
 		BlockStateModelPart cage = model(CreateStandaloneModels.BLAZE_BURNER_BLOCK);
 		BlockStateModelPart blaze = model(state.heatLevel() == com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel.SEETHING
@@ -73,7 +73,7 @@ public class BlazeBurnerGuiRenderer extends PictureInPictureRenderer<BlazeBurner
 		pose.translate(x, y, z);
 		pose.scale(1, -1, 1);
 		pose.translate(.5, .5, .5);
-		pose.mulPose(Axis.YP.rotationDegrees(yRotation));
+		pose.rotate(Axis.YP.rotationDegrees(yRotation));
 		pose.translate(-.5, -.5, -.5);
 	}
 

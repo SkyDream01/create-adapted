@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "minecraft:andesite"
-      ]
-    }
+    "minecraft:andesite"
   ],
   "processing_time": 350,
   "results": [

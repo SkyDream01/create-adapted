@@ -1,5 +1,6 @@
 package com.simibubi.create.content.trains.station;
 
+import net.minecraft.util.Prediction;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllShapes;
@@ -138,7 +139,7 @@ public class StationBlock extends Block implements IBE<StationBlockEntity>, IWre
 			if (level.isClientSide())
 				return InteractionResult.SUCCESS;
 			player.getInventory()
-				.placeItemBackInInventory(autoSchedule.copy());
+				.placeItemBackInInventory(autoSchedule.copy(), Prediction.SERVER_ONLY);
 			station.depotBehaviour.removeHeldItem();
 			station.notifyUpdate();
 			AllSoundEvents.playItemPickup(player);

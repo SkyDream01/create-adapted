@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "druidcraft:moonstone_ore"
-      ]
-    }
+    "druidcraft:moonstone_ore"
   ],
   "processing_time": 300,
   "results": [

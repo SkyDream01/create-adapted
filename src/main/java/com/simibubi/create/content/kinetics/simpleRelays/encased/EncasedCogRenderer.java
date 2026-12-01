@@ -76,7 +76,7 @@ public class EncasedCogRenderer extends KineticBlockEntityRenderer<SimpleKinetic
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		orientVerticalModelToAxis(ms, axis);
-		ms.mulPose(com.mojang.math.Axis.YP.rotation(angle));
+		ms.rotate(com.mojang.math.Axis.YP.rotation(angle));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), model, BlockModelRenderState.EMPTY_TINTS,
 			state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -90,7 +90,7 @@ public class EncasedCogRenderer extends KineticBlockEntityRenderer<SimpleKinetic
 			return;
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(direction.getAxis(), angle));
+		ms.rotate(rotation(direction.getAxis(), angle));
 		rotateHalfShaftTo(ms, direction);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), model, BlockModelRenderState.EMPTY_TINTS,
@@ -118,10 +118,10 @@ public class EncasedCogRenderer extends KineticBlockEntityRenderer<SimpleKinetic
 	private static void orientVerticalModelToAxis(PoseStack ms, Axis axis) {
 		switch (axis) {
 			case X -> {
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
-			case Z -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case Z -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Y -> {
 			}
 		}
@@ -129,11 +129,11 @@ public class EncasedCogRenderer extends KineticBlockEntityRenderer<SimpleKinetic
 
 	private static void rotateHalfShaftTo(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

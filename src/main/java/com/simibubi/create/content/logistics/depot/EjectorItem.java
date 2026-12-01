@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.depot;
 
+import com.simibubi.create.foundation.item.BlockEntityPlacementItem;
 import net.createmod.catnip.platform.CatnipServices;
 
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class EjectorItem extends BlockItem {
+public class EjectorItem extends BlockItem implements BlockEntityPlacementItem {
 
 	public EjectorItem(Block p_i48527_1_, Properties p_i48527_2_) {
 		super(p_i48527_1_, p_i48527_2_);
@@ -35,11 +36,11 @@ public class EjectorItem extends BlockItem {
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack p_195943_4_,
+	public boolean updateCustomBlockEntityTag(BlockPos pos, Level world, Player player, ItemStack p_195943_4_,
 		BlockState p_195943_5_) {
 		if (!world.isClientSide() && player instanceof ServerPlayer sp)
 			CatnipServices.NETWORK.sendToClient(sp, new EjectorPlacementPacket.ClientBoundRequest(pos));
-		return super.updateCustomBlockEntityTag(pos, world, player, p_195943_4_, p_195943_5_);
+		return net.minecraft.world.item.BlockItem.updateCustomBlockEntityTag(world, player, pos, p_195943_4_);
 	}
 
 	public boolean canAttackBlock(BlockState state, Level world, BlockPos pos,

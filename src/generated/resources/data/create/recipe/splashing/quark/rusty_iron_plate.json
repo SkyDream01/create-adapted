@@ -7,12 +7,7 @@
   ],
   "type": "create:splashing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "quark:iron_plate"
-      ]
-    }
+    "quark:iron_plate"
   ],
   "results": [
     {

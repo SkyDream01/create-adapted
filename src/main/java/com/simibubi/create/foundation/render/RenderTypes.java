@@ -3,14 +3,15 @@ package com.simibubi.create.foundation.render;
 import java.util.function.Function;
 import java.util.function.BiFunction;
 
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.BlendFactor;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.AddressMode;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.AddressMode;
+import com.mojang.renderpearl.api.textures.FilterMode;
 
+import net.createmod.catnip.api.client.render.CatnipRenderPipelines;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -64,7 +65,7 @@ public class RenderTypes {
 	private static final RenderType ITEM_GLOWING_TRANSLUCENT = blockAtlasType("create:item_glowing_translucent",
 		RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE, false);
 
-	private static RenderType blockAtlasType(String name, com.mojang.blaze3d.pipeline.RenderPipeline pipeline,
+	private static RenderType blockAtlasType(String name, com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline,
 		boolean mipmap) {
 		return RenderType.create(name, RenderSetup.builder(pipeline)
 			.withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS, () -> RenderSystem.getSamplerCache()
@@ -96,7 +97,7 @@ public class RenderTypes {
 		// Match Create 1.21.1's additive block pass.  Keeping this separate from
 		// the entity-translucent pipeline prevents translucent light shells from
 		// inheriting the colour of the block behind them.
-		return RenderPipelines.SOLID_BLOCK.toBuilder()
+		return CatnipRenderPipelines.copyOf(RenderPipelines.SOLID_BLOCK)
 			.withLocation(Identifier.fromNamespaceAndPath("create", "pipeline/entity_additive_emissive"))
 			// Legacy ADDITIVE_TRANSPARENCY was SRC_ALPHA, ONE. The 26.2
 			// BlendFunction.ADDITIVE constant is ONE, ONE and washes out the

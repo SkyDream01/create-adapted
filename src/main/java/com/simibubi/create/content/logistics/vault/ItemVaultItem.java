@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.vault;
 
+import com.simibubi.create.foundation.item.BlockEntityPlacementItem;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.content.equipment.symmetryWand.SymmetryWandItem;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ItemVaultItem extends BlockItem {
+public class ItemVaultItem extends BlockItem implements BlockEntityPlacementItem {
 
 	public ItemVaultItem(Block p_i48527_1_, Properties p_i48527_2_) {
 		super(p_i48527_1_, p_i48527_2_);
@@ -41,7 +42,7 @@ public class ItemVaultItem extends BlockItem {
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos blockPos, Level level, Player player,
+	public boolean updateCustomBlockEntityTag(BlockPos blockPos, Level level, Player player,
 		ItemStack itemStack, BlockState blockState) {
 		MinecraftServer minecraftserver = level.getServer();
 		if (minecraftserver == null)
@@ -55,7 +56,7 @@ public class ItemVaultItem extends BlockItem {
 			nbt.remove("LastKnownPos");
 			itemStack.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(((IBE<?>) this.getBlock()).getBlockEntityType(), nbt));
 		}
-		return super.updateCustomBlockEntityTag(blockPos, level, player, itemStack, blockState);
+		return net.minecraft.world.item.BlockItem.updateCustomBlockEntityTag(level, player, blockPos, itemStack);
 	}
 
 	private void tryMultiPlace(BlockPlaceContext ctx) {

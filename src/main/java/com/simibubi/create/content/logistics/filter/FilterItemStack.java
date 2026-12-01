@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 public class FilterItemStack {
 	private final ItemStack filterItemStack;
@@ -28,7 +28,6 @@ public class FilterItemStack {
 
 	public static FilterItemStack of(ItemStack filter) {
 		if (!filter.isComponentsPatchEmpty() && filter.getItem() instanceof FilterItem item) {
-			trimFilterComponents(filter);
 			return item.makeStackWrapper(filter);
 		}
 
@@ -59,11 +58,6 @@ public class FilterItemStack {
 
 	public static FilterItemStack empty() {
 		return of(ItemStack.EMPTY);
-	}
-
-	private static void trimFilterComponents(ItemStack filter) {
-		filter.remove(DataComponents.ENCHANTMENTS);
-		filter.remove(DataComponents.ATTRIBUTE_MODIFIERS);
 	}
 
 	public boolean isEmpty() {
@@ -151,7 +145,6 @@ public class FilterItemStack {
 
 		public ListFilterItemStack(ItemStack filter) {
 			super(filter);
-			boolean hasFilterItems = filter.has(AllDataComponents.FILTER_ITEMS);
 
 			containedItems = new ArrayList<>();
 			ItemStackHandler items = ((ListFilterItem) filter.getItem()).getFilterItemHandler(filter);
@@ -161,8 +154,8 @@ public class FilterItemStack {
 					containedItems.add(FilterItemStack.of(stackInSlot));
 			}
 
-			shouldRespectNBT = hasFilterItems && filter.getOrDefault(AllDataComponents.FILTER_ITEMS_RESPECT_NBT, false);
-			isBlacklist = hasFilterItems && filter.getOrDefault(AllDataComponents.FILTER_ITEMS_BLACKLIST, false);
+			shouldRespectNBT = filter.getOrDefault(AllDataComponents.FILTER_ITEMS_RESPECT_NBT, false);
+			isBlacklist = filter.getOrDefault(AllDataComponents.FILTER_ITEMS_BLACKLIST, false);
 		}
 
 		@Override
@@ -211,8 +204,6 @@ public class FilterItemStack {
 
 		@Override
 		public boolean test(Level world, ItemStack stack, boolean matchNBT) {
-			if (attributeTests.isEmpty())
-				return super.test(world, stack, matchNBT);
 			for (Pair<ItemAttribute, Boolean> test : attributeTests) {
 				ItemAttribute attribute = test.getFirst();
 				boolean inverted = test.getSecond();
@@ -262,8 +253,7 @@ public class FilterItemStack {
 
 		@Override
 		public boolean test(Level world, ItemStack stack, boolean matchNBT) {
-			return (filterString.isBlank() && super.test(world, stack, matchNBT))
-				|| PackageItem.isPackage(stack) && PackageItem.matchAddress(stack, filterString);
+			return PackageItem.isPackage(stack) && PackageItem.matchAddress(stack, filterString);
 		}
 
 		@Override

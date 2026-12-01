@@ -23,13 +23,13 @@ public final class LevelUniforms extends UniformWriter {
 		long ptr = BUFFER.ptr();
 
 		ClientLevel level = context.level();
-		float partialTick = context.partialTick();
 
 		var levelState = net.minecraft.client.Minecraft.getInstance().gameRenderer.gameRenderState().levelRenderState;
 		var sky = levelState.skyRenderState;
-		int skyColor = sky.skyColor;
+		var skyColor = sky.skyColor;
 		int cloudColor = levelState.cloudColor;
-		ptr = writeVec4(ptr, ARGB.redFloat(skyColor), ARGB.greenFloat(skyColor), ARGB.blueFloat(skyColor), 1f);
+		ptr = skyColor == null ? writeVec4(ptr, 0f, 0f, 0f, 1f)
+			: writeVec4(ptr, skyColor.x(), skyColor.y(), skyColor.z(), 1f);
 		ptr = writeVec4(ptr, ARGB.redFloat(cloudColor), ARGB.greenFloat(cloudColor), ARGB.blueFloat(cloudColor), 1f);
 
 		// Minecraft 26.2 uploads level lighting through Lighting's own UBO
@@ -56,7 +56,7 @@ public final class LevelUniforms extends UniformWriter {
 		ptr = writeFloat(ptr, sky.sunAngle);
 
 		ptr = writeFloat(ptr, sky.starBrightness);
-		ptr = writeInt(ptr, sky.moonPhase.index());
+		ptr = writeInt(ptr, sky.moonPhase == null ? 0 : sky.moonPhase.index());
 
 		ptr = writeInt(ptr, sky.rainBrightness < 1 ? 1 : 0);
 		ptr = writeFloat(ptr, 1 - sky.rainBrightness);

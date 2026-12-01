@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:salmon_poppy_bush"
-      ]
-    }
+    "regions_unexplored:salmon_poppy_bush"
   ],
   "processing_time": 50,
   "results": [

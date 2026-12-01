@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "silentgems:tanzanite_ore"
-      ]
-    }
+    "silentgems:tanzanite_ore"
   ],
   "processing_time": 350,
   "results": [

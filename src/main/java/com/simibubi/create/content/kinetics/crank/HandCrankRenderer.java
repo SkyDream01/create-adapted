@@ -70,10 +70,10 @@ public class HandCrankRenderer extends KineticBlockEntityRenderer<HandCrankBlock
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(facing.getAxis(), angle));
+		ms.rotate(rotation(facing.getAxis(), angle));
 		if (be.getBlockState()
 			.getBlock() instanceof ValveHandleBlock)
-			ms.mulPose(new Quaternionf().rotateTo(0, 1, 0, facing.getStepX(), facing.getStepY(), facing.getStepZ()));
+			ms.rotate(new Quaternionf().rotateTo(0, 1, 0, facing.getStepX(), facing.getStepY(), facing.getStepZ()));
 		else
 			rotateToFacing(ms, facing.getOpposite());
 		ms.translate(-.5, -.5, -.5);
@@ -121,11 +121,11 @@ public class HandCrankRenderer extends KineticBlockEntityRenderer<HandCrankBlock
 
 	private static void rotateToFacing(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

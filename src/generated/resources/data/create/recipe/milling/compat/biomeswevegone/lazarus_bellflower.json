@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:lazarus_bellflower"
-      ]
-    }
+    "biomeswevegone:lazarus_bellflower"
   ],
   "processing_time": 50,
   "results": [

@@ -12,6 +12,7 @@ import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.api.connectivity.ConnectivityHandler;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.fluids.tank.FluidTankBlock.Shape;
+import com.simibubi.create.foundation.utility.DataFixerHelper;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -40,10 +41,10 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.IFluidTank;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import com.simibubi.create.foundation.fluid.IFluidTank;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler.FluidAction;
+import com.simibubi.create.foundation.fluid.FluidTank;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
@@ -556,11 +557,11 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 
 		lastKnownPos = null;
 		if (compound.contains("LastKnownPos"))
-			lastKnownPos = readBlockPos(compound.getCompoundOrEmpty("LastKnownPos"));
+			lastKnownPos = DataFixerHelper.readBlockPos(compound, "LastKnownPos");
 
 		controller = null;
 		if (compound.contains("Controller"))
-			controller = readBlockPos(compound.getCompoundOrEmpty("Controller"));
+			controller = DataFixerHelper.readBlockPos(compound, "Controller");
 
 		if (isController()) {
 			window = compound.getBooleanOr("Window", true);
@@ -662,6 +663,9 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 			tankInventory.setFluid(FluidStack.EMPTY);
 			return;
 		}
+		// Before the transfer API migration, the tank serialized its stack in a Fluid subtag.
+		if (tag instanceof CompoundTag serializedTank && serializedTank.contains("Fluid"))
+			tag = serializedTank.get("Fluid");
 
 		FluidStack.OPTIONAL_CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), tag)
 			.resultOrPartial(error -> Create.LOGGER.error("Failed to deserialize tank fluid: {}", error))
@@ -820,7 +824,4 @@ public class FluidTankBlockEntity extends SmartBlockEntity implements IHaveGoggl
 		return tag;
 	}
 
-	private static BlockPos readBlockPos(CompoundTag tag) {
-		return new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
-	}
 }

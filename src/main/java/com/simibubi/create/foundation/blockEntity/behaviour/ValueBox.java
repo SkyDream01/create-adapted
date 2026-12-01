@@ -229,7 +229,7 @@ public class ValueBox extends ChasingAABBOutline {
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
 					renderable.render(ms.last()
-						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL, true)),
+						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL)),
 						LightCoordsUtil.pack(15, 15), false);
 				}
 			});
@@ -242,7 +242,7 @@ public class ValueBox extends ChasingAABBOutline {
 				@Override
 				public void acceptRenderable(TextRenderable renderable) {
 					renderable.render(ms.last()
-						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL, true)),
+						.pose(), buffer.getBuffer(renderable.renderType(Font.DisplayMode.NORMAL)),
 						LightCoordsUtil.pack(15, 15), false);
 				}
 			});

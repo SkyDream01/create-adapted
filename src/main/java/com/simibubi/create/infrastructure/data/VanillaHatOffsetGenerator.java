@@ -26,7 +26,7 @@ public class VanillaHatOffsetGenerator extends TrainHatInfoProvider {
 		this.makeInfoFor(EntityTypes.CAT, new Vec3(0, 1, -0.25));
 		this.makeInfoFor(EntityTypes.CAVE_SPIDER, new Vec3(0, 2, -3.5));
 		this.makeInfoFor(EntityTypes.CHICKEN, new Vec3(0, 0, -0.25));
-		this.makeInfoFor(EntityTypes.COD, new Vec3(0, 10, 0));
+		this.makeInfoFor(EntityTypes.COD, new Vec3(0, 1.3, -1.8));
 		this.makeInfoFor(EntityTypes.COW, new Vec3(0, 3, -3), 0.87F);
 		this.makeInfoFor(EntityTypes.DOLPHIN, new Vec3(0, 3, 0), "body/head", 0.75F);
 		this.makeInfoFor(EntityTypes.DONKEY, new Vec3(0, -0.8, 2));

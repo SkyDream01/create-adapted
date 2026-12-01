@@ -16,7 +16,7 @@ public interface Equipable {
 		player.setItemSlot(slot, stack.copyWithCount(1));
 		stack.shrink(1);
 		if (!equipped.isEmpty())
-			player.getInventory().placeItemBackInInventory(equipped);
+			player.getInventory().placeItemBackInInventory(equipped, net.minecraft.util.Prediction.SERVER_ONLY);
 		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
 	}
 

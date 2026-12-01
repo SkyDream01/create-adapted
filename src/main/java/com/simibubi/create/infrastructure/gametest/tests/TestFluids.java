@@ -18,12 +18,12 @@ import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.gametest.framework.GameTest;
+import com.simibubi.create.infrastructure.gametest.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -40,10 +40,10 @@ import net.minecraft.world.level.material.Fluids;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler.FluidAction;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
 
 @GameTestGroup(path = "fluids")
 public class TestFluids {
@@ -65,14 +65,10 @@ public class TestFluids {
 					.forEach(pos -> helper.assertBlockPresent(Blocks.AIR, pos));
 			// check nothing left in pulley
 			BlockPos pulleyPos = new BlockPos(4, 7, 3);
-			IFluidHandler storage = helper.fluidStorageAt(pulleyPos);
-			if (storage instanceof HosePulleyFluidHandler hose) {
-				IFluidHandler internalTank = hose.getInternalTank();
-				if (!internalTank.drain(1, FluidAction.SIMULATE).isEmpty())
-					helper.fail("Pulley not empty");
-			} else {
-				helper.fail("Not a pulley");
-			}
+			HosePulleyFluidHandler hose = (HosePulleyFluidHandler) helper
+				.getBlockEntity(AllBlockEntityTypes.HOSE_PULLEY.get(), pulleyPos).getFluidHandlerForPipe();
+			if (!hose.getInternalTank().drain(1, FluidAction.SIMULATE).isEmpty())
+				helper.fail("Pulley not empty");
 		});
 	}
 
@@ -217,7 +213,7 @@ public class TestFluids {
 
 	@GameTest(template = "waterwheel_materials", timeoutTicks = CreateGameTestHelper.FIFTEEN_SECONDS)
 	public static void waterwheelMaterials(CreateGameTestHelper helper) {
-		List<Item> planks = BuiltInRegistries.BLOCK.getOrCreateTag(BlockTags.PLANKS).stream()
+		List<Item> planks = BuiltInRegistries.BLOCK.getOrThrow(BlockTags.PLANKS).stream()
 				.map(Holder::value).map(ItemLike::asItem).collect(Collectors.toCollection(ArrayList::new));
 		List<BlockPos> chests = List.of(new BlockPos(6, 4, 2), new BlockPos(6, 4, 3));
 		List<BlockPos> deployers = chests.stream().map(pos -> pos.below(2)).toList();
@@ -233,7 +229,7 @@ public class TestFluids {
 		helper.succeedWhen(() -> {
 			Item plank = planks.get(0);
 			if (!(plank instanceof BlockItem blockItem))
-				throw new GameTestAssertException(BuiltInRegistries.ITEM.getKey(plank) + " is not a BlockItem");
+				throw helper.assertionException(BuiltInRegistries.ITEM.getKey(plank) + " is not a BlockItem");
 			Block block = blockItem.getBlock();
 
 			WaterWheelBlockEntity smallWheelBe = helper.getBlockEntity(AllBlockEntityTypes.WATER_WHEEL.get(), smallWheel);
@@ -318,8 +314,8 @@ public class TestFluids {
 		BlockPos firstSeat = new BlockPos(4, 2, 1);
 		BlockPos secondSeat = firstSeat.south(2);
 
-		Zombie firstZombie = helper.spawn(EntityType.ZOMBIE, firstSeat);
-		Zombie secondZombie = helper.spawn(EntityType.ZOMBIE, secondSeat);
+		Zombie firstZombie = helper.spawn(EntityTypes.ZOMBIE, firstSeat);
+		Zombie secondZombie = helper.spawn(EntityTypes.ZOMBIE, secondSeat);
 
 		helper.pullLever(effects);
 
@@ -353,7 +349,7 @@ public class TestFluids {
 			// lava
 			helper.assertBlockPresent(Blocks.LAVA_CAULDRON, 3, 2, 1);
 			// water
-			helper.assertBlockProperty(farmland, FarmBlock.MOISTURE, 7);
+			helper.assertBlockProperty(farmland, net.minecraft.world.level.block.state.properties.BlockStateProperties.MOISTURE, 7);
 			helper.assertBlockPresent(Blocks.MUD, farmland.east(1));
 			helper.assertBlockPresent(Blocks.MUD, farmland.east(2));
 			helper.assertBlockPresent(Blocks.MUD, farmland.east(3));

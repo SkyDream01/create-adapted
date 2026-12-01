@@ -79,7 +79,7 @@ public class TrackObserverRenderer extends SmartBlockEntityRenderer<TrackObserve
 
 		ms.pushPose();
 		ms.translate(offset.x, offset.y + 1 / 32d, offset.z);
-		ms.mulPose(Axis.XP.rotationDegrees(270));
+		ms.rotate(Axis.XP.rotationDegrees(270));
 		FlatGuiItemRenderer.submit(filter, ms, collector, light, .25f);
 		ms.popPose();
 	}

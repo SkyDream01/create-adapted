@@ -1,5 +1,6 @@
 package com.simibubi.create.content.decoration.copycat;
 
+import net.minecraft.util.Prediction;
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.AllBlockEntityTypes;
@@ -73,7 +74,7 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
 			Player player = context.getPlayer();
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(consumedItem);
+					.placeItemBackInInventory(consumedItem, Prediction.SERVER_ONLY);
 			context.getLevel()
 				.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, context.getClickedPos(), Block.getId(ufte.getBlockState()));
 			ufte.setMaterial(AllBlocks.COPYCAT_BASE.getDefaultState());

@@ -11,7 +11,7 @@ import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 import org.lwjgl.opengl.GL30;
 
-import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 
 import net.createmod.catnip.api.animation.Force;
 import net.createmod.catnip.api.animation.PhysicalFloat;

@@ -227,9 +227,9 @@ public class GuiGameElement {
 			UIRenderHelper.flipForGuiRender(poseStack);
 			poseStack.translate(rotationOffset.x, rotationOffset.y);
 			// TODO: how
-//            poseStack.mulPose(Axis.ZP.rotationDegrees((float) zRot));
-//            poseStack.mulPose(Axis.XP.rotationDegrees((float) xRot));
-//            poseStack.mulPose(Axis.YP.rotationDegrees((float) yRot));
+//            poseStack.rotate(Axis.ZP.rotationDegrees((float) zRot));
+//            poseStack.rotate(Axis.XP.rotationDegrees((float) xRot));
+//            poseStack.rotate(Axis.YP.rotationDegrees((float) yRot));
             poseStack.translate(-rotationOffset.x, -rotationOffset.y);
         }
 

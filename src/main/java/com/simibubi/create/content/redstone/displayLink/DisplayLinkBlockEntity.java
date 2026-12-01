@@ -13,6 +13,7 @@ import com.simibubi.create.compat.computercraft.ComputerCraftProxy;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelPosition;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelSupportBehaviour;
+import com.simibubi.create.foundation.utility.DataFixerHelper;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
@@ -176,7 +177,7 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
-		targetOffset = readBlockPos(tag.getCompoundOrEmpty("TargetOffset"));
+		targetOffset = DataFixerHelper.readBlockPos(tag, "TargetOffset");
 		targetLine = tag.getIntOr("TargetLine", 0);
 
 		if (clientPacket && tag.contains("TargetType"))
@@ -197,10 +198,6 @@ public class DisplayLinkBlockEntity extends LinkWithBulbBlockEntity  implements 
 		tag.putInt("Y", pos.getY());
 		tag.putInt("Z", pos.getZ());
 		return tag;
-	}
-
-	private static BlockPos readBlockPos(CompoundTag tag) {
-		return new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
 	}
 
 	@Override

@@ -96,14 +96,14 @@ public class FunnelRenderer extends SmartBlockEntityRenderer<FunnelBlockEntity> 
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(horizontalAngle));
+		ms.rotate(Axis.YP.rotationDegrees(horizontalAngle));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(FlapStuffs.X_OFFSET, 0, zOffset);
 
 		for (int segment = 0; segment < FlapStuffs.FLAP_COUNT; segment++) {
 			ms.pushPose();
 			ms.translate(FlapStuffs.FUNNEL_PIVOT.x, FlapStuffs.FUNNEL_PIVOT.y, FlapStuffs.FUNNEL_PIVOT.z);
-			ms.mulPose(Axis.XP.rotationDegrees(FlapStuffs.flapAngle(flapness, segment)));
+			ms.rotate(Axis.XP.rotationDegrees(FlapStuffs.flapAngle(flapness, segment)));
 			ms.translate(-FlapStuffs.FUNNEL_PIVOT.x, -FlapStuffs.FUNNEL_PIVOT.y, -FlapStuffs.FUNNEL_PIVOT.z);
 			collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), flap,
 				BlockModelRenderState.EMPTY_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -141,7 +141,7 @@ public class FunnelRenderer extends SmartBlockEntityRenderer<FunnelBlockEntity> 
 				ms.pushPose();
 				applyFilterSlotTransform(ms, be, state, slot, side, offset, normal, 1 / 32d, true);
 				if (isExtendedBeltFunnel(state))
-					ms.mulPose(Axis.ZP.rotationDegrees(180));
+					ms.rotate(Axis.ZP.rotationDegrees(180));
 				renderFilterItemStack(filter, ms, collector, light);
 				ms.popPose();
 				if (active)
@@ -274,29 +274,29 @@ public class FunnelRenderer extends SmartBlockEntityRenderer<FunnelBlockEntity> 
 			rotateToFace(ms, side);
 			BeltFunnelBlock.Shape shape = state.getValue(BeltFunnelBlock.SHAPE);
 			if (shape == BeltFunnelBlock.Shape.PULLING || shape == BeltFunnelBlock.Shape.PUSHING)
-				ms.mulPose(Axis.XP.rotationDegrees(22.5f));
+				ms.rotate(Axis.XP.rotationDegrees(22.5f));
 			return;
 		}
 
 		if (state.getBlock() instanceof FunnelBlock) {
 			rotateToFace(ms, side);
-			ms.mulPose(Axis.XP.rotationDegrees(22.5f));
+			ms.rotate(Axis.XP.rotationDegrees(22.5f));
 			return;
 		}
 
 		rotateToFace(ms, facing);
-		ms.mulPose(Axis.XP.rotationDegrees(facing == Direction.DOWN ? -90 : 90));
+		ms.rotate(Axis.XP.rotationDegrees(facing == Direction.DOWN ? -90 : 90));
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
 			case SOUTH -> {
 			}
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 		}
 	}
 

@@ -6,7 +6,7 @@ import java.util.function.Consumer;
 
 import org.lwjgl.opengl.GL30;
 
-import com.mojang.blaze3d.opengl.GlStateManager;
+import com.mojang.renderpearl.backend.opengl.GlStateManager;
 
 import net.createmod.catnip.api.client.gui.element.BoxElement;
 import net.createmod.catnip.api.client.gui.element.TextStencilElement;

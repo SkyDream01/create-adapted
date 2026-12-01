@@ -41,7 +41,7 @@ public class NetheriteBacktankFirstPersonRenderer {
 		Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.player == null)
 			return;
-		EntityRenderer<?, ?> renderer = minecraft.getEntityRenderDispatcher().getRenderer(event.getAvatar());
+		EntityRenderer<?, ?> renderer = minecraft.getEntityRenderDispatcher().getRenderer(minecraft.player);
 		if (!(renderer instanceof AvatarRenderer<?> avatarRenderer))
 			return;
 

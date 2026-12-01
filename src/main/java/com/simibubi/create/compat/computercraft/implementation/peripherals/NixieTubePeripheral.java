@@ -66,7 +66,9 @@ public class NixieTubePeripheral extends SyncedPeripheral<NixieTubeBlockEntity> 
 			return;
 		blockEntity.computerSignal = null;
 
-		String tagElement = Component.Serializer.toJson(Component.literal(arguments.getString(0)), level.registryAccess());
+		String tagElement = net.minecraft.network.chat.ComponentSerialization.CODEC.encodeStart(
+			level.registryAccess().createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE),
+			Component.literal(arguments.getString(0))).getOrThrow().toString();
 
 		@Nullable String colour = arguments.optString(1, null);
 		BlockState state = null;

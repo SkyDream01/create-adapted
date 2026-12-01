@@ -9,7 +9,6 @@ import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity;
 
 
-// TODO: 1.21.1+ - Move into api package
 public interface PotatoProjectileRenderMode {
 	Codec<PotatoProjectileRenderMode> CODEC = CreateBuiltInRegistries.POTATO_PROJECTILE_RENDER_MODE.byNameCodec()
 		.dispatch(PotatoProjectileRenderMode::codec, Function.identity());

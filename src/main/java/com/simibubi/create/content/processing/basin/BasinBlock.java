@@ -1,5 +1,6 @@
 package com.simibubi.create.content.processing.basin;
 
+import net.minecraft.util.Prediction;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.Create;
@@ -45,10 +46,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
@@ -130,7 +131,7 @@ public class BasinBlock extends Block implements IBE<BasinBlockEntity>, IWrencha
 				if (stackInSlot.isEmpty())
 					continue;
 				player.getInventory()
-					.placeItemBackInInventory(stackInSlot);
+					.placeItemBackInInventory(stackInSlot, Prediction.SERVER_ONLY);
 				inv.setStackInSlot(slot, ItemStack.EMPTY);
 				success = true;
 			}

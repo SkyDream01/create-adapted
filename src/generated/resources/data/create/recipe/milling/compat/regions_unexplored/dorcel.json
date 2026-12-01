@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:dorcel"
-      ]
-    }
+    "regions_unexplored:dorcel"
   ],
   "processing_time": 50,
   "results": [

@@ -1,16 +1,15 @@
-package com.simibubi.create.api.contraption.storage.item.simple;
+package com.simibubi.create.foundation.item;
 
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
-final class ResourceHandlerItemAdapter implements IItemHandlerModifiable {
+public final class ResourceHandlerItemAdapter implements IItemHandlerModifiable {
 	private final ResourceHandler<ItemResource> handler;
 
-	ResourceHandlerItemAdapter(ResourceHandler<ItemResource> handler) {
+	public ResourceHandlerItemAdapter(ResourceHandler<ItemResource> handler) {
 		this.handler = handler;
 	}
 

@@ -9,6 +9,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.animal.fish.Cod;
+import net.minecraft.world.entity.animal.fish.Pufferfish;
+import net.minecraft.world.entity.animal.fish.Salmon;
+import net.minecraft.world.entity.animal.fish.TropicalFish;
 import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.parrot.Parrot;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -82,6 +86,14 @@ public class SeatEntity extends Entity implements IEntityWithComplexSpawn {
 			return 1 / 8.0;
 		if (entity instanceof PackageEntity)
 			return 3 / 32f;
+		if (entity instanceof Cod)
+			return 1 / 8f;
+		if (entity instanceof TropicalFish)
+			return 1 / 16f;
+		if (entity instanceof Pufferfish)
+			return 1 / 16f;
+		if (entity instanceof Salmon)
+			return 1 / 24f;
 		return 0;
 	}
 

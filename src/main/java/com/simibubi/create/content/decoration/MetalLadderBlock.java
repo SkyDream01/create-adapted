@@ -50,7 +50,7 @@ public class MetalLadderBlock extends LadderBlock implements IWrenchable {
 	public boolean skipRendering(BlockState pState, BlockState pAdjacentBlockState, Direction pDirection) {
 		if (pDirection != null && pDirection.getAxis()
 			.isHorizontal())
-			return pAdjacentBlockState.isAir() || !pAdjacentBlockState.blocksMotion();
+			return pAdjacentBlockState.isAir() || !pAdjacentBlockState.is(net.minecraft.tags.BlockTags.BLOCKS_MOTION);
 		return pDirection == Direction.UP && pAdjacentBlockState.getBlock() instanceof LadderBlock;
 	}
 

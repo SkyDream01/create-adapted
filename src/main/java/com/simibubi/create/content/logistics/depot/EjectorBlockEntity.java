@@ -47,6 +47,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -65,7 +66,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
@@ -125,7 +126,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 
 		maxStackSize =
 			new ScrollValueBehaviour(CreateLang.translateDirect("weighted_ejector.stack_size"), this, new EjectorSlot())
-				.between(0, 64)
+				.between(0, Item.ABSOLUTE_MAX_STACK_SIZE)
 				.withFormatter(i -> i == 0 ? "*" : String.valueOf(i));
 		behaviours.add(maxStackSize);
 
@@ -175,7 +176,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 				continue;
 			if (entity instanceof PackageEntity)
 				continue;
-			if (entity.getPistonPushReaction() == PushReaction.IGNORE)
+			if (entity.getPistonPushReaction() == PushReaction.IGNORE_ENTITY)
 				continue;
 
 			entity.setOnGround(false);
@@ -281,7 +282,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 
 		ItemStackHandler outputs = depotBehaviour.processingOutputBuffer;
 		for (int i = 0; i < outputs.getSlots(); i++) {
-			ItemStack extractItem = outputs.extractItem(i, 64, false);
+			ItemStack extractItem = outputs.extractItem(i, Item.ABSOLUTE_MAX_STACK_SIZE, false);
 			if (!extractItem.isEmpty())
 				addToLaunchedItems(extractItem);
 		}
@@ -415,7 +416,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
 			new AABB(worldPosition).inflate(-1 / 16f, 0, -1 / 16f))) {
 			if (!entity.isAlive())
 				continue;
-			if (entity.getPistonPushReaction() == PushReaction.IGNORE)
+			if (entity.getPistonPushReaction() == PushReaction.IGNORE_ENTITY)
 				continue;
 			if (!(entity instanceof Player))
 				entity.setPos(entity.getX(), entity.getY() + .125f, entity.getZ());

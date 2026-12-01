@@ -102,8 +102,8 @@ public class PortableStorageInterfaceRenderer extends SafeBlockEntityRenderer<Po
 
 	private static void rotateToFacing(PoseStack ms, Direction facing) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(Axis.XP.rotationDegrees(facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.XP.rotationDegrees(facing == Direction.UP ? 0 : facing == Direction.DOWN ? 180 : 90));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 

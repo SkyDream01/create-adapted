@@ -36,7 +36,7 @@ import dev.engine_room.flywheel.backend.gl.buffer.GlBufferUsage;
 import dev.engine_room.flywheel.lib.material.SimpleMaterial;
 import dev.engine_room.flywheel.lib.memory.MemoryBlock;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.model.ModelBakery;
+import net.minecraft.resources.Identifier;
 
 public class IndirectDrawManager extends DrawManager<IndirectInstancer<?>> {
 	private final IndirectPrograms programs;
@@ -251,7 +251,7 @@ public class IndirectDrawManager extends DrawManager<IndirectInstancer<?>> {
 
 			for (var progressEntry : byProgress.int2ObjectEntrySet()) {
 				Samplers.CRUMBLING.makeActive();
-				TextureBinder.bind(ModelBakery.BREAKING_LOCATIONS.get(progressEntry.getIntKey()));
+				TextureBinder.bind(Identifier.withDefaultNamespace("block/destroy_stage_" + progressEntry.getIntKey()));
 
 				for (var instanceHandlePair : progressEntry.getValue()) {
 					IndirectInstancer<?> instancer = instanceHandlePair.getFirst();

@@ -7,12 +7,7 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "netherexp:cerebrage_claret_hyphae"
-      ]
-    }
+    "netherexp:cerebrage_claret_hyphae"
   ],
   "processing_time": 50,
   "results": [

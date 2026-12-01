@@ -114,17 +114,17 @@ public class ControlsRenderer {
 
 	private static void transformCover(PoseStack ms, float hAngle) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(Axis.YP.rotationDegrees(hAngle));
+		ms.rotate(Axis.YP.rotationDegrees(hAngle));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 
 	private static void transformLever(PoseStack ms, float hAngle, float vAngle, double yOffset, boolean first) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(Axis.YP.rotationDegrees(hAngle));
+		ms.rotate(Axis.YP.rotationDegrees(hAngle));
 		ms.translate(0, 4 / 16f, 4 / 16f);
-		ms.mulPose(Axis.XP.rotationDegrees(vAngle - 45));
+		ms.rotate(Axis.XP.rotationDegrees(vAngle - 45));
 		ms.translate(0, yOffset, 0);
-		ms.mulPose(Axis.XP.rotationDegrees(45));
+		ms.rotate(Axis.XP.rotationDegrees(45));
 		ms.translate(-.5f, -.5f, -.5f);
 		ms.translate(0, -6 / 16f, -3 / 16f);
 		ms.translate(first ? 0 : 6 / 16f, 0, 0);

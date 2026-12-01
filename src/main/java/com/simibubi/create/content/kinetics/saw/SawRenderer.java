@@ -132,7 +132,7 @@ public class SawRenderer extends KineticBlockEntityRenderer<SawBlockEntity> {
 			.getOpposite();
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(shaftDirection.getAxis(), getAngleForBe(be, be.getBlockPos(), shaftDirection.getAxis(),
+		ms.rotate(rotation(shaftDirection.getAxis(), getAngleForBe(be, be.getBlockPos(), shaftDirection.getAxis(),
 			partialTicks)));
 		rotateHalfShaftTo(ms, shaftDirection);
 		ms.translate(-.5, -.5, -.5);
@@ -234,20 +234,20 @@ public class SawRenderer extends KineticBlockEntityRenderer<SawBlockEntity> {
 
 	private static void rotateToState(PoseStack ms, BlockState state) {
 		Direction facing = state.getValue(SawBlock.FACING);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing)));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing)));
 
 		if (!SawBlock.isHorizontal(state) && state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE))
-			ms.mulPose(Axis.ZP.rotationDegrees(90));
+			ms.rotate(Axis.ZP.rotationDegrees(90));
 	}
 
 	private static void rotateHalfShaftTo(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}
@@ -288,7 +288,7 @@ public class SawRenderer extends KineticBlockEntityRenderer<SawBlockEntity> {
 
 		ms.pushPose();
 		if (alongZ)
-			ms.mulPose(Axis.YP.rotationDegrees(90));
+			ms.rotate(Axis.YP.rotationDegrees(90));
 		ms.translate(outputs <= 1 ? .5 : .25, 0, offset);
 		ms.translate(alongZ ? -1 : 0, 0, 0);
 
@@ -312,7 +312,7 @@ public class SawRenderer extends KineticBlockEntityRenderer<SawBlockEntity> {
 				ms.scale(1.5f, 1.5f, 1.5f);
 			} else {
 				ms.scale(.5f, .5f, .5f);
-				ms.mulPose(Axis.XP.rotationDegrees(90));
+				ms.rotate(Axis.XP.rotationDegrees(90));
 			}
 
 			ItemStackRenderState itemState = new ItemStackRenderState();

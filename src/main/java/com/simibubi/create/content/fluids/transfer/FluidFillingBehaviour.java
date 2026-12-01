@@ -26,8 +26,6 @@ import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -185,8 +183,10 @@ public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 			}
 
 			SpaceType spaceType = getAtPos(world, currentPos, fluid);
-			if (spaceType == SpaceType.BLOCKING)
+			if (spaceType == SpaceType.BLOCKING) {
+				queue.dequeue();
 				continue;
+			}
 			if (spaceType == SpaceType.FILLABLE) {
 				success = true;
 				if (!simulate) {
@@ -282,20 +282,8 @@ public class FluidFillingBehaviour extends FluidManipulationBehaviour {
 		Block.dropResources(state, world, pos, blockEntity);
 	}
 
-	// From FlowingFluidBlock#isBlocked
-	protected boolean canBeReplacedByFluid(BlockGetter world, BlockPos pos, BlockState pState) {
-		Block block = pState.getBlock();
-		if (!(block instanceof DoorBlock) && !pState.is(BlockTags.ALL_SIGNS) && !pState.is(Blocks.LADDER)
-			&& !pState.is(Blocks.SUGAR_CANE) && !pState.is(Blocks.BUBBLE_COLUMN)) {
-			if (!pState.is(Blocks.NETHER_PORTAL) && !pState.is(Blocks.END_PORTAL) && !pState.is(Blocks.END_GATEWAY)
-				&& !pState.is(Blocks.STRUCTURE_VOID)) {
-				return !pState.blocksMotion();
-			} else {
-				return false;
-			}
-		} else {
-			return false;
-		}
+	protected boolean canBeReplacedByFluid(BlockGetter world, BlockPos pos, BlockState state) {
+		return state.is(BlockTags.WASHED_AWAY_BY_FLUIDS);
 	}
 
 	protected BlockState updatePostWaterlogging(BlockState state) {

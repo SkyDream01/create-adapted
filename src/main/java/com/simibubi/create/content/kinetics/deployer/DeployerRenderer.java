@@ -158,7 +158,7 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(switch (rotationAxis) {
+		ms.rotate(switch (rotationAxis) {
 			case X -> Axis.XP.rotation(angle);
 			case Y -> Axis.YP.rotation(angle);
 			case Z -> Axis.ZP.rotation(angle);
@@ -306,9 +306,9 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 				: 0;
 
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(Axis.XP.rotationDegrees(xRot));
-		ms.mulPose(Axis.ZP.rotationDegrees(zRot));
+		ms.rotate(Axis.YP.rotationDegrees(yRot));
+		ms.rotate(Axis.XP.rotationDegrees(xRot));
+		ms.rotate(Axis.ZP.rotationDegrees(zRot));
 		ms.translate(-.5, -.5, -.5);
 	}
 
@@ -329,10 +329,10 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 
 		ms.pushPose();
 		ms.translate(offset.x, offset.y, offset.z);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing) + 180));
 
 		if (!displayMode) {
-			ms.mulPose(Axis.XP.rotationDegrees(facing == Direction.UP ? 90 : facing == Direction.DOWN ? 270 : 0));
+			ms.rotate(Axis.XP.rotationDegrees(facing == Direction.UP ? 90 : facing == Direction.DOWN ? 270 : 0));
 			ms.translate(0, 0, -11 / 16f);
 		}
 
@@ -343,7 +343,7 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 			float scale = blockItem ? 1.25f : 1;
 			ms.translate(0, blockItem ? 9 / 16f : 11 / 16f, 0);
 			ms.scale(scale, scale, scale);
-			ms.mulPose(Axis.YP.rotationDegrees(be.getLevel()
+			ms.rotate(Axis.YP.rotationDegrees(be.getLevel()
 				.getGameTime() + partialTicks));
 			transform = ItemDisplayContext.GROUND;
 		} else {
@@ -443,18 +443,18 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 			case EAST -> 270;
 			default -> 0;
 		};
-		ms.mulPose(Axis.ZP.rotationDegrees(angle));
+		ms.rotate(Axis.ZP.rotationDegrees(angle));
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
 			case SOUTH -> {
 			}
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 		}
 	}
 
@@ -503,7 +503,7 @@ public class DeployerRenderer extends SafeBlockEntityRenderer<DeployerBlockEntit
 		renderFilterItemStackPass(filter, ms, collector, light);
 
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(180));
+		ms.rotate(Axis.YP.rotationDegrees(180));
 		ms.translate(0, 0, 1 / 128f);
 		renderFilterItemStackPass(filter, ms, collector, light);
 		ms.popPose();

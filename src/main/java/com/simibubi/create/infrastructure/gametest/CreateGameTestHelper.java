@@ -23,7 +23,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollOptionBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
 import com.simibubi.create.foundation.item.ItemHelper;
-import com.simibubi.create.foundation.mixin.accessor.GameTestHelperAccessor;
+import com.simibubi.create.foundation.fluid.ResourceHandlerFluidAdapter;
+import com.simibubi.create.foundation.item.ResourceHandlerItemAdapter;
 
 import it.unimi.dsi.fastutil.objects.Object2LongArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
@@ -53,9 +54,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler.FluidAction;
+import com.simibubi.create.foundation.item.IItemHandler;
 
 /**
  * A helper class expanding the functionality of {@link GameTestHelper}.
@@ -73,12 +74,32 @@ public class CreateGameTestHelper extends GameTestHelper {
 	}
 
 	public static CreateGameTestHelper of(GameTestHelper original) {
-		GameTestHelperAccessor access = (GameTestHelperAccessor) original;
-		CreateGameTestHelper helper = new CreateGameTestHelper(access.getTestInfo());
-		//noinspection DataFlowIssue // accessor applied at runtime
-		GameTestHelperAccessor newAccess = (GameTestHelperAccessor) helper;
-		newAccess.setFinalCheckAdded(access.getFinalCheckAdded());
-		return helper;
+		return new CreateGameTestHelper(original.testInfo);
+	}
+
+	// Create's existing tests measured from the structure block, one block below the template.
+	@Override
+	public BlockPos absolutePos(BlockPos pos) {
+		return super.absolutePos(pos.below());
+	}
+
+	@Override
+	public BlockPos relativePos(BlockPos pos) {
+		return super.relativePos(pos).above();
+	}
+
+	@Override
+	public Vec3 absoluteVec(Vec3 pos) {
+		return super.absoluteVec(pos.add(0, -1, 0));
+	}
+
+	@Override
+	public Vec3 relativeVec(Vec3 pos) {
+		return super.relativeVec(pos).add(0, 1, 0);
+	}
+
+	private BlockEntity getBlockEntity(BlockPos relativePos) {
+		return getLevel().getBlockEntity(absolutePos(relativePos));
 	}
 
 	// blocks
@@ -250,10 +271,10 @@ public class CreateGameTestHelper extends GameTestHelper {
 		BlockEntity be = getBlockEntity(pos);
 		if (be == null)
 			fail("BlockEntity not present");
-		IFluidHandler handler = be.getLevel().getCapability(Capabilities.Fluid.BLOCK, be.getBlockPos(), null);
+		var handler = be.getLevel().getCapability(Capabilities.Fluid.BLOCK, be.getBlockPos(), null);
 		if (handler == null)
 			fail("handler not present");
-		return handler;
+		return new ResourceHandlerFluidAdapter(handler);
 	}
 
 	/**
@@ -318,10 +339,10 @@ public class CreateGameTestHelper extends GameTestHelper {
 		BlockEntity be = getBlockEntity(pos);
 		if (be == null)
 			fail("BlockEntity not present");
-		IItemHandler handler = be.getLevel().getCapability(Capabilities.Item.BLOCK, be.getBlockPos(), null);
+		var handler = be.getLevel().getCapability(Capabilities.Item.BLOCK, be.getBlockPos(), null);
 		if (handler == null)
 			fail("handler not present");
-		return handler;
+		return new ResourceHandlerItemAdapter(handler);
 	}
 
 	/**
@@ -481,5 +502,12 @@ public class CreateGameTestHelper extends GameTestHelper {
 	@Override
 	public void fail(@NotNull String exceptionMessage) {
 		super.fail(exceptionMessage);
+	}
+
+	public static BlockPos[] rowAlongAxis(Direction.Axis axis, BlockPos origin, int count, int spacing) {
+		BlockPos[] positions = new BlockPos[count];
+		for (int i = 0; i < count; i++)
+			positions[i] = origin.relative(axis, i * spacing);
+		return positions;
 	}
 }

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.processing.burner;
 
+import net.minecraft.util.Prediction;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
@@ -156,7 +157,7 @@ public class BlazeBurnerBlockItem extends BlockItem {
 			return;
 		}
 		player.getInventory()
-			.placeItemBackInInventory(filled);
+			.placeItemBackInInventory(filled, Prediction.SERVER_ONLY);
 	}
 
 	private void spawnCaptureEffects(Level world, Vec3 vec) {

@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:mallow"
-      ]
-    }
+    "regions_unexplored:mallow"
   ],
   "processing_time": 50,
   "results": [

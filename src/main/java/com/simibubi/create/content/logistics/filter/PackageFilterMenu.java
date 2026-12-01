@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 public class PackageFilterMenu extends AbstractFilterMenu {
 
@@ -60,12 +60,9 @@ public class PackageFilterMenu extends AbstractFilterMenu {
 	@Override
 	protected void saveData(ItemStack filterItem) {
 		super.saveData(filterItem);
-		if (address.isBlank())
-			filterItem.remove(AllDataComponents.PACKAGE_ADDRESS);
-		else
-			filterItem.set(AllDataComponents.PACKAGE_ADDRESS, address);
+		filterItem.set(AllDataComponents.PACKAGE_ADDRESS, address);
 	}
-	
+
 	@Override
 	public ItemStack quickMoveStack(Player playerIn, int index) {
 		return ItemStack.EMPTY;

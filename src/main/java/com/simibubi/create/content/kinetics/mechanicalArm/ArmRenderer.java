@@ -146,7 +146,7 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 		PoseStack msLocal = new PoseStack();
 		center(msLocal);
 		if (inverted)
-			msLocal.mulPose(Axis.XP.rotationDegrees(180));
+			msLocal.rotate(Axis.XP.rotationDegrees(180));
 
 		renderArm(ms, msLocal, collector, blockState, color, baseAngle, lowerArmAngle, upperArmAngle, headAngle,
 			state.goggles, inverted && state.goggles, hasItem, isBlockItem, light, renderGeometry);
@@ -172,12 +172,12 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 
 		transformHead(msLocal, headAngle);
 		if (inverted)
-			msLocal.mulPose(Axis.ZP.rotationDegrees(180));
+			msLocal.rotate(Axis.ZP.rotationDegrees(180));
 		if (renderGeometry)
 			submitPart(ms, msLocal, collector, goggles ? getClawBaseGogglesModel() : getClawBaseModel(), light);
 
 		if (inverted)
-			msLocal.mulPose(Axis.ZP.rotationDegrees(180));
+			msLocal.rotate(Axis.ZP.rotationDegrees(180));
 
 		for (int flip : Iterate.positiveAndNegative) {
 			msLocal.pushPose();
@@ -202,7 +202,7 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 		SubmitNodeCollector collector, int light) {
 		msLocal.pushPose();
 		float itemScale = isBlockItem ? .5f : .625f;
-		msLocal.mulPose(Axis.XP.rotationDegrees(90));
+		msLocal.rotate(Axis.XP.rotationDegrees(90));
 		msLocal.translate(0, isBlockItem ? -9 / 16f : -10 / 16f, 0);
 		msLocal.scale(itemScale, itemScale, itemScale);
 
@@ -275,7 +275,7 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 			offset.y + normal.y / 32d + normal.y / 512d,
 			offset.z + normal.z / 32d + normal.z / 512d);
 		rotateSelectionModeOverlay(ms, side);
-		ms.mulPose(Axis.ZP.rotationDegrees(180));
+		ms.rotate(Axis.ZP.rotationDegrees(180));
 		ms.scale(-1, 1, 1);
 		collector.submitCustomGeometry(ms, RenderTypes.debugQuads(), ArmRenderer::renderSelectionModeFrame);
 
@@ -290,11 +290,11 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 		switch (face) {
 		case SOUTH -> {
 		}
-		case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-		case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-		case WEST -> ms.mulPose(Axis.YP.rotationDegrees(270));
-		case UP -> ms.mulPose(Axis.XP.rotationDegrees(270));
-		case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+		case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+		case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+		case WEST -> ms.rotate(Axis.YP.rotationDegrees(270));
+		case UP -> ms.rotate(Axis.XP.rotationDegrees(270));
+		case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 		}
 	}
 
@@ -345,22 +345,22 @@ public class ArmRenderer extends KineticBlockEntityRenderer<ArmBlockEntity> {
 
 	public static void transformHead(PoseStack ms, float headAngle) {
 		ms.translate(0, 0, -15 / 16d);
-		ms.mulPose(Axis.XP.rotationDegrees(headAngle - 45f));
+		ms.rotate(Axis.XP.rotationDegrees(headAngle - 45f));
 	}
 
 	public static void transformUpperArm(PoseStack ms, float upperArmAngle) {
 		ms.translate(0, 0, -14 / 16d);
-		ms.mulPose(Axis.XP.rotationDegrees(upperArmAngle - 90));
+		ms.rotate(Axis.XP.rotationDegrees(upperArmAngle - 90));
 	}
 
 	public static void transformLowerArm(PoseStack ms, float lowerArmAngle) {
 		ms.translate(0, 2 / 16d, 0);
-		ms.mulPose(Axis.XP.rotationDegrees(lowerArmAngle + 135));
+		ms.rotate(Axis.XP.rotationDegrees(lowerArmAngle + 135));
 	}
 
 	public static void transformBase(PoseStack ms, float baseAngle) {
 		ms.translate(0, 4 / 16d, 0);
-		ms.mulPose(Axis.YP.rotationDegrees(baseAngle));
+		ms.rotate(Axis.YP.rotationDegrees(baseAngle));
 	}
 
 	@Override

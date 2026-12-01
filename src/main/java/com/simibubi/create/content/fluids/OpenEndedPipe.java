@@ -38,8 +38,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.FluidTank;
 
 public class OpenEndedPipe extends FlowSource {
 
@@ -108,16 +108,16 @@ public class OpenEndedPipe extends FlowSource {
 	}
 
 	public static OpenEndedPipe fromNBT(CompoundTag compound, HolderLookup.Provider registries, BlockPos blockEntityPos) {
-		Direction face = Direction.UP;
-		Tag locationTag = compound.get("Location");
-		if (locationTag != null)
-			face = BlockFace.CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), locationTag)
-				.result()
-				.map(result -> result.getFirst().getFace())
-				.orElse(face);
-		OpenEndedPipe oep = new OpenEndedPipe(new BlockFace(blockEntityPos, face));
+		Direction face = compound.read("Location", BlockFace.CODEC).map(BlockFace::getFace).orElse(Direction.UP);
+		return fromNBT(compound, registries, new BlockFace(blockEntityPos, face));
+	}
+
+	static OpenEndedPipe fromNBT(CompoundTag compound, HolderLookup.Provider registries, BlockFace connection) {
+		OpenEndedPipe oep = new OpenEndedPipe(connection);
 
 		Tag fluidTag = compound.get("Tank");
+		if (fluidTag instanceof CompoundTag legacyTank && legacyTank.contains("Fluid"))
+			fluidTag = legacyTank.get("Fluid");
 		if (fluidTag != null) {
 			FluidStack tankFluid = FluidStack.OPTIONAL_CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE),
 					fluidTag)

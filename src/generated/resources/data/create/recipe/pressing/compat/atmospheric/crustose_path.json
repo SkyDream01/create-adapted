@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "atmospheric:crustose"
-      ]
-    }
+    "atmospheric:crustose"
   ],
   "results": [
     {

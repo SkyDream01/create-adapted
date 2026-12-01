@@ -68,7 +68,7 @@ public class TurntableBlock extends KineticBlock implements IBE<TurntableBlockEn
 				livingEntity.setNoActionTime(20);
 				e.setYBodyRot(diff);
 				e.setYHeadRot(diff);
-				e.hurtMarked = true;
+				e.syncVelocity = true;
 			}
 
 			e.setYRot(e.getYRot() - speed);

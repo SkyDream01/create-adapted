@@ -11,7 +11,7 @@ public class SeatEntityRenderer extends EntityRenderer<SeatEntity, EntityRenderS
 	}
 
 	@Override
-	public boolean shouldRender(SeatEntity entity, Frustum frustum, double x, double y, double z) {
+	public boolean shouldRender(SeatEntity entity, Frustum frustum, double x, double y, double z, float partialTick) {
 		return false;
 	}
 

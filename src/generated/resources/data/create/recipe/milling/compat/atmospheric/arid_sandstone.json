@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "atmospheric:arid_sandstone"
-      ]
-    }
+    "atmospheric:arid_sandstone"
   ],
   "processing_time": 150,
   "results": [

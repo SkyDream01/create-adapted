@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.box;
 
+import net.minecraft.util.Prediction;
 import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.Optional;
@@ -16,9 +17,9 @@ import com.simibubi.create.Create;
 import com.simibubi.create.content.logistics.box.PackageStyles.PackageStyle;
 import com.simibubi.create.content.logistics.stockTicker.PackageOrderWithCrafts;
 import com.simibubi.create.foundation.item.ItemHelper;
+import com.simibubi.create.foundation.utility.GlobCache;
 
 import net.createmod.catnip.api.data.codec.stream.CatnipStreamCodecBuilders;
-import net.createmod.catnip.api.data.Glob;
 import net.createmod.catnip.api.math.VecHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -52,8 +53,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 public class PackageItem extends Item {
 	public static final int SLOTS = 9;
@@ -185,8 +186,7 @@ public class PackageItem extends Item {
 			return true;
 		if (address.equals(boxAddress))
 			return true;
-		return address.matches(Glob.toRegexPattern(boxAddress, "")) ||
-			boxAddress.matches(Glob.toRegexPattern(address, ""));
+		return GlobCache.getPredicate(boxAddress).test(address) || GlobCache.getPredicate(address).test(boxAddress);
 	}
 
 	public static String getAddress(ItemStack box) {
@@ -308,7 +308,7 @@ public class PackageItem extends Item {
 				}
 
 				playerIn.getInventory()
-					.placeItemBackInInventory(itemstack.copy());
+					.placeItemBackInInventory(itemstack.copy(), Prediction.SERVER_ONLY);
 			}
 		}
 

@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,8 +20,9 @@ import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
+import com.simibubi.create.foundation.utility.DataFixerHelper;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -148,7 +150,7 @@ public class ArmInteractionPoint {
 	}
 
 	public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, boolean simulate) {
-		return extract(armBlockEntity, slot, 64, simulate);
+		return extract(armBlockEntity, slot, Item.ABSOLUTE_MAX_STACK_SIZE, simulate);
 	}
 
 	public int getSlotCount(ArmBlockEntity armBlockEntity) {
@@ -186,7 +188,7 @@ public class ArmInteractionPoint {
 		ArmInteractionPointType type = CreateBuiltInRegistries.ARM_INTERACTION_POINT_TYPE.getValue(id);
 		if (type == null)
 			return null;
-		BlockPos pos = readBlockPos(nbt.getCompoundOrEmpty("Pos")).offset(anchor);
+		BlockPos pos = DataFixerHelper.readBlockPos(nbt, "Pos").offset(anchor);
 		BlockState state = level.getBlockState(pos);
 		if (!type.canCreatePoint(level, pos, state))
 			return null;
@@ -198,7 +200,7 @@ public class ArmInteractionPoint {
 	}
 
 	public static void transformPos(CompoundTag nbt, StructureTransform transform) {
-		BlockPos pos = readBlockPos(nbt.getCompoundOrEmpty("Pos"));
+		BlockPos pos = DataFixerHelper.readBlockPos(nbt, "Pos");
 		pos = transform.applyWithoutOffset(pos);
 		nbt.put("Pos", writeBlockPos(pos));
 	}
@@ -211,9 +213,6 @@ public class ArmInteractionPoint {
 		return tag;
 	}
 
-	private static BlockPos readBlockPos(CompoundTag tag) {
-		return new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
-	}
 
 	public static boolean isInteractable(Level level, BlockPos pos, BlockState state) {
 		return ArmInteractionPointType.getPrimaryType(level, pos, state) != null;

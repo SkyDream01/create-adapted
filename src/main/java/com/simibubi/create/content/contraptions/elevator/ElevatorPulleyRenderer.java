@@ -94,7 +94,7 @@ public class ElevatorPulleyRenderer extends KineticBlockEntityRenderer<ElevatorP
 
 	private static void rotateCenteredY(PoseStack ms, float yRot) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
 		ms.translate(-.5, -.5, -.5);
 	}
 

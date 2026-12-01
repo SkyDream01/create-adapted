@@ -136,7 +136,7 @@ public class ParrotElementImpl extends AnimatedSceneElementBase implements Parro
 			Mth.lerp(pt, entity.zo, entity.getZ()));
 
 		float angle = AngleHelper.angleLerp(pt, entity.yRotO, entity.getYRot());
-		poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+		poseStack.rotate(Axis.YP.rotationDegrees(angle));
 
 		EntityRenderState state = dispatcher.extractEntity(entity, pt);
 		dispatcher.submit(state, cameraRenderState, 0, 0, 0, poseStack, queue);

@@ -92,7 +92,7 @@ public class MechanicalMixerRenderer extends KineticBlockEntityRenderer<Mechanic
 		ms.pushPose();
 		ms.translate(0, -renderedHeadOffset, 0);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotation(angle));
+		ms.rotate(com.mojang.math.Axis.YP.rotation(angle));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), head, BlockModelRenderState.EMPTY_TINTS, light,
 			OverlayTexture.NO_OVERLAY, 0);

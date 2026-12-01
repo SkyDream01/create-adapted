@@ -15,7 +15,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.AxeItem;
+import com.simibubi.create.foundation.block.LogStripping;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -49,7 +49,7 @@ public class LogStrippingFakeRecipes {
 			return;
 		BlockState state = blockItem.getBlock()
 			.defaultBlockState();
-		BlockState strippedState = AxeItem.getAxeStrippingState(state);
+		BlockState strippedState = LogStripping.strippedState(state);
 		if (strippedState == null)
 			return;
 		Item resultItem = strippedState.getBlock()

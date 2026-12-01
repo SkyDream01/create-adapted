@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[0,)"
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/AlexSensey/create-adapted/issues"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_compat_version}"
+displayName = "${mod_name}"
+displayURL = "https://github.com/AlexSensey/create-adapted"
+logoFile = "icon.png"
+authors = "${mod_author}"
+description = '''${mod_description}'''
+
+[[mixins]]
+config = "create.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "flywheel"
+type = "required"
+versionRange = "${flywheel_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "ponder"
+type = "required"
+versionRange = "[${ponder_version},)"
+ordering = "AFTER"
+side = "BOTH"

@@ -10,6 +10,7 @@ import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.inventory.InvManipulationBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.inventory.TankManipulationBehaviour;
 
 import net.createmod.catnip.api.data.Iterate;
 import net.minecraft.core.BlockPos;
@@ -108,7 +109,7 @@ public class SmartObserverBlock extends DirectedDirectionalBlock implements IBE<
 	}
 
 	@Override
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		return side != null && side != getTargetDirection(state).getOpposite();
 	}
 
@@ -129,6 +130,9 @@ public class SmartObserverBlock extends DirectedDirectionalBlock implements IBE<
 		InvManipulationBehaviour behaviour = BlockEntityBehaviour.get(worldIn, pos, InvManipulationBehaviour.TYPE);
 		if (behaviour != null)
 			behaviour.onNeighborChanged(behaviour.getTarget().getConnectedPos());
+		TankManipulationBehaviour tankBehaviour = BlockEntityBehaviour.get(worldIn, pos, TankManipulationBehaviour.OBSERVE);
+		if (tankBehaviour != null)
+			tankBehaviour.onNeighborChanged(tankBehaviour.getTarget().getConnectedPos());
 	}
 
 	public void onFunnelTransfer(Level world, BlockPos funnelPos, ItemStack transferred) {

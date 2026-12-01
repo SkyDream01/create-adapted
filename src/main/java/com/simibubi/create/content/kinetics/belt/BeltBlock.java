@@ -1,5 +1,6 @@
 package com.simibubi.create.content.kinetics.belt;
 
+import net.minecraft.util.Prediction;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -176,7 +177,7 @@ public class BeltBlock extends HorizontalKineticBlock
 	}
 
 	@Override
-	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+	public void playerDestroy(ServerLevel level, net.minecraft.server.level.ServerPlayer player, BlockPos pos, BlockState state,
 		@Nullable BlockEntity blockEntity, ItemStack tool) {
 		if (!AllBlocks.BELT.has(level.getBlockState(pos)))
 			return;
@@ -319,7 +320,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			controllerBelt.getInventory()
 				.applyToEachWithin(belt.index + .5f, .55f, (transportedItemStack) -> {
 					player.getInventory()
-						.placeItemBackInInventory(transportedItemStack.stack);
+						.placeItemBackInInventory(transportedItemStack.stack, Prediction.SERVER_ONLY);
 					success.setTrue();
 					return TransportedResult.removeItem();
 				});
@@ -391,7 +392,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			KineticBlockEntity.switchToBlockState(world, pos, state.setValue(PART, BeltPart.MIDDLE));
 			if (player != null && !player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(AllBlocks.SHAFT.asStack());
+					.placeItemBackInInventory(AllBlocks.SHAFT.asStack(), Prediction.SERVER_ONLY);
 			return InteractionResult.SUCCESS;
 		}
 
@@ -593,7 +594,7 @@ public class BeltBlock extends HorizontalKineticBlock
 			beltChain.add(pos);
 		if (dropConnector && player != null && !player.isCreative())
 			player.getInventory()
-				.placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack());
+				.placeItemBackInInventory(AllItems.BELT_CONNECTOR.asStack(), Prediction.SERVER_ONLY);
 		removeBeltChain(world, null, beltChain);
 	}
 

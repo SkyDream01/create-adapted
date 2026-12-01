@@ -143,11 +143,11 @@ public class ChainConveyorRenderer extends KineticBlockEntityRenderer<ChainConve
 		ms.pushPose();
 		ms.translate(localTarget.x, localTarget.y, localTarget.z);
 		ms.translate(0, 10 / 16f, 0);
-		ms.mulPose(Axis.YP.rotationDegrees(yaw));
-		ms.mulPose(Axis.ZP.rotationDegrees(zRot));
-		ms.mulPose(Axis.XP.rotationDegrees(xRot));
+		ms.rotate(Axis.YP.rotationDegrees(yaw));
+		ms.rotate(Axis.ZP.rotationDegrees(zRot));
+		ms.rotate(Axis.XP.rotationDegrees(xRot));
 		if (flipped)
-			ms.mulPose(Axis.YP.rotationDegrees(180));
+			ms.rotate(Axis.YP.rotationDegrees(180));
 		ms.translate(0, -PackageItem.getHookDistance(box.item) + 7 / 16f, 0);
 		// The 26.2 item-model pipeline uses a different effective suspension origin
 		// than Create's original partial-model path. Each rigging model extends its
@@ -247,9 +247,9 @@ public class ChainConveyorRenderer extends KineticBlockEntityRenderer<ChainConve
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		ms.translate(startOffset.x, startOffset.y, startOffset.z);
-		ms.mulPose(Axis.YP.rotationDegrees(yaw));
-		ms.mulPose(Axis.XP.rotationDegrees(90 - pitch));
-		ms.mulPose(Axis.YP.rotationDegrees(45));
+		ms.rotate(Axis.YP.rotationDegrees(yaw));
+		ms.rotate(Axis.XP.rotationDegrees(90 - pitch));
+		ms.rotate(Axis.YP.rotationDegrees(45));
 		ms.translate(0, 8 / 16f, 0);
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(.5, 0, .5);
@@ -281,7 +281,7 @@ public class ChainConveyorRenderer extends KineticBlockEntityRenderer<ChainConve
 		ms.pushPose();
 		ms.translate(offset.getX(), offset.getY(), offset.getZ());
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(yaw));
+		ms.rotate(Axis.YP.rotationDegrees(yaw));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), guard,
 			BlockModelRenderState.EMPTY_TINTS, light, OverlayTexture.NO_OVERLAY, 0);

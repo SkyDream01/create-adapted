@@ -7,12 +7,7 @@
   ],
   "type": "create:splashing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "supplementaries:blackboard"
-      ]
-    }
+    "supplementaries:blackboard"
   ],
   "results": [
     {

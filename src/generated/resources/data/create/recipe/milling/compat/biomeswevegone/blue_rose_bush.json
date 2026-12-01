@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:blue_rose_bush"
-      ]
-    }
+    "biomeswevegone:blue_rose_bush"
   ],
   "processing_time": 50,
   "results": [

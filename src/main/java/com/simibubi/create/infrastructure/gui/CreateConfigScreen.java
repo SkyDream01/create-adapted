@@ -36,12 +36,12 @@ public class CreateConfigScreen extends Screen {
 			.build());
 
 		addRenderableWidget(Button.builder(Component.literal("World Generation Settings"),
-			$ -> open(ModConfig.Type.COMMON, "World Generation Settings"))
+			$ -> open(ModConfig.Type.LOCAL, "World Generation Settings"))
 			.bounds(center - 100, top + 30, 200, 20)
 			.build());
 
 		Button gameplay = Button.builder(Component.literal("Gameplay Settings"),
-			$ -> open(ModConfig.Type.SERVER, "Gameplay Settings"))
+			$ -> open(ModConfig.Type.SYNCED, "Gameplay Settings"))
 			.bounds(center - 100, top + 60, 200, 20)
 			.tooltip(Tooltip.create(Component.literal("Available after joining a world")))
 			.build();

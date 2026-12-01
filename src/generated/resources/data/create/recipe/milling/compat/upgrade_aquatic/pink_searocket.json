@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "upgrade_aquatic:pink_searocket"
-      ]
-    }
+    "upgrade_aquatic:pink_searocket"
   ],
   "processing_time": 50,
   "results": [

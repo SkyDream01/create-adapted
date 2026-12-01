@@ -30,7 +30,7 @@ public class CardboardArmorHandlerClient {
 				cardboard.create$getCardboardMovement() * 5);
 			ms.translate(0, hop, 0);
 		}
-		ms.mulPose(Axis.YP.rotationDegrees(-state.bodyRot - 90));
+		ms.rotate(Axis.YP.rotationDegrees(-state.bodyRot - 90));
 		ms.translate(0, .45, 0);
 		ms.scale(1.35f, 1.35f, 1.35f);
 		cardboard.create$getCardboardBox().submit(ms, event.getSubmitNodeCollector(), state.lightCoords,

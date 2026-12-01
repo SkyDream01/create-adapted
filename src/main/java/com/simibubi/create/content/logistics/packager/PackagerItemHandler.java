@@ -3,7 +3,7 @@ package com.simibubi.create.content.logistics.packager;
 import com.simibubi.create.content.logistics.box.PackageItem;
 
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
 
 public class PackagerItemHandler implements IItemHandlerModifiable {
 
@@ -48,7 +48,7 @@ public class PackagerItemHandler implements IItemHandlerModifiable {
 
 	@Override
 	public ItemStack extractItem(int slot, int amount, boolean simulate) {
-		if (blockEntity.animationTicks != 0)
+		if (amount == 0 || blockEntity.animationTicks != 0)
 			return ItemStack.EMPTY;
 		ItemStack box = blockEntity.heldBox;
 		if (!simulate)

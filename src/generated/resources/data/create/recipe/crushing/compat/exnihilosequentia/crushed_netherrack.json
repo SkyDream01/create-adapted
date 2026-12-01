@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "exnihilosequentia:crushed_netherrack"
-      ]
-    }
+    "exnihilosequentia:crushed_netherrack"
   ],
   "processing_time": 100,
   "results": [

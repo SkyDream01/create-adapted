@@ -89,7 +89,7 @@ public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBl
 		int background = (int) (mc.options.getBackgroundOpacity(.25f) * 255) << 24;
 		ms.pushPose();
 		ms.translate(.5, yOffset + .25f, .5);
-		ms.mulPose(cameraRenderState.orientation);
+		ms.rotate(cameraRenderState.orientation);
 		ms.scale(.025f, -.025f, .025f);
 		submitText(tag, x, 553648127, background, Font.DisplayMode.SEE_THROUGH, ms, collector, light);
 		submitText(tag, x, -1, 0, Font.DisplayMode.NORMAL, ms, collector, light);
@@ -102,7 +102,7 @@ public class SmartBlockEntityRenderer<T extends SmartBlockEntity> extends SafeBl
 			false, false, background).visit(new Font.GlyphVisitor() {
 			@Override
 			public void acceptRenderable(TextRenderable renderable) {
-				collector.submitCustomGeometry(ms, renderable.renderType(mode, true),
+				collector.submitCustomGeometry(ms, renderable.renderType(mode),
 					(pose, consumer) -> renderable.render(pose.pose(), consumer, light, false));
 			}
 		});

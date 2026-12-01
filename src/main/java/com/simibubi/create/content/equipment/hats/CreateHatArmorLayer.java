@@ -62,7 +62,7 @@ public class CreateHatArmorLayer<S extends LivingEntityRenderState, M extends En
 
 		ms.scale(1, -1, -1);
 		ms.translate(0, -2.25f / 16f, 0);
-		ms.mulPose(Axis.XP.rotationDegrees(-8.5f));
+		ms.rotate(Axis.XP.rotationDegrees(-8.5f));
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(hat),
 			BlockModelRenderState.EMPTY_TINTS, light, OverlayTexture.NO_OVERLAY, 0);
 		ms.popPose();

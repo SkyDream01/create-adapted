@@ -97,9 +97,9 @@ public class MechanicalPressRenderer extends KineticBlockEntityRenderer<Mechanic
 
 	private static void rotateToFacing(PoseStack ms, Direction facing) {
 		switch (facing) {
-			case SOUTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-90));
+			case SOUTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-90));
 			default -> {
 			}
 		}

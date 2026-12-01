@@ -22,13 +22,13 @@ public class CarriageContraptionEntityRenderer extends ContraptionEntityRenderer
 
 	@Override
 	public boolean shouldRender(CarriageContraptionEntity entity, Frustum clippingHelper, double cameraX,
-		double cameraY, double cameraZ) {
+		double cameraY, double cameraZ, float partialTick) {
 		Carriage carriage = entity.getCarriage();
 		if (carriage != null)
 			for (CarriageBogey bogey : carriage.bogeys)
 				if (bogey != null)
 					bogey.couplingAnchors.replace(v -> null);
-		return super.shouldRender(entity, clippingHelper, cameraX, cameraY, cameraZ);
+		return super.shouldRender(entity, clippingHelper, cameraX, cameraY, cameraZ, partialTick);
 	}
 
 	@Override
@@ -124,18 +124,18 @@ public class CarriageContraptionEntityRenderer extends ContraptionEntityRenderer
 		float viewXRot, float partialTicks) {
 		boolean selfUpsideDown = bogey.isUpsideDown();
 		boolean leadingUpsideDown = bogey.carriage.leadingBogey().isUpsideDown();
-		ms.mulPose(Axis.YP.rotationDegrees(viewYRot + 90));
-		ms.mulPose(Axis.XP.rotationDegrees(-viewXRot));
-		ms.mulPose(Axis.YP.rotationDegrees(180));
+		ms.rotate(Axis.YP.rotationDegrees(viewYRot + 90));
+		ms.rotate(Axis.XP.rotationDegrees(-viewXRot));
+		ms.rotate(Axis.YP.rotationDegrees(180));
 		ms.translate(0, 0, bogey.isLeading ? 0 : -bogeySpacing);
-		ms.mulPose(Axis.YP.rotationDegrees(-180));
-		ms.mulPose(Axis.XP.rotationDegrees(viewXRot));
-		ms.mulPose(Axis.YP.rotationDegrees(-viewYRot - 90));
-		ms.mulPose(Axis.YP.rotationDegrees(bogey.yaw.getValue(partialTicks)));
-		ms.mulPose(Axis.XP.rotationDegrees(bogey.pitch.getValue(partialTicks)));
+		ms.rotate(Axis.YP.rotationDegrees(-180));
+		ms.rotate(Axis.XP.rotationDegrees(viewXRot));
+		ms.rotate(Axis.YP.rotationDegrees(-viewYRot - 90));
+		ms.rotate(Axis.YP.rotationDegrees(bogey.yaw.getValue(partialTicks)));
+		ms.rotate(Axis.XP.rotationDegrees(bogey.pitch.getValue(partialTicks)));
 		ms.translate(0, .5f, 0);
 		if (selfUpsideDown)
-			ms.mulPose(Axis.ZP.rotationDegrees(180));
+			ms.rotate(Axis.ZP.rotationDegrees(180));
 		if (selfUpsideDown != leadingUpsideDown)
 			ms.translate(0, 2, 0);
 	}

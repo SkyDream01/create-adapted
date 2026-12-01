@@ -1,6 +1,6 @@
 package com.simibubi.create.content.logistics.filter;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.simibubi.create.content.logistics.AddressEditBox;
 import com.simibubi.create.content.logistics.box.PackageStyles;
@@ -77,7 +77,7 @@ public class PackageFilterScreen extends AbstractFilterScreen<PackageFilterMenu>
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		if (event.key() == GLFW.GLFW_KEY_ENTER || event.key() == GLFW.GLFW_KEY_KP_ENTER)
+		if (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER)
 			setFocused(null);
 		return super.keyPressed(event);
 	}

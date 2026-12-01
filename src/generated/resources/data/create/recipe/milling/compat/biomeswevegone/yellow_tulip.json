@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:yellow_tulip"
-      ]
-    }
+    "biomeswevegone:yellow_tulip"
   ],
   "processing_time": 50,
   "results": [

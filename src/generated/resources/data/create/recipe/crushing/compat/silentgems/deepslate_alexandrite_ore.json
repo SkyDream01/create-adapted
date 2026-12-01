@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "silentgems:deepslate_alexandrite_ore"
-      ]
-    }
+    "silentgems:deepslate_alexandrite_ore"
   ],
   "processing_time": 350,
   "results": [

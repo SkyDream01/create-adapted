@@ -87,7 +87,7 @@ public class BracketedKineticBlockEntityRenderer extends KineticBlockEntityRende
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		orientVerticalModelToAxis(ms, axis);
-		ms.mulPose(com.mojang.math.Axis.YP.rotation(angle));
+		ms.rotate(com.mojang.math.Axis.YP.rotation(angle));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), model,
 			BlockModelRenderState.EMPTY_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -97,10 +97,10 @@ public class BracketedKineticBlockEntityRenderer extends KineticBlockEntityRende
 	private static void orientVerticalModelToAxis(PoseStack ms, Axis axis) {
 		switch (axis) {
 			case X -> {
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
-			case Z -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case Z -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Y -> {
 			}
 		}

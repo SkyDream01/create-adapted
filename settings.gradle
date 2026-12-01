@@ -19,9 +19,9 @@ if (file("Ponder").exists()) {
 if (file("FlywheelStubs").exists()) {
     includeBuild("FlywheelStubs") {
         dependencySubstitution {
-            substitute(module("dev.engine-room.flywheel:flywheel-neoforge-26.2")).using(project(":"))
-            substitute(module("dev.engine-room.flywheel:flywheel-neoforge-api-26.2")).using(project(":"))
-            substitute(module("dev.engine-room.vanillin:vanillin-neoforge-26.2")).using(project(":"))
+            substitute(module("dev.engine-room.flywheel:flywheel-neoforge-$minecraft_version")).using(project(":"))
+            substitute(module("dev.engine-room.flywheel:flywheel-neoforge-api-$minecraft_version")).using(project(":"))
+            substitute(module("dev.engine-room.vanillin:vanillin-neoforge-$minecraft_version")).using(project(":"))
         }
     }
 }

@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "environmental:magenta_hibiscus"
-      ]
-    }
+    "environmental:magenta_hibiscus"
   ],
   "processing_time": 50,
   "results": [

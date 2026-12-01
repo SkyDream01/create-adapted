@@ -93,7 +93,7 @@ public class PlaneMirror extends SymmetryMirror {
 		if (((Align) orientation) == Align.XY)
 			return;
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(90));
+		ms.rotate(Axis.YP.rotationDegrees(90));
 		ms.translate(-.5, -.5, -.5);
 	}
 

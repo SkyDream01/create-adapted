@@ -10,7 +10,7 @@ import com.simibubi.create.foundation.fluid.FluidIngredientOld;
 import com.simibubi.create.foundation.item.ItemSlots;
 
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 public class CreateCodecs {
 	public static final Codec<Integer> INT_STR = Codec.STRING.comapFlatMap(

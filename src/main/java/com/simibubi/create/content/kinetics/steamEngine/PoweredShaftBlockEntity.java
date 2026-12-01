@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.foundation.utility.DataFixerHelper;
 
 import net.createmod.catnip.api.registry.RegisteredObjectsHelper;
 import net.minecraft.core.BlockPos;
@@ -11,8 +12,6 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -99,7 +98,7 @@ public class PoweredShaftBlockEntity extends GeneratingKineticBlockEntity {
 		engineEfficiency = 0;
 
 		if (compound.contains("EnginePos")) {
-			enginePos = readBlockPos(compound, "EnginePos");
+			enginePos = DataFixerHelper.readBlockPos(compound, "EnginePos");
 			engineEfficiency = compound.getFloatOr("EnginePower", 0);
 			capacityKey = BuiltInRegistries.BLOCK.getValue(Identifier.parse(compound.getStringOr("EngineType", "minecraft:air")));
 		}
@@ -111,15 +110,6 @@ public class PoweredShaftBlockEntity extends GeneratingKineticBlockEntity {
 		tag.putInt("Y", pos.getY());
 		tag.putInt("Z", pos.getZ());
 		return tag;
-	}
-
-	private static BlockPos readBlockPos(CompoundTag compound, String key) {
-		Tag tag = compound.get(key);
-		if (tag instanceof CompoundTag posTag)
-			return new BlockPos(posTag.getIntOr("X", 0), posTag.getIntOr("Y", 0), posTag.getIntOr("Z", 0));
-		if (tag instanceof ListTag list && list.size() >= 3)
-			return new BlockPos(list.getIntOr(0, 0), list.getIntOr(1, 0), list.getIntOr(2, 0));
-		return BlockPos.ZERO;
 	}
 
 	@Override

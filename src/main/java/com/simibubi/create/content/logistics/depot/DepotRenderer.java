@@ -86,10 +86,10 @@ public class DepotRenderer extends SafeBlockEntityRenderer<DepotBlockEntity> {
 			ItemStackRenderState itemState = BeltItemRenderHelper.createRenderState(stack);
 			boolean upright = BeltHelper.isItemUpright(stack);
 			boolean blockItem = BeltItemRenderHelper.isGui3d(itemState);
-			ms.mulPose(Axis.YP.rotationDegrees(360 / 8f * i));
+			ms.rotate(Axis.YP.rotationDegrees(360 / 8f * i));
 			ms.translate(.35f, 0, 0);
 			if (upright)
-				ms.mulPose(Axis.YP.rotationDegrees(-(360 / 8f * i)));
+				ms.rotate(Axis.YP.rotationDegrees(-(360 / 8f * i)));
 			int angle = (int) (360 * new Random(i + 1).nextFloat());
 			renderItem(ms, collector, light, stack, itemState, upright ? angle + 90 : angle, upright, blockItem,
 				itemPosition);
@@ -138,14 +138,14 @@ public class DepotRenderer extends SafeBlockEntityRenderer<DepotBlockEntity> {
 		Random random = new Random(0);
 
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(angle));
+		ms.rotate(Axis.YP.rotationDegrees(angle));
 		boolean box = PackageItem.isPackage(itemStack);
 		if (renderUpright) {
 			Vec3 cameraPosition = Minecraft.getInstance().gameRenderer.mainCamera()
 				.position();
 			Vec3 diff = itemPosition.subtract(cameraPosition);
 			float yRot = (float) (Mth.atan2(diff.x, diff.z) + Math.PI);
-			ms.mulPose(Axis.YP.rotation(yRot));
+			ms.rotate(Axis.YP.rotation(yRot));
 			ms.translate(0, 3 / 32d, -1 / 16f);
 		}
 
@@ -161,7 +161,7 @@ public class DepotRenderer extends SafeBlockEntityRenderer<DepotBlockEntity> {
 			}
 			if (!blockItem && !renderUpright) {
 				ms.translate(0, -3 / 16f, 0);
-				ms.mulPose(Axis.XP.rotationDegrees(90));
+				ms.rotate(Axis.XP.rotationDegrees(90));
 			}
 
 			itemState.submit(ms, collector, light, OverlayTexture.NO_OVERLAY, 0);
@@ -169,7 +169,7 @@ public class DepotRenderer extends SafeBlockEntityRenderer<DepotBlockEntity> {
 
 			if (!renderUpright) {
 				if (!blockItem)
-					ms.mulPose(Axis.YP.rotationDegrees(10));
+					ms.rotate(Axis.YP.rotationDegrees(10));
 				ms.translate(0, blockItem ? 1 / 64d : 1 / 16d, 0);
 			} else
 				ms.translate(0, 0, -1 / 16f);

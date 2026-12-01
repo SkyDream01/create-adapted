@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "buzzier_bees:buttercup"
-      ]
-    }
+    "buzzier_bees:buttercup"
   ],
   "processing_time": 50,
   "results": [

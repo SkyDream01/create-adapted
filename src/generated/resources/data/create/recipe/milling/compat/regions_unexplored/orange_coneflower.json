@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:orange_coneflower"
-      ]
-    }
+    "regions_unexplored:orange_coneflower"
   ],
   "processing_time": 50,
   "results": [

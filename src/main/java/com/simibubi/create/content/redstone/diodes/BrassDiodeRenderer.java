@@ -110,7 +110,7 @@ public class BrassDiodeRenderer extends SafeBlockEntityRenderer<BrassDiodeBlockE
 		private static BakedQuad tint(BakedQuad quad) {
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo tintedMaterial = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-				material.itemRenderType(), 0, material.shade(), material.lightEmission(), material.ambientOcclusion());
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), 0, material.shadeDirectionOverride(), material.lightEmission(), material.ambientOcclusion());
 			return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 				quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), tintedMaterial,
 				quad.bakedNormals(), quad.bakedColors());

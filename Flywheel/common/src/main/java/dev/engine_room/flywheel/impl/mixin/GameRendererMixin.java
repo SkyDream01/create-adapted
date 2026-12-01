@@ -9,17 +9,17 @@ import dev.engine_room.flywheel.impl.event.LevelRenderMatrices;
 import net.minecraft.client.renderer.GameRenderer;
 
 /**
- * In 26.2 view bobbing and hurt camera motion are multiplied into a local copy
+ * View bobbing and hurt camera motion are multiplied into a local copy
  * of the level projection. CameraRenderState only retains the unmodified base
  * projection, so capture the matrix actually uploaded for world rendering.
  */
 @Mixin(GameRenderer.class)
 abstract class GameRendererMixin {
 	@ModifyArg(
-		method = "renderLevel(Lnet/minecraft/client/DeltaTracker;)V",
+		method = "renderLevel()V",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;",
+			target = "Lnet/minecraft/client/renderer/ProjectionMatrixBuffer;getBuffer(Lorg/joml/Matrix4f;)Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;",
 			ordinal = 0
 		),
 		index = 0

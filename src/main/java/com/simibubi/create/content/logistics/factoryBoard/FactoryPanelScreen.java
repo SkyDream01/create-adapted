@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.logistics.AddressEditBox;
@@ -220,7 +220,7 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		double mouseX = event.x();
 		double mouseY = event.y();
-		if (event.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			if (!restocker)
 				for (int i = 0; i < connections.size(); i++) {
 					int inputX = left + 68 + i % 3 * 20;
@@ -260,13 +260,13 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 				if (inside(mouseX, mouseY, inputX, inputY, 16, 16)) {
 					BigItemStack input = inputConfig.get(i);
 					if (!input.stack.isEmpty())
-						input.count = Mth.clamp(input.count + (int) Math.signum(scrollY) * step, 1, 64);
+						input.count = Mth.clamp(input.count + (int) Math.signum(scrollY) * step, 1, input.stack.getMaxStackSize());
 					return true;
 				}
 			}
 
 		if (!restocker && inside(mouseX, mouseY, left + 160, top + 48, 16, 16)) {
-			outputConfig.count = Mth.clamp(outputConfig.count + (int) Math.signum(scrollY) * step, 1, 64);
+			outputConfig.count = Mth.clamp(outputConfig.count + (int) Math.signum(scrollY) * step, 1, outputConfig.stack.getMaxStackSize());
 			return true;
 		}
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

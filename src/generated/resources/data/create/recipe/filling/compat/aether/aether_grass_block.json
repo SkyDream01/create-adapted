@@ -7,12 +7,7 @@
   ],
   "type": "create:filling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "aether:aether_dirt"
-      ]
-    },
+    "aether:aether_dirt",
     {
       "ingredient": "minecraft:water",
       "amount": 500

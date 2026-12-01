@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:fireweed"
-      ]
-    }
+    "regions_unexplored:fireweed"
   ],
   "processing_time": 50,
   "results": [

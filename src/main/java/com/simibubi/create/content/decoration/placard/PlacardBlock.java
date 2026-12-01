@@ -1,10 +1,10 @@
 package com.simibubi.create.content.decoration.placard;
 
+import net.minecraft.util.Prediction;
 import java.util.List;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllShapes;
@@ -51,7 +51,6 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-	public static final MapCodec<PlacardBlock> CODEC = simpleCodec(PlacardBlock::new);
 
 	public PlacardBlock(Properties p_53182_) {
 		super(p_53182_);
@@ -216,7 +215,7 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (heldItem.isEmpty())
 				return;
 			pPlayer.getInventory()
-				.placeItemBackInInventory(heldItem);
+				.placeItemBackInInventory(heldItem, Prediction.SERVER_ONLY);
 			pLevel.playSound(null, pPos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1, 1);
 			pte.setHeldItem(ItemStack.EMPTY);
 		});
@@ -247,9 +246,5 @@ public class PlacardBlock extends FaceAttachedHorizontalDirectionalBlock
 		return AllBlockEntityTypes.PLACARD.get();
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 
 }

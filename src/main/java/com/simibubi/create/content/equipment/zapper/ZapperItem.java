@@ -194,7 +194,7 @@ public abstract class ZapperItem extends Item implements CustomArmPoseItem {
 
 	@Override
 	public boolean shouldUseCrossbowHold(ItemStack stack, LivingEntity player, InteractionHand hand) {
-		return !player.swinging;
+		return !player.isSwinging();
 	}
 
 	public static void setBlockEntityData(Level world, BlockPos pos, BlockState state, CompoundTag data, Player player) {

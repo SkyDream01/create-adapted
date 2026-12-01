@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:felicia_daisy"
-      ]
-    }
+    "regions_unexplored:felicia_daisy"
   ],
   "processing_time": 50,
   "results": [

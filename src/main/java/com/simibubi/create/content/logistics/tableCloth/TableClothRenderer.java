@@ -92,12 +92,12 @@ public class TableClothRenderer extends SmartBlockEntityRenderer<TableClothBlock
 			ms.translate(.5f, 3 / 16f, .5f);
 			if (clothState.items.size() > 1) {
 				float itemRotation = i * (360f / clothState.items.size()) + 45;
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(itemRotation));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(itemRotation));
 				ms.translate(0, i % 2 == 0 ? -.005f : 0, 5 / 16f);
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-itemRotation));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-itemRotation));
 			}
 			if (faceCamera)
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-rotation + 180));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(-rotation + 180));
 			submitItem(ms, collector, state.lightCoords, itemState, faceCamera,
 				Vec3.atCenterOf(clothState.position));
 			ms.popPose();
@@ -114,11 +114,11 @@ public class TableClothRenderer extends SmartBlockEntityRenderer<TableClothBlock
 
 		ms.pushPose();
 		applyPriceSurfaceTransform(be, ms, 1 / 32d);
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 		ms.scale(.5f, .5f, .5f);
 		renderPriceItemPass(be.priceTag.getFilter(), ms, collector, light);
 		ms.pushPose();
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
 		ms.translate(0, 0, 1 / 128f);
 		renderPriceItemPass(be.priceTag.getFilter(), ms, collector, light);
 		ms.popPose();
@@ -137,7 +137,7 @@ public class TableClothRenderer extends SmartBlockEntityRenderer<TableClothBlock
 		ms.translate(offset.x + normal.x * outwardOffset, offset.y + normal.y * outwardOffset,
 			offset.z + normal.z * outwardOffset);
 		rotateToFace(ms, side);
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 		if (side == Direction.UP) {
 			float angle = switch (be.facing) {
 				case NORTH -> 0;
@@ -146,24 +146,24 @@ public class TableClothRenderer extends SmartBlockEntityRenderer<TableClothBlock
 				case EAST -> 270;
 				default -> 0;
 			};
-			ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(angle));
+			ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(angle));
 		}
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
 			case SOUTH -> { }
-			case NORTH -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 		}
 	}
 
 	private static void rotateCenteredY(PoseStack ms, float degrees) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(degrees));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(degrees));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 
@@ -174,7 +174,7 @@ public class TableClothRenderer extends SmartBlockEntityRenderer<TableClothBlock
 			Vec3 camera = Minecraft.getInstance().gameRenderer.mainCamera().position();
 			Vec3 diff = itemPosition.subtract(camera);
 			float yRot = (float) (Mth.atan2(diff.x, diff.z) + Math.PI);
-			ms.mulPose(com.mojang.math.Axis.YP.rotation(yRot));
+			ms.rotate(com.mojang.math.Axis.YP.rotation(yRot));
 			ms.translate(0, 3 / 32d, -1 / 16f);
 		}
 		ms.scale(.5f, .5f, .5f);

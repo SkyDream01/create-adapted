@@ -13,7 +13,7 @@ public class GantryContraptionEntityRenderer extends ContraptionEntityRenderer<G
 
 	@Override
 	public boolean shouldRender(GantryContraptionEntity entity, Frustum frustum, double cameraX, double cameraY,
-		double cameraZ) {
+		double cameraZ, float partialTick) {
 		return entity.getContraption() != null && entity.isAliveOrStale() && entity.isReadyForRender();
 	}
 }

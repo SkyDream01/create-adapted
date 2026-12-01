@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.factoryBoard;
 
+import com.simibubi.create.foundation.item.BlockEntityPlacementItem;
 import java.util.UUID;
 
 import com.simibubi.create.AllSoundEvents;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem {
+public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem implements BlockEntityPlacementItem {
 
 	public FactoryPanelBlockItem(Block pBlock, Properties pProperties) {
 		super(pBlock, pProperties);
@@ -44,9 +45,9 @@ public class FactoryPanelBlockItem extends LogisticallyLinkedBlockItem {
 	}
 
 	@Override
-	protected boolean updateCustomBlockEntityTag(BlockPos pos, Level level, Player player, ItemStack stack,
+	public boolean updateCustomBlockEntityTag(BlockPos pos, Level level, Player player, ItemStack stack,
 		BlockState state) {
-		return super.updateCustomBlockEntityTag(pos, level, player, fixCtrlCopiedStack(stack), state);
+		return net.minecraft.world.item.BlockItem.updateCustomBlockEntityTag(level, player, pos, fixCtrlCopiedStack(stack));
 	}
 
 	public static ItemStack fixCtrlCopiedStack(ItemStack stack) {

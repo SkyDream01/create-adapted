@@ -33,7 +33,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.crafting.RecipeAccess;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.CardinalLighting;
@@ -58,7 +57,6 @@ import net.minecraft.world.level.lighting.LevelLightEngine;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.level.storage.LevelData.RespawnData;
@@ -397,11 +395,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 		return level.enabledFeatures();
 	}
 
-	@Override
-	public PotionBrewing potionBrewing() {
-		return level.potionBrewing();
-	}
-
 	public void setDayTimeFraction(float v) {
 	}
 
@@ -491,11 +484,6 @@ public class VirtualRenderWorld extends Level implements VisualizationLevel, Blo
 	@Override
 	public EnvironmentAttributeSystem environmentAttributes() {
 		return level.environmentAttributes();
-	}
-
-	@Override
-	public FuelValues fuelValues() {
-		return level.fuelValues();
 	}
 
 	@Override

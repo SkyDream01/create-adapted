@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.lwjgl.glfw.GLFW;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -33,7 +32,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.simibubi.create.foundation.item.SlotItemHandler;
 
 public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<StockKeeperCategoryMenu> {
 
@@ -263,8 +262,8 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 	}
 
 	private boolean isShiftDown() {
-		return InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT)
-			|| InputConstants.isKeyDown(minecraft.getWindow(), GLFW.GLFW_KEY_RIGHT_SHIFT);
+		return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT)
+			|| InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
 	}
 
 	@Override
@@ -283,8 +282,8 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 
 		int key = event.key();
 		InputConstants.Key inputKey = InputConstants.getKey(event);
-		boolean close = key == GLFW.GLFW_KEY_ESCAPE || key == GLFW.GLFW_KEY_ENTER
-			|| key == GLFW.GLFW_KEY_KP_ENTER
+		boolean close = key == InputConstants.KEY_ESCAPE || key == InputConstants.KEY_RETURN
+			|| key == InputConstants.KEY_NUMPADENTER
 			|| minecraft.options.keyInventory.isActiveAndMatches(inputKey);
 		if (close) {
 			stopEditing();

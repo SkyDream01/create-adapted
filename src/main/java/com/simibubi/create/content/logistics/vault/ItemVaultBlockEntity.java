@@ -38,9 +38,9 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
@@ -84,6 +84,11 @@ public class ItemVaultBlockEntity extends SmartBlockEntity implements IMultiBloc
 	}
 
 	private ResourceHandler<ItemResource> getItemResourceCapability() {
+		if (!isController()) {
+			ItemVaultBlockEntity controller = getControllerBE();
+			return controller == null || !controller.isController() ? null : controller.getItemResourceCapability();
+		}
+
 		initCapability();
 		if (itemCapability == null)
 			return null;
@@ -200,10 +205,15 @@ public class ItemVaultBlockEntity extends SmartBlockEntity implements IMultiBloc
 
 		BlockState blockstate = level.getBlockState(updatePos);
 		blockstate.onNeighborChange(level, updatePos, provokingPos);
+		if (blockstate.is(Blocks.COMPARATOR)) {
+			level.neighborChanged(blockstate, updatePos, provokingBlock, null, false);
+			return;
+		}
 		if (blockstate.isRedstoneConductor(level, updatePos)) {
 			updatePos.move(direction);
 			blockstate = level.getBlockState(updatePos);
-			if (blockstate.getWeakChanges(level, updatePos)) {
+			if (blockstate.getWeakChanges(level, updatePos)
+				&& (direction.getAxis().isHorizontal() || !blockstate.is(Blocks.COMPARATOR))) {
 				level.neighborChanged(blockstate, updatePos, provokingBlock, null, false);
 			}
 		}
@@ -499,6 +509,10 @@ public class ItemVaultBlockEntity extends SmartBlockEntity implements IMultiBloc
 	static void deserializeInventory(HolderLookup.Provider registries, ItemStackHandler handler, Tag tag) {
 		if (tag == null)
 			return;
+		if (tag instanceof CompoundTag legacyInventory) {
+			handler.deserializeNBT(registries, legacyInventory);
+			return;
+		}
 		ItemSlots.CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), tag)
 			.result()
 			.map(result -> result.getFirst())

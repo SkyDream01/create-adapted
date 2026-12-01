@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "tconstruct:necrotic_bone"
-      ]
-    }
+    "tconstruct:necrotic_bone"
   ],
   "processing_time": 100,
   "results": [

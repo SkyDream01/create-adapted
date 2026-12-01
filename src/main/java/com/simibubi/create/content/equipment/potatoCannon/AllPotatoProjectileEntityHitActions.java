@@ -165,7 +165,7 @@ public class AllPotatoProjectileEntityHitActions {
 				double teleportZ = entityZ + (livingEntity.getRandom()
 					.nextDouble() - 0.5D) * teleportDiameter;
 
-				if (livingEntity.randomTeleport(teleportX, teleportY, teleportZ, true)) {
+				if (livingEntity.randomTeleport(teleportX, teleportY, teleportZ, true, net.minecraft.tags.BlockTags.CONSUMABLE_DOES_NOT_TELEPORT_TO)) {
 					if (livingEntity.isPassenger())
 						livingEntity.stopRiding();
 

@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "elementaryores:ore_iron_nether"
-      ]
-    }
+    "elementaryores:ore_iron_nether"
   ],
   "processing_time": 350,
   "results": [

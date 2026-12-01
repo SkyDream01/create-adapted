@@ -101,7 +101,7 @@ public class SteamEngineRenderer extends SafeBlockEntityRenderer<SteamEngineBloc
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(0, piston + 20 / 16f, 0);
 		ms.translate(0, 4 / 16f, 8 / 16f);
-		ms.mulPose(Axis.XP.rotation(angle2));
+		ms.rotate(Axis.XP.rotation(angle2));
 		ms.translate(0, -4 / 16f, -8 / 16f);
 		submitPart(CreateStandaloneModels.ENGINE_LINKAGE, ms, collector, state.lightCoords);
 		ms.popPose();
@@ -110,7 +110,7 @@ public class SteamEngineRenderer extends SafeBlockEntityRenderer<SteamEngineBloc
 		transform(ms, facing, roll90);
 		ms.translate(0, 2, 0);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.XP.rotation(-(angle + Mth.HALF_PI)));
+		ms.rotate(Axis.XP.rotation(-(angle + Mth.HALF_PI)));
 		ms.translate(-.5, -.5, -.5);
 		submitPart(CreateStandaloneModels.ENGINE_CONNECTOR, ms, collector, state.lightCoords);
 		ms.popPose();
@@ -118,10 +118,10 @@ public class SteamEngineRenderer extends SafeBlockEntityRenderer<SteamEngineBloc
 
 	private static void transform(PoseStack ms, Direction facing, boolean roll90) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing) + 90));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing) + 90));
 		if (roll90)
-			ms.mulPose(Axis.YP.rotationDegrees(-90));
+			ms.rotate(Axis.YP.rotationDegrees(-90));
 		ms.translate(-.5, -.5, -.5);
 	}
 

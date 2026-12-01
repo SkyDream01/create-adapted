@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:silt_dirt"
-      ]
-    }
+    "regions_unexplored:silt_dirt"
   ],
   "results": [
     {

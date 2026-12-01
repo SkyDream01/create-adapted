@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:allium_flower_bush"
-      ]
-    }
+    "biomeswevegone:allium_flower_bush"
   ],
   "processing_time": 50,
   "results": [

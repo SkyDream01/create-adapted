@@ -7,12 +7,7 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "atmospheric:crustose_wood"
-      ]
-    }
+    "atmospheric:crustose_wood"
   ],
   "processing_time": 50,
   "results": [

@@ -71,7 +71,7 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(shaftSide.getAxis(),
+		ms.rotate(rotation(shaftSide.getAxis(),
 			getAngleForBe(be, be.getBlockPos(), shaftSide.getAxis(), kineticState.partialTicks)));
 		rotateToFacing(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
@@ -81,7 +81,7 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(direction.getAxis(), getFanAngle(be, kineticState.partialTicks)));
+		ms.rotate(rotation(direction.getAxis(), getFanAngle(be, kineticState.partialTicks)));
 		rotateToFacing(ms, shaftSide);
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), fanInner,
@@ -144,7 +144,7 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 			BakedQuad.MaterialInfo material = quad.materialInfo();
 			BakedQuad.MaterialInfo shadedMaterial = new BakedQuad.MaterialInfo(material.sprite(), material.layer(),
-				material.itemRenderType(), material.tintIndex(), false, material.lightEmission(),
+				material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(), material.tintIndex(), material.shadeDirectionOverride(), material.lightEmission(),
 				material.ambientOcclusion());
 			BakedColors colors = BakedColors.of(shadeColor(quad.bakedColors().color(0)),
 				shadeColor(quad.bakedColors().color(1)), shadeColor(quad.bakedColors().color(2)),
@@ -195,11 +195,11 @@ public class EncasedFanRenderer extends KineticBlockEntityRenderer<EncasedFanBlo
 
 	private static void rotateToFacing(PoseStack ms, Direction direction) {
 		switch (direction) {
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(-90));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(-90));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(-90));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(-90));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 			case SOUTH -> {
 			}
 		}

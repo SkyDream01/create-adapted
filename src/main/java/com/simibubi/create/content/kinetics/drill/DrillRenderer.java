@@ -53,7 +53,7 @@ public class DrillRenderer extends KineticBlockEntityRenderer<DrillBlockEntity> 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		rotateToFacing(ms, be.getBlockState());
-		ms.mulPose(Axis.ZP.rotation(getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be), kineticState.partialTicks)));
+		ms.rotate(Axis.ZP.rotation(getAngleForBe(be, be.getBlockPos(), getRotationAxisOf(be), kineticState.partialTicks)));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), head, BlockModelRenderState.EMPTY_TINTS,
 			state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -71,8 +71,8 @@ public class DrillRenderer extends KineticBlockEntityRenderer<DrillBlockEntity> 
 
 	private static void rotateToFacing(PoseStack ms, BlockState state) {
 		Direction facing = state.getValue(DrillBlock.FACING);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
-		ms.mulPose(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing)));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(Axis.XP.rotationDegrees(AngleHelper.verticalAngle(facing)));
 	}
 
 	public static void renderInContraption(MovementContext context, VirtualRenderWorld renderWorld,
@@ -94,7 +94,7 @@ public class DrillRenderer extends KineticBlockEntityRenderer<DrillBlockEntity> 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
 		rotateToFacing(ms, context.state);
-		ms.mulPose(Axis.ZP.rotation(getContraptionAngle(context)));
+		ms.rotate(Axis.ZP.rotation(getContraptionAngle(context)));
 		ms.translate(-.5, -.5, -.5);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(model), BlockModelRenderState.EMPTY_TINTS,
 			light, OverlayTexture.NO_OVERLAY, 0);

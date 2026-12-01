@@ -1,11 +1,21 @@
 package com.simibubi.create.content.equipment.clipboard;
 
+import net.minecraft.util.Prediction;
 import java.util.List;
+
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement;
+
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
+
+import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
+
+import com.simibubi.create.content.schematics.requirement.ItemRequirement.PartialStrictNbtStackRequirement;
 
 import org.jetbrains.annotations.NotNull;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -41,12 +51,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import net.neoforged.neoforge.common.util.FakePlayer;
+
+import org.jetbrains.annotations.Nullable;
+
 public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
-	implements IBE<ClipboardBlockEntity>, IWrenchable, ProperWaterloggedBlock {
+	implements IBE<ClipboardBlockEntity>, IWrenchable, ProperWaterloggedBlock, SpecialBlockItemRequirement {
 
 	public static final BooleanProperty WRITTEN = BooleanProperty.create("written");
 
-	public static final MapCodec<ClipboardBlock> CODEC = simpleCodec(ClipboardBlock::new);
 
 	public ClipboardBlock(Properties pProperties) {
 		super(pProperties);
@@ -116,7 +128,7 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 			if (selected.isEmpty()) {
 				inv.setItem(inv.getSelectedSlot(), cloneItemStack);
 			} else {
-				inv.placeItemBackInInventory(cloneItemStack);
+				inv.placeItemBackInInventory(cloneItemStack, Prediction.SERVER_ONLY);
 			}
 		}
 	}
@@ -188,8 +200,14 @@ public class ClipboardBlock extends FaceAttachedHorizontalDirectionalBlock
 		return AllBlockEntityTypes.CLIPBOARD.get();
 	}
 
+
 	@Override
-	protected @NotNull MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-		return CODEC;
+	public ItemRequirement getRequiredItems(BlockState state, @Nullable BlockEntity blockEntity) {
+		ItemStack clipboardStack = new ItemStack(AllBlocks.CLIPBOARD.asItem());
+		if (blockEntity instanceof ClipboardBlockEntity clipboard) {
+			clipboardStack.applyComponents(clipboard.components());
+		}
+		return new ItemRequirement(List.of(new PartialStrictNbtStackRequirement(clipboardStack, ItemUseType.CONSUME,
+			List.of(AllDataComponents.CLIPBOARD_CONTENT))));
 	}
 }

@@ -47,7 +47,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.equine.Horse;
 import net.minecraft.world.entity.animal.equine.SkeletonHorse;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
@@ -451,7 +451,7 @@ public class AllFanProcessingTypes {
 				return;
 
 			String entityId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath();
-			if (entity instanceof EnderMan || entityId.equals("snow_golem") || entityId.equals("blaze"))
+			if (entity instanceof Enderman || entityId.equals("snow_golem") || entityId.equals("blaze"))
 				entity.hurt(entity.damageSources().drown(), 2);
 
 			if (entity.isOnFire()) {

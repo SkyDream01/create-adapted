@@ -62,7 +62,7 @@ public class SpeedControllerRenderer extends KineticBlockEntityRenderer<SpeedCon
 		ms.pushPose();
 		ms.translate(0, 1, 0);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(alongX ? 180 : 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(alongX ? 180 : 90));
 		ms.translate(-.5, -.5, -.5);
 		BlockPos lightPos = be.getBlockPos().above();
 		int bracketLight = LightCoordsUtil.pack(

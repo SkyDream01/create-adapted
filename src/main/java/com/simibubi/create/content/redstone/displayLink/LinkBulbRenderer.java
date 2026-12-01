@@ -74,8 +74,8 @@ public class LinkBulbRenderer extends SafeBlockEntityRenderer<LinkWithBulbBlockE
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(face) + 180));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-AngleHelper.verticalAngle(face) - 90));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(face) + 180));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-AngleHelper.verticalAngle(face) - 90));
 		ms.translate(-.5, -.5, -.5);
 		Vec3 offset = be.getBulbOffset(blockState);
 		ms.translate(offset.x, offset.y, offset.z);

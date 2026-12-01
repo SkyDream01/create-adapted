@@ -1,6 +1,5 @@
 package com.simibubi.create.content.schematics.table;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.foundation.block.IBE;
@@ -29,7 +28,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class SchematicTableBlock extends HorizontalDirectionalBlock implements IBE<SchematicTableBlockEntity> {
 
-	public static final MapCodec<SchematicTableBlock> CODEC = simpleCodec(SchematicTableBlock::new);
 
 	public SchematicTableBlock(Properties properties) {
 		super(properties);
@@ -43,7 +41,7 @@ public class SchematicTableBlock extends HorizontalDirectionalBlock implements I
 
 	@Override
 	public PushReaction getPistonPushReaction(BlockState state) {
-		return PushReaction.BLOCK;
+		return PushReaction.IMMOVEABLE;
 	}
 
 	@Override
@@ -101,9 +99,5 @@ public class SchematicTableBlock extends HorizontalDirectionalBlock implements I
 		return false;
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 
 }

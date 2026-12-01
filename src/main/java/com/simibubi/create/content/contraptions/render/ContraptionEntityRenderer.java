@@ -86,9 +86,9 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity>
 	}
 
 	@Override
-	public boolean shouldRender(C entity, Frustum frustum, double cameraX, double cameraY, double cameraZ) {
+	public boolean shouldRender(C entity, Frustum frustum, double cameraX, double cameraY, double cameraZ, float partialTick) {
 		return entity.getContraption() != null && entity.isAliveOrStale() && entity.isReadyForRender()
-			&& super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ);
+			&& super.shouldRender(entity, frustum, cameraX, cameraY, cameraZ, partialTick);
 	}
 
 	public void render(C entity, float yaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffers,

@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "betterendforge:jungle_moss"
-      ]
-    }
+    "betterendforge:jungle_moss"
   ],
   "results": [
     {

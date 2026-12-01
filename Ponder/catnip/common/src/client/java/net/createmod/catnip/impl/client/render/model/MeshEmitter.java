@@ -2,8 +2,8 @@ package net.createmod.catnip.impl.client.render.model;
 
 import org.jetbrains.annotations.UnknownNullability;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -23,7 +23,7 @@ class MeshEmitter {
 	private boolean currentShade;
 
 	MeshEmitter(ChunkSectionLayer layer) {
-		this.pipeline = layer.pipeline();
+		this.pipeline = layer.pipeline(false);
 		this.byteBufferBuilder = new ByteBufferBuilder(layer.bufferSize());
 	}
 

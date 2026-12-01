@@ -1,5 +1,6 @@
 package com.simibubi.create.content.fluids.tank;
 
+import net.minecraft.util.Prediction;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -59,7 +60,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import net.neoforged.neoforge.common.util.DeferredSoundType;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
 
 public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankBlockEntity> {
 
@@ -311,7 +312,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 			else {
 				player.setItemInHand(hand, copyOfHeld);
 				player.getInventory()
-					.placeItemBackInInventory(emptyingResult.getSecond());
+					.placeItemBackInInventory(emptyingResult.getSecond(), Prediction.SERVER_ONLY);
 			}
 		}
 
@@ -344,7 +345,7 @@ public class FluidTankBlock extends Block implements IWrenchable, IBE<FluidTankB
 
 			if (!player.isCreative())
 				player.getInventory()
-					.placeItemBackInInventory(out);
+					.placeItemBackInInventory(out, Prediction.SERVER_ONLY);
 			be.notifyUpdate();
 			return true;
 		}

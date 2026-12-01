@@ -60,6 +60,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -70,14 +71,15 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import com.simibubi.create.foundation.fluid.IFluidHandler;
+import com.simibubi.create.foundation.fluid.IFluidHandler.FluidAction;
+import com.simibubi.create.foundation.fluid.FluidTank;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.ResourceHandlerItemAdapter;
+import com.simibubi.create.foundation.item.ItemStackHandler;
+import com.simibubi.create.foundation.item.wrapper.CombinedInvWrapper;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -87,7 +89,6 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, Clearable {
-
 	private boolean areFluidsMoving;
 	LerpedFloat ingredientRotationSpeed;
 	LerpedFloat ingredientRotation;
@@ -124,7 +125,7 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		inputInventory = new BasinInventory(9, this);
 		inputInventory.whenContentsChanged($ -> contentsChanged = true);
 		outputInventory = new BasinInventory(9, this).forbidInsertion()
-			.withMaxStackSize(64);
+			.withMaxStackSize(Item.ABSOLUTE_MAX_STACK_SIZE);
 		areFluidsMoving = false;
 		itemCapability = new CombinedInvWrapper(inputInventory, outputInventory);
 		contentsChanged = true;
@@ -389,11 +390,11 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			return;
 
 		for (int slot = 0; slot < outputInventory.getSlots(); slot++) {
-			ItemStack extractItem = outputInventory.extractItem(slot, 64, true);
+			ItemStack extractItem = outputInventory.extractItem(slot, Item.ABSOLUTE_MAX_STACK_SIZE, true);
 			if (extractItem.isEmpty())
 				continue;
 			if (acceptOutputs(ImmutableList.of(extractItem), Collections.emptyList(), true))
-				acceptOutputs(ImmutableList.of(outputInventory.extractItem(slot, 64, false)), Collections.emptyList(),
+				acceptOutputs(ImmutableList.of(outputInventory.extractItem(slot, Item.ABSOLUTE_MAX_STACK_SIZE, false)), Collections.emptyList(),
 					false);
 		}
 
@@ -451,20 +452,17 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		if (!(blockState.getBlock() instanceof BasinBlock))
 			return;
 		Direction direction = blockState.getValue(BasinBlock.FACING);
-		BlockEntity be = level.getBlockEntity(worldPosition.below()
-			.relative(direction));
+		BlockPos targetPos = worldPosition.below().relative(direction);
+		BlockEntity be = level.getBlockEntity(targetPos);
 
 		FilteringBehaviour filter = null;
-		InvManipulationBehaviour inserter = null;
-		if (be != null) {
+		if (be != null)
 			filter = BlockEntityBehaviour.get(level, be.getBlockPos(), FilteringBehaviour.TYPE);
-			inserter = BlockEntityBehaviour.get(level, be.getBlockPos(), InvManipulationBehaviour.TYPE);
-		}
 
 		if (filter != null && filter.isRecipeFilter())
 			filter = null; // Do not test spout outputs against the recipe filter
 
-		IItemHandler targetInv = be == null ? null : inserter == null ? null : inserter.getInventory();
+		IItemHandler targetInv = getSpoutputInventory(targetPos, direction.getOpposite());
 
 		ResourceHandler<FluidResource> targetTank = be == null ? null
 			: level.getCapability(Capabilities.Fluid.BLOCK, be.getBlockPos(), direction.getOpposite());
@@ -602,12 +600,9 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 		Direction direction = blockState.getValue(BasinBlock.FACING);
 		if (direction != Direction.DOWN) {
 
-			BlockEntity be = level.getBlockEntity(worldPosition.below()
-				.relative(direction));
-
-			InvManipulationBehaviour inserter =
-				be == null ? null : BlockEntityBehaviour.get(level, be.getBlockPos(), InvManipulationBehaviour.TYPE);
-			IItemHandler targetInv = be == null ? null : inserter == null ? null : inserter.getInventory();
+			BlockPos targetPos = worldPosition.below().relative(direction);
+			BlockEntity be = level.getBlockEntity(targetPos);
+			IItemHandler targetInv = getSpoutputInventory(targetPos, direction.getOpposite());
 			ResourceHandler<FluidResource> targetTank = be == null ? null
 				: level.getCapability(Capabilities.Fluid.BLOCK, be.getBlockPos(), direction.getOpposite());
 			boolean externalTankNotPresent = targetTank == null;
@@ -649,6 +644,14 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			return false;
 
 		return true;
+	}
+
+	private @Nullable IItemHandler getSpoutputInventory(BlockPos targetPos, Direction side) {
+		ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, targetPos, side);
+		if (handler != null)
+			return new ResourceHandlerItemAdapter(handler);
+		InvManipulationBehaviour inserter = BlockEntityBehaviour.get(level, targetPos, InvManipulationBehaviour.TYPE);
+		return inserter == null ? null : inserter.getInventory();
 	}
 
 	private boolean acceptFluidOutputsIntoBasin(List<FluidStack> outputFluids, boolean simulate,

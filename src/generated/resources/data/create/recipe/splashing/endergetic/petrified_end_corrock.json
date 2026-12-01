@@ -7,12 +7,7 @@
   ],
   "type": "create:splashing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "endergetic:end_corrock"
-      ]
-    }
+    "endergetic:end_corrock"
   ],
   "results": [
     {

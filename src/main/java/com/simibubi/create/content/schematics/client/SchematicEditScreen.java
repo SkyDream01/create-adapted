@@ -18,6 +18,7 @@ import net.createmod.catnip.api.client.gui.AbstractSimiScreen;
 import net.createmod.catnip.api.client.gui.element.GuiGameElement;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -107,6 +108,21 @@ public class SchematicEditScreen extends AbstractSimiScreen {
 			}
 		});
 		return input;
+	}
+
+	@Override
+	public boolean keyPressed(KeyEvent event) {
+		if (event.isPaste() && xInput != null && yInput != null && zInput != null) {
+			String clipboard = minecraft.keyboardHandler.getClipboard();
+			String[] coordinates = clipboard == null ? new String[0] : clipboard.replace(" ", "").split(",", -1);
+			if (coordinates.length == 3 && java.util.Arrays.stream(coordinates).allMatch(value -> value.matches("-?\\d{1,6}|\\d{7}"))) {
+				xInput.setValue(coordinates[0]);
+				yInput.setValue(coordinates[1]);
+				zInput.setValue(coordinates[2]);
+				return true;
+			}
+		}
+		return super.keyPressed(event);
 	}
 
 	@Override

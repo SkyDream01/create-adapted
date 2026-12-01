@@ -8,7 +8,6 @@ import net.createmod.catnip.api.client.gui.texture.CatnipSpecialTextures;
 import net.createmod.catnip.impl.client.mixin.RenderTypeAccessor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.particle.SingleQuadParticle;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -39,7 +38,6 @@ public abstract class PonderRenderTypes {
 				.sortOnUpload()
 				.useLightmap()
 				.useOverlay()
-				.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 				.createRenderSetup()
 		)
 	);

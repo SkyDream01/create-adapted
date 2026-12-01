@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:red_rock"
-      ]
-    }
+    "biomeswevegone:red_rock"
   ],
   "processing_time": 150,
   "results": [

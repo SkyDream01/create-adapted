@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "atmospheric:barrel_cactus"
-      ]
-    }
+    "atmospheric:barrel_cactus"
   ],
   "processing_time": 50,
   "results": [

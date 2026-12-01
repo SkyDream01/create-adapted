@@ -1,5 +1,6 @@
 package com.simibubi.create.content.logistics.packager;
 
+import net.minecraft.util.Prediction;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
@@ -128,7 +129,7 @@ public class PackagerBlock extends WrenchableDirectionalBlock implements IBE<Pac
 				return ItemInteractionResult.SUCCESS;
 			if (!level.isClientSide()) {
 				player.getInventory()
-					.placeItemBackInInventory(be.heldBox.copy());
+					.placeItemBackInInventory(be.heldBox.copy(), Prediction.SERVER_ONLY);
 				AllSoundEvents.playItemPickup(player);
 				be.heldBox = ItemStack.EMPTY;
 				be.notifyUpdate();

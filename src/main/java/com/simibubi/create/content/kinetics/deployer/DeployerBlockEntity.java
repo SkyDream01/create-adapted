@@ -21,6 +21,7 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.BeltProcessingBehaviour;
 import com.simibubi.create.content.kinetics.belt.behaviour.TransportedItemStackHandlerBehaviour;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
+import com.simibubi.create.foundation.item.ItemHelper;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
@@ -68,9 +69,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.items.IItemHandlerModifiable;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import com.simibubi.create.foundation.item.IItemHandlerModifiable;
+import com.simibubi.create.foundation.item.ItemStackHandler;
+import com.simibubi.create.foundation.item.wrapper.RecipeWrapper;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
@@ -155,8 +156,11 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 		if (level instanceof ServerLevel sLevel) {
 			player = new DeployerFakePlayer(sLevel, owner);
 			if (deferredInventoryList != null) {
+				ListTag inventory = new ListTag();
+				for (Tag entry : deferredInventoryList)
+					inventory.add(entry instanceof CompoundTag stack ? ItemHelper.migrateLegacyStack(stack) : entry);
 				ItemStackWithSlot.CODEC.listOf()
-					.parse(sLevel.registryAccess().createSerializationContext(NbtOps.INSTANCE), deferredInventoryList)
+					.parse(sLevel.registryAccess().createSerializationContext(NbtOps.INSTANCE), inventory)
 					.resultOrPartial(error -> Create.LOGGER.error("Failed to load deployer inventory: {}", error))
 					.ifPresent(entries -> entries.forEach(entry -> {
 						if (entry.isValidInContainer(player.getInventory().getContainerSize()))
@@ -416,7 +420,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 			if (!(tag instanceof CompoundTag stackTag))
 				continue;
 			ItemStack stack = ItemStack.OPTIONAL_CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE),
-					stackTag)
+					ItemHelper.migrateLegacyStack(stackTag))
 				.result()
 				.map(result -> result.getFirst())
 				.orElse(ItemStack.EMPTY);
@@ -506,10 +510,9 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 	}
 
 	private static ItemStack readItemStack(CompoundTag tag, HolderLookup.Provider registries, String key) {
-		Tag stackTag = tag.get(key);
-		if (stackTag == null)
+		if (!(tag.get(key) instanceof CompoundTag stackTag))
 			return ItemStack.EMPTY;
-		return ItemStack.OPTIONAL_CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), stackTag)
+		return ItemStack.OPTIONAL_CODEC.decode(registries.createSerializationContext(NbtOps.INSTANCE), ItemHelper.migrateLegacyStack(stackTag))
 			.result()
 			.map(result -> result.getFirst())
 			.orElse(ItemStack.EMPTY);
@@ -567,7 +570,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
 			return;
 		player.getInventory()
 			.dropAll();
-		overflowItems.forEach(itemstack -> player.drop(itemstack, true, false));
+		overflowItems.forEach(itemstack -> player.drop(itemstack, true, net.minecraft.util.Prediction.SERVER_ONLY));
 		player.discard();
 		player = null;
 	}

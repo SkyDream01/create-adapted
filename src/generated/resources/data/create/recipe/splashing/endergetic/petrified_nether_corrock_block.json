@@ -7,12 +7,7 @@
   ],
   "type": "create:splashing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "endergetic:nether_corrock_block"
-      ]
-    }
+    "endergetic:nether_corrock_block"
   ],
   "results": [
     {

@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:tall_white_allium"
-      ]
-    }
+    "biomeswevegone:tall_white_allium"
   ],
   "processing_time": 50,
   "results": [

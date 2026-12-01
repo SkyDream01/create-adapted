@@ -80,7 +80,7 @@ public class WhistleRenderer extends SafeBlockEntityRenderer<WhistleBlockEntity>
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(0, offset * 4 / 16f, 0);
 		submitPart(mouth, ms, collector, state.lightCoords);

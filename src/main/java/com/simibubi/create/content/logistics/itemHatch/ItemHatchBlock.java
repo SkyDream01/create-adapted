@@ -3,7 +3,6 @@ package com.simibubi.create.content.logistics.itemHatch;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllShapes;
 import com.simibubi.create.AllSoundEvents;
@@ -44,8 +43,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.Tags.Items;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.IItemHandler;
+import com.simibubi.create.foundation.item.ItemHandlerHelper;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
@@ -53,7 +52,6 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public class ItemHatchBlock extends HorizontalDirectionalBlock
 	implements IBE<ItemHatchBlockEntity>, IWrenchable, ProperWaterloggedBlock {
-	public static final MapCodec<ItemHatchBlock> CODEC = simpleCodec(ItemHatchBlock::new);
 
 	public static final BooleanProperty OPEN = BooleanProperty.create("open");
 
@@ -162,7 +160,7 @@ public class ItemHatchBlock extends HorizontalDirectionalBlock
 				failedInsertions.add(remainder);
 		}
 
-		failedInsertions.forEach(inventory::placeItemBackInInventory);
+		failedInsertions.forEach(remainder -> inventory.placeItemBackInInventory(remainder, net.minecraft.util.Prediction.SERVER_ONLY));
 
 		if (!anyInserted)
 			return InteractionResult.SUCCESS;
@@ -215,10 +213,6 @@ public class ItemHatchBlock extends HorizontalDirectionalBlock
 		return false;
 	}
 
-	@Override
-	protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 
 	private static class ResourceHandlerItemAdapter implements IItemHandler {
 		private final ResourceHandler<ItemResource> handler;

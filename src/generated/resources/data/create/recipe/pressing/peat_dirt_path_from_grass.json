@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:peat_grass_block"
-      ]
-    }
+    "regions_unexplored:peat_grass_block"
   ],
   "results": [
     {

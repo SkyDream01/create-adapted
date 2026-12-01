@@ -129,8 +129,8 @@ public class SmartFluidPipeRenderer extends SmartBlockEntityRenderer<SmartFluidP
 		Vec3 normalVec = Vec3.atLowerCornerOf(normal.getUnitVec3i());
 		ms.translate(offset.x + normalVec.x * normalOffset, offset.y + normalVec.y * normalOffset,
 			offset.z + normalVec.z * normalOffset);
-		ms.mulPose(Axis.YP.rotationDegrees(slot.angleY(state)));
-		ms.mulPose(Axis.XP.rotationDegrees(state.getValue(SmartFluidPipeBlock.FACE) == AttachFace.CEILING ? -45 : 45));
+		ms.rotate(Axis.YP.rotationDegrees(slot.angleY(state)));
+		ms.rotate(Axis.XP.rotationDegrees(state.getValue(SmartFluidPipeBlock.FACE) == AttachFace.CEILING ? -45 : 45));
 		if (itemScale)
 			ms.scale(.5f, .5f, .5f);
 	}
@@ -153,7 +153,7 @@ public class SmartFluidPipeRenderer extends SmartBlockEntityRenderer<SmartFluidP
 		int light) {
 		FlatGuiItemRenderer.submit(filter, ms, collector, light, .24f);
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(180));
+		ms.rotate(Axis.YP.rotationDegrees(180));
 		ms.translate(0, 0, 1 / 128f);
 		FlatGuiItemRenderer.submit(filter, ms, collector, light, .24f);
 		ms.popPose();

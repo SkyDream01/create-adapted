@@ -113,11 +113,11 @@ public class EjectorRenderer extends ShaftRenderer<EjectorBlockEntity> {
 			if (PackageItem.isPackage(intAttached.getValue())) {
 				ms.translate(0, 4 / 16f, 0);
 				ms.scale(1.5f, 1.5f, 1.5f);
-				ms.mulPose(Axis.YP.rotationDegrees(time * 20));
+				ms.rotate(Axis.YP.rotationDegrees(time * 20));
 			} else {
 				ms.scale(.5f, .5f, .5f);
-				ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(be.getFacing())));
-				ms.mulPose(Axis.XP.rotationDegrees(time * 40));
+				ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(be.getFacing())));
+				ms.rotate(Axis.XP.rotationDegrees(time * 40));
 			}
 			ms.translate(-itemRotOffset.x, -itemRotOffset.y, -itemRotOffset.z);
 			renderItem(ms, collector, light, intAttached.getValue());
@@ -165,11 +165,11 @@ public class EjectorRenderer extends ShaftRenderer<EjectorBlockEntity> {
 
 	static void applyLidAngle(KineticBlockEntity be, Vec3 rotationOffset, float angle, PoseStack ms) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(180 + AngleHelper.horizontalAngle(be.getBlockState()
+		ms.rotate(Axis.YP.rotationDegrees(180 + AngleHelper.horizontalAngle(be.getBlockState()
 			.getValue(EjectorBlock.HORIZONTAL_FACING))));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(rotationOffset.x, rotationOffset.y, rotationOffset.z);
-		ms.mulPose(Axis.XP.rotationDegrees(-angle));
+		ms.rotate(Axis.XP.rotationDegrees(-angle));
 		ms.translate(-rotationOffset.x, -rotationOffset.y, -rotationOffset.z);
 	}
 }

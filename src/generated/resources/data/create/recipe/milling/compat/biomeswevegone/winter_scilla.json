@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:winter_scilla"
-      ]
-    }
+    "biomeswevegone:winter_scilla"
   ],
   "processing_time": 50,
   "results": [

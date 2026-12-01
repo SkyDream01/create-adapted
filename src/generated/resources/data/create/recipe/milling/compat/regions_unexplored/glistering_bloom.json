@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:glistering_bloom"
-      ]
-    }
+    "regions_unexplored:glistering_bloom"
   ],
   "processing_time": 50,
   "results": [

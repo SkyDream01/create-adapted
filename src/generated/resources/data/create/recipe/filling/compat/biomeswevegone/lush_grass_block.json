@@ -7,12 +7,7 @@
   ],
   "type": "create:filling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:lush_dirt"
-      ]
-    },
+    "biomeswevegone:lush_dirt",
     {
       "ingredient": "minecraft:water",
       "amount": 500

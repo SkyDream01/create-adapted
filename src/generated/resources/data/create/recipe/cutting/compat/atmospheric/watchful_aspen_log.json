@@ -7,12 +7,7 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "atmospheric:watchful_aspen_log"
-      ]
-    }
+    "atmospheric:watchful_aspen_log"
   ],
   "processing_time": 50,
   "results": [

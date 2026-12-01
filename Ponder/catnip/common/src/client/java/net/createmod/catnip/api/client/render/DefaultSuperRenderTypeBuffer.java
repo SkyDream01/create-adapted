@@ -74,10 +74,6 @@ public class DefaultSuperRenderTypeBuffer implements SuperRenderTypeBuffer {
 			// put(map, Sheets.signSheet());
 			// put(map, Sheets.hangingSignSheet());
 			// map.put(Sheets.chestSheet(), new ByteBufferBuilder(RenderType.SMALL_BUFFER_SIZE));
-			put(map, RenderTypes.armorEntityGlint());
-			put(map, RenderTypes.glint());
-			put(map, RenderTypes.glintTranslucent());
-			put(map, RenderTypes.entityGlint());
 			put(map, RenderTypes.waterMask());
 
 			//extras

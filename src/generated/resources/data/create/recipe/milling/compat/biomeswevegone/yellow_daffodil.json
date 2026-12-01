@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:yellow_daffodil"
-      ]
-    }
+    "biomeswevegone:yellow_daffodil"
   ],
   "processing_time": 50,
   "results": [

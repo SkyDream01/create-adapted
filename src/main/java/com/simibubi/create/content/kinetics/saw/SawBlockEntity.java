@@ -15,6 +15,7 @@ import com.google.common.collect.ImmutableList;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.AllSoundEvents;
+import com.simibubi.create.AllTags.AllBlockTags;
 import com.simibubi.create.content.kinetics.base.BlockBreakingKineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.logistics.box.PackageItem;
@@ -48,7 +49,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.AxeItem;
+import com.simibubi.create.foundation.block.LogStripping;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +79,7 @@ import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -439,7 +440,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
 	private ItemStack getAxeStrippingResult(ItemStack input) {
 		if (!(input.getItem() instanceof BlockItem blockItem))
 			return ItemStack.EMPTY;
-		BlockState strippedState = AxeItem.getAxeStrippingState(blockItem.getBlock()
+		BlockState strippedState = LogStripping.strippedState(blockItem.getBlock()
 			.defaultBlockState());
 		if (strippedState == null)
 			return ItemStack.EMPTY;
@@ -619,7 +620,7 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
 		Block block = stateToBreak.getBlock();
 		if (block instanceof BambooStalkBlock)
 			return true;
-		if (block.equals(Blocks.PUMPKIN) || block.equals(Blocks.MELON))
+		if (AllBlockTags.SOLID_CROPS.matches(block))
 			return true;
 		if (block instanceof CactusBlock)
 			return true;

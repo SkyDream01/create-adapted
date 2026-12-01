@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:pink_daffodil"
-      ]
-    }
+    "biomeswevegone:pink_daffodil"
   ],
   "processing_time": 50,
   "results": [

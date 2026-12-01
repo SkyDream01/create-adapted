@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:white_puffball_cap"
-      ]
-    }
+    "biomeswevegone:white_puffball_cap"
   ],
   "processing_time": 150,
   "results": [

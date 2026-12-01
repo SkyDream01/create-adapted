@@ -78,7 +78,7 @@ public class GaugeRenderer extends ShaftRenderer<GaugeBlockEntity> {
 			ms.pushPose();
 			rotateTowards(ms, facing);
 			ms.translate(0, dialPivot, dialPivot);
-			ms.mulPose(Axis.XP.rotationDegrees(-90 * progress));
+			ms.rotate(Axis.XP.rotationDegrees(-90 * progress));
 			ms.translate(0, -dialPivot, -dialPivot);
 			submitPart(CreateStandaloneModels.GAUGE_DIAL, ms, collector, state.lightCoords);
 			ms.popPose();
@@ -92,7 +92,7 @@ public class GaugeRenderer extends ShaftRenderer<GaugeBlockEntity> {
 
 	private static void rotateTowards(PoseStack ms, Direction target) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(-target.toYRot() - 90));
+		ms.rotate(Axis.YP.rotationDegrees(-target.toYRot() - 90));
 		ms.translate(-.5, -.5, -.5);
 	}
 

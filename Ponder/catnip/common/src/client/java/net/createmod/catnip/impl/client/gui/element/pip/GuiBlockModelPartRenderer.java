@@ -45,9 +45,9 @@ public class GuiBlockModelPartRenderer extends PictureInPictureRenderer<GuiBlock
 		// Z convention is cancelled once by the renderer before any 3D rotation.
 		poseStack.scale(1, -1, 1);
 		poseStack.translate(.5, .5, .5);
-		poseStack.mulPose(Axis.ZP.rotationDegrees(zRot));
-		poseStack.mulPose(Axis.XP.rotationDegrees(xRot));
-		poseStack.mulPose(Axis.YP.rotationDegrees(yRot));
+		poseStack.rotate(Axis.ZP.rotationDegrees(zRot));
+		poseStack.rotate(Axis.XP.rotationDegrees(xRot));
+		poseStack.rotate(Axis.YP.rotationDegrees(yRot));
 		poseStack.translate(-.5, -.5, -.5);
 	}
 

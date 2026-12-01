@@ -1,8 +1,5 @@
 package com.simibubi.create.content.equipment.zapper.terrainzapper;
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
 import java.util.function.Supplier;
 
 import org.joml.Matrix4f;
@@ -27,6 +24,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.client.resources.model.geometry.BakedQuad.MaterialInfo;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.util.Mth;
@@ -193,35 +191,8 @@ public class WorldshaperItemRenderer implements ItemModel {
 			this.tint = tint;
 		}
 
-		@Override public List<BakedQuad> prepareQuadList() {
-			List<BakedQuad> quads = delegate.prepareQuadList();
-			if (emission < 0)
-				return quads;
-			// CuboidItemModelWrapper fills this list after prepareQuadList() returns.
-			// Keep forwarding to its mutable accumulator and light every quad as it is added.
-			return new AbstractList<>() {
-				@Override public BakedQuad get(int index) { return quads.get(index); }
-				@Override public int size() { return quads.size(); }
-				@Override public void add(int index, BakedQuad element) { quads.add(index, withEmission(element)); }
-				@Override public BakedQuad set(int index, BakedQuad element) {
-					return quads.set(index, withEmission(element));
-				}
-				@Override public BakedQuad remove(int index) { return quads.remove(index); }
-				@Override public boolean addAll(Collection<? extends BakedQuad> elements) {
-					boolean changed = false;
-					for (BakedQuad element : elements)
-						changed |= quads.add(withEmission(element));
-					return changed;
-				}
-				@Override public boolean addAll(int index, Collection<? extends BakedQuad> elements) {
-					if (elements.isEmpty())
-						return false;
-					int insertionIndex = index;
-					for (BakedQuad element : elements)
-						quads.add(insertionIndex++, withEmission(element));
-					return true;
-				}
-			};
+		@Override public void setQuads(ItemQuads quads) {
+			delegate.setQuads(emission >= 0 ? ItemQuads.split(quads.all().stream().map(this::withEmission).toList()) : quads);
 		}
 
 		private BakedQuad withEmission(BakedQuad quad) {
@@ -231,8 +202,8 @@ public class WorldshaperItemRenderer implements ItemModel {
 					tintIndex = tints.size();
 					tints.add(tint);
 				}
-				MaterialInfo lit = new MaterialInfo(material.sprite(), material.layer(), material.itemRenderType(),
-					tintIndex, material.shade(), emission);
+				MaterialInfo lit = new MaterialInfo(material.sprite(), material.layer(), material.itemRenderType(), material.itemGlintRenderType(), material.itemGlintSpecialRenderType(),
+					tintIndex, material.shadeDirectionOverride(), emission);
 				return new BakedQuad(quad.position0(), quad.position1(), quad.position2(), quad.position3(),
 					quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), lit);
 		}

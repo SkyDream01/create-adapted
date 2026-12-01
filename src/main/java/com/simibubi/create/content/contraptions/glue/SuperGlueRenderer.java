@@ -81,8 +81,8 @@ public class SuperGlueRenderer extends EntityRenderer<SuperGlueEntity, SuperGlue
 	}
 
 	@Override
-	public boolean shouldRender(SuperGlueEntity entity, Frustum frustum, double x, double y, double z) {
-		return super.shouldRender(entity, frustum, x, y, z);
+	public boolean shouldRender(SuperGlueEntity entity, Frustum frustum, double x, double y, double z, float partialTick) {
+		return super.shouldRender(entity, frustum, x, y, z, partialTick);
 	}
 
 	public static void renderWireframe(PoseStack.Pose pose, VertexConsumer consumer, AABB box, int color, int alpha,

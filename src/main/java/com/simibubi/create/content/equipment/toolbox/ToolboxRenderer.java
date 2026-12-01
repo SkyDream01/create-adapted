@@ -79,7 +79,7 @@ public class ToolboxRenderer extends SmartBlockEntityRenderer<ToolboxBlockEntity
 		ms.pushPose();
 		rotateToFacing(ms, facing);
 		ms.translate(0, 6 / 16f, 12 / 16f);
-		ms.mulPose(Axis.XP.rotationDegrees(135 * toolboxState.lidAngle));
+		ms.rotate(Axis.XP.rotationDegrees(135 * toolboxState.lidAngle));
 		ms.translate(0, -6 / 16f, -12 / 16f);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(lid),
 			BlockModelRenderState.EMPTY_TINTS, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
@@ -117,7 +117,7 @@ public class ToolboxRenderer extends SmartBlockEntityRenderer<ToolboxBlockEntity
 
 	private static void rotateToFacing(PoseStack ms, Direction facing) {
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
+		ms.rotate(Axis.YP.rotationDegrees(-facing.toYRot()));
 		ms.translate(-.5, -.5, -.5);
 	}
 

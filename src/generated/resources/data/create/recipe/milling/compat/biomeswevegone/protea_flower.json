@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:protea_flower"
-      ]
-    }
+    "biomeswevegone:protea_flower"
   ],
   "processing_time": 50,
   "results": [

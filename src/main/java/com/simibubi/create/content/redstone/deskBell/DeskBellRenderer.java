@@ -82,12 +82,12 @@ public class DeskBellRenderer extends SmartBlockEntityRenderer<DeskBellBlockEnti
 
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRot));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRot));
 		ms.translate(0, -1 / 16f, 0);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(
 			swing * 8 * Mth.sin(p * Mth.PI * 4 + bellState.animationOffset)));
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(
 			swing * 8 * Mth.cos(p * Mth.PI * 4 + bellState.animationOffset)));
 		ms.translate(0, 1 / 16f, 0);
 		ms.scale(.995f, .995f, .995f);
@@ -99,8 +99,8 @@ public class DeskBellRenderer extends SmartBlockEntityRenderer<DeskBellBlockEnti
 
 	private static void orient(PoseStack ms, float yRot, float xRot) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(xRot));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(yRot));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(xRot));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 

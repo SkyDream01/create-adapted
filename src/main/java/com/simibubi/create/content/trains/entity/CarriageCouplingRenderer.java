@@ -93,8 +93,8 @@ public class CarriageCouplingRenderer {
 		Vec3 position, float yRot, float xRot, int light) {
 		ms.pushPose();
 		ms.translate(position.x, position.y, position.z);
-		ms.mulPose(Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(Axis.XP.rotationDegrees(xRot));
+		ms.rotate(Axis.YP.rotationDegrees(yRot));
+		ms.rotate(Axis.XP.rotationDegrees(xRot));
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(model),
 			BlockModelRenderState.EMPTY_TINTS, light, 0, 0);
 		ms.popPose();
@@ -104,8 +104,8 @@ public class CarriageCouplingRenderer {
 		Vec3 position, float yRot, float xRot, float margin, float stretch, int segment, int light) {
 		ms.pushPose();
 		ms.translate(position.x, position.y, position.z);
-		ms.mulPose(Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(Axis.XP.rotationDegrees(xRot));
+		ms.rotate(Axis.YP.rotationDegrees(yRot));
+		ms.rotate(Axis.XP.rotationDegrees(xRot));
 		ms.translate(0, 0, margin + 2 / 16f);
 		ms.scale(1, 1, stretch);
 		ms.translate(0, 0, segment / 4f);

@@ -19,8 +19,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import com.simibubi.create.foundation.item.ItemStackHandler;
+import com.simibubi.create.foundation.item.SlotItemHandler;
 
 public class AttributeFilterMenu extends AbstractFilterMenu {
 
@@ -140,11 +140,6 @@ public class AttributeFilterMenu extends AbstractFilterMenu {
 			attributes.add(new ItemAttribute.ItemAttributeEntry(at.attribute(), at.inverted()));
 		});
 		filterItem.set(AllDataComponents.ATTRIBUTE_FILTER_MATCHED_ATTRIBUTES, attributes);
-
-		if (attributes.isEmpty() && whitelistMode == AttributeFilterWhitelistMode.WHITELIST_DISJ) {
-			filterItem.remove(AllDataComponents.ATTRIBUTE_FILTER_MATCHED_ATTRIBUTES);
-			filterItem.remove(AllDataComponents.ATTRIBUTE_FILTER_WHITELIST_MODE);
-		}
 	}
 
 }

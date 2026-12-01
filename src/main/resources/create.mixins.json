@@ -6,12 +6,12 @@
   "plugin": "com.simibubi.create.foundation.mixin.CreateMixinPlugin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ArmorTrimMixin",
     "BeehiveBlockMixin",
     "BlockItemMixin",
     "BlockMixin",
     "EntityMixin",
     "EnchantedCountIncreaseFunctionMixin",
+    "ItemStackMixin",
     "LavaSwimmingMixin",
     "MapItemSavedDataMixin",
     "MobMixin",
@@ -19,6 +19,7 @@
     "PlayerMixin",
     "ProjectileUtilMixin",
     "SmithingMenuMixin",
+    "TestInstanceBlockEntityMixin",
     "WaterWheelFluidSpreadMixin",
     "accessor.BlockBehaviourAccessor",
     "accessor.BlockLootSubProviderAccessor",
@@ -36,7 +37,6 @@
     "accessor.MinecartFurnaceAccessor",
     "accessor.MobEffectInstanceAccessor",
     "accessor.NbtAccounterAccessor",
-    "accessor.PotionBrewingAccessor",
     "accessor.ProjectileDispenseBehaviorAccessor",
     "accessor.ServerLevelAccessor",
     "accessor.ShapedRecipeAccessor",
@@ -47,7 +47,7 @@
     "datafixer.V1460Mixin"
   ],
   "client": [
-    "IntegratedServerChatThreadMixin",
+    "ArmorTrimMixin",
     "accessor.EntityRenderDispatcherAccessor",
     "accessor.FontAccessor",
     "accessor.HudAccessor",

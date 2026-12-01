@@ -118,7 +118,7 @@ public class MinecartElementImpl extends AnimatedSceneElementBase implements Min
 		poseStack.translate(Mth.lerp(pt, entity.xo, entity.getX()),
 			Mth.lerp(pt, entity.yo, entity.getY()), Mth.lerp(pt, entity.zo, entity.getZ()));
 
-		poseStack.mulPose(Axis.YP.rotationDegrees(rotation.getValue(pt)));
+		poseStack.rotate(Axis.YP.rotationDegrees(rotation.getValue(pt)));
 
 		EntityRenderState state = dispatcher.extractEntity(entity, pt);
 		dispatcher.submit(state, cameraRenderState, 0, 0, 0, poseStack, queue);

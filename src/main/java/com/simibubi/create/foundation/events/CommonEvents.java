@@ -197,7 +197,7 @@ public class CommonEvents {
 				continue;
 			event.sendRecipes(type.getType());
 		}
-		event.sendRecipes(RecipeType.BLASTING, RecipeType.SMOKING, RecipeType.STONECUTTING);
+		event.sendRecipes(RecipeType.BLASTING, RecipeType.SMOKING, RecipeType.STONECUTTING, RecipeType.BREWING);
 	}
 
 	@SubscribeEvent

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.equipment.wrench;
 
+import net.minecraft.util.Prediction;
 import com.simibubi.create.AllSoundEvents;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
@@ -57,7 +58,7 @@ public interface IWrenchable {
 			Block.getDrops(state, serverLevel, pos, world.getBlockEntity(pos), player, context.getItemInHand())
 				.forEach(itemStack -> {
 					player.getInventory()
-						.placeItemBackInInventory(itemStack);
+						.placeItemBackInInventory(itemStack, Prediction.SERVER_ONLY);
 				});
 		}
 

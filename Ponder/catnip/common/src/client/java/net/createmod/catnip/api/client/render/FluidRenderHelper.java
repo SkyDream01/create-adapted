@@ -34,7 +34,7 @@ public final class FluidRenderHelper {
 		ms.pushPose();
 		if (invertGasses && ModFluidHelper.INSTANCE.isLighterThanAir(fluid)) {
 			ms.translate(center.x, center.y, center.z);
-			ms.mulPose(Axis.XP.rotationDegrees(180));
+			ms.rotate(Axis.XP.rotationDegrees(180));
 			ms.translate(-center.x, -center.y, -center.z);
 		}
 
@@ -66,7 +66,7 @@ public final class FluidRenderHelper {
 		ms.pushPose();
 		if (invertGasses && ModFluidHelper.INSTANCE.isLighterThanAir(fluid)) {
 			ms.translate(center.x, center.y, center.z);
-			ms.mulPose(Axis.XP.rotationDegrees(180));
+			ms.rotate(Axis.XP.rotationDegrees(180));
 			ms.translate(-center.x, -center.y, -center.z);
 		}
 

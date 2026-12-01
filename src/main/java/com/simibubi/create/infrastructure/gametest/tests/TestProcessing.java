@@ -12,14 +12,14 @@ import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.gametest.framework.GameTest;
+import com.simibubi.create.infrastructure.gametest.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
 
 @GameTestGroup(path = "processing")
 public class TestProcessing {
@@ -80,9 +80,10 @@ public class TestProcessing {
 		BlockPos output = new BlockPos(11, 3, 1);
 		helper.pullLever(lever);
 
-		SequencedAssemblyRecipe recipe = (SequencedAssemblyRecipe) helper.getLevel().getRecipeManager()
-				.byKey(Create.asResource("sequenced_assembly/precision_mechanism"))
-				.orElseThrow(() -> new GameTestAssertException("Precision Mechanism recipe not found")).value();
+		SequencedAssemblyRecipe recipe = (SequencedAssemblyRecipe) helper.getLevel().getServer().getRecipeManager()
+				.byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+					Create.asResource("sequenced_assembly/precision_mechanism")))
+				.orElseThrow(() -> helper.assertionException("Precision Mechanism recipe not found")).value();
 		Item result = recipe.getResultItem(helper.getLevel().registryAccess()).getItem();
 		Item[] possibleResults = recipe.resultPool.stream()
 				.map(ProcessingOutput::getStack)
@@ -143,5 +144,22 @@ public class TestProcessing {
 		helper.pullLever(lever);
 		ItemStack expected = new ItemStack(AllItems.WHEAT_FLOUR.get(), 3);
 		helper.succeedWhen(() -> helper.assertContainerContains(output, expected));
+	}
+
+	@GameTest(template = "mixer_crafting_remainders", timeoutTicks = CreateGameTestHelper.TWENTY_SECONDS)
+	public static void mixerCraftingRemainders(CreateGameTestHelper helper) {
+		BlockPos output = new BlockPos(1, 3, 1);
+		BlockPos lever = new BlockPos(5, 4, 1);
+		helper.pullLever(lever);
+
+		ItemStack expectedDough = new ItemStack(AllItems.DOUGH.get(), 3);
+		ItemStack expectedBuckets = new ItemStack(Items.BUCKET, 3);
+		helper.succeedWhen(() -> {
+			helper.assertContainerContains(output, expectedDough);
+			helper.assertContainerContains(output, expectedBuckets);
+			long totalItems = helper.getTotalItems(output);
+			if (totalItems != expectedDough.getCount() + expectedBuckets.getCount())
+				helper.fail("Mixer produced unexpected extra items: " + totalItems);
+		});
 	}
 }

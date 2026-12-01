@@ -74,7 +74,7 @@ public class StandardBogeyRenderer implements BogeyRenderer {
 			for (int side : new int[] { 1, -1 }) {
 				PoseStack wheelTransform = new PoseStack();
 				wheelTransform.translate(0, 12 / 16f, side);
-				wheelTransform.mulPose(Axis.XP.rotationDegrees(wheelAngle));
+				wheelTransform.rotate(Axis.XP.rotationDegrees(wheelAngle));
 				renderPart(poseStack, wheelTransform, buffer, getWheels(), light);
 			}
 		}
@@ -91,7 +91,7 @@ public class StandardBogeyRenderer implements BogeyRenderer {
 			for (int side : new int[] { 1, -1 }) {
 				PoseStack wheelTransform = new PoseStack();
 				wheelTransform.translate(0, 12 / 16f, side);
-				wheelTransform.mulPose(Axis.XP.rotationDegrees(wheelAngle));
+				wheelTransform.rotate(Axis.XP.rotationDegrees(wheelAngle));
 				submitPart(poseStack, wheelTransform, collector, getWheels(), light);
 			}
 		}
@@ -140,14 +140,14 @@ public class StandardBogeyRenderer implements BogeyRenderer {
 
 			PoseStack wheelsTransform = new PoseStack();
 			wheelsTransform.translate(0, 1, 0);
-			wheelsTransform.mulPose(Axis.XP.rotationDegrees(wheelAngle));
+			wheelsTransform.rotate(Axis.XP.rotationDegrees(wheelAngle));
 			renderPart(poseStack, wheelsTransform, buffer, getWheels(), light);
 
 			PoseStack pinTransform = new PoseStack();
 			pinTransform.translate(0, 1, 0);
-			pinTransform.mulPose(Axis.XP.rotationDegrees(wheelAngle));
+			pinTransform.rotate(Axis.XP.rotationDegrees(wheelAngle));
 			pinTransform.translate(0, 1 / 4f, 0);
-			pinTransform.mulPose(Axis.XP.rotationDegrees(-wheelAngle));
+			pinTransform.rotate(Axis.XP.rotationDegrees(-wheelAngle));
 			renderPart(poseStack, pinTransform, buffer, getPin(), light);
 		}
 
@@ -174,14 +174,14 @@ public class StandardBogeyRenderer implements BogeyRenderer {
 
 			PoseStack wheelsTransform = new PoseStack();
 			wheelsTransform.translate(0, 1, 0);
-			wheelsTransform.mulPose(Axis.XP.rotationDegrees(wheelAngle));
+			wheelsTransform.rotate(Axis.XP.rotationDegrees(wheelAngle));
 			submitPart(poseStack, wheelsTransform, collector, getWheels(), light);
 
 			PoseStack pinTransform = new PoseStack();
 			pinTransform.translate(0, 1, 0);
-			pinTransform.mulPose(Axis.XP.rotationDegrees(wheelAngle));
+			pinTransform.rotate(Axis.XP.rotationDegrees(wheelAngle));
 			pinTransform.translate(0, 1 / 4f, 0);
-			pinTransform.mulPose(Axis.XP.rotationDegrees(-wheelAngle));
+			pinTransform.rotate(Axis.XP.rotationDegrees(-wheelAngle));
 			submitPart(poseStack, pinTransform, collector, getPin(), light);
 		}
 
@@ -241,7 +241,7 @@ public class StandardBogeyRenderer implements BogeyRenderer {
 
 	private static void rotateCentered(PoseStack transform, com.mojang.math.Axis axis, float degrees) {
 		transform.translate(.5f, .5f, .5f);
-		transform.mulPose(axis.rotationDegrees(degrees));
+		transform.rotate(axis.rotationDegrees(degrees));
 		transform.translate(-.5f, -.5f, -.5f);
 	}
 

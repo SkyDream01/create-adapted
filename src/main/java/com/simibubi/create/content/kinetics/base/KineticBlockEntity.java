@@ -28,6 +28,7 @@ import com.simibubi.create.foundation.item.TooltipHelper;
 import com.simibubi.create.foundation.networking.KineticBlockEntitySyncRequestPacket;
 import com.simibubi.create.foundation.sound.SoundScapes;
 import com.simibubi.create.foundation.sound.SoundScapes.AmbienceGroup;
+import com.simibubi.create.foundation.utility.DataFixerHelper;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
@@ -270,7 +271,7 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
 		source = null;
 		if (compound.contains("Source"))
-			source = readBlockPos(compound.getCompoundOrEmpty("Source"));
+			source = DataFixerHelper.readBlockPos(compound, "Source");
 
 		if (compound.contains("Network")) {
 			CompoundTag networkTag = compound.getCompoundOrEmpty("Network");
@@ -398,10 +399,6 @@ public class KineticBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		tag.putInt("Y", pos.getY());
 		tag.putInt("Z", pos.getZ());
 		return tag;
-	}
-
-	private static BlockPos readBlockPos(CompoundTag tag) {
-		return new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
 	}
 
 	public void attachKinetics() {

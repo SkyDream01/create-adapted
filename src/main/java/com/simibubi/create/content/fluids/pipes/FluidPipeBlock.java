@@ -9,7 +9,6 @@ import net.minecraft.world.ItemInteractionResult;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.contraption.transformable.TransformableBlock;
@@ -64,7 +63,6 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 
 	private static final VoxelShape OCCLUSION_BOX = Block.box(4, 4, 4, 12, 12, 12);
 
-	public static final MapCodec<FluidPipeBlock> CODEC = simpleCodec(FluidPipeBlock::new);
 
 	public FluidPipeBlock(Properties properties) {
 		super(4, properties);
@@ -390,8 +388,4 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
 		return FluidPipeBlockRotation.transform(state, transform);
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends PipeBlock> codec() {
-		return CODEC;
-	}
 }

@@ -218,7 +218,7 @@ public class PotatoCannonItem extends ProjectileWeaponItem implements CustomArmP
 	@Override
 	@Nullable
 	public boolean shouldUseCrossbowHold(ItemStack stack, LivingEntity player, InteractionHand hand) {
-		return !player.swinging;
+		return !player.isSwinging();
 	}
 
 	public record Ammo(ItemStack stack, PotatoCannonProjectileType type) {

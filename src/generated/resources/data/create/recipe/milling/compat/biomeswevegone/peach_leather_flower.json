@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:peach_leather_flower"
-      ]
-    }
+    "biomeswevegone:peach_leather_flower"
   ],
   "processing_time": 50,
   "results": [

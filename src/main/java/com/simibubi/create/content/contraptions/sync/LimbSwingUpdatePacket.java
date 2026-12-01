@@ -28,9 +28,8 @@ public record LimbSwingUpdatePacket(int entityId, Vec3 position, float limbSwing
 		CompoundTag data = entity.getPersistentData();
 		data.putInt("LastOverrideLimbSwingUpdate", 0);
 		data.putFloat("OverrideLimbSwing", limbSwing);
-		if (entity.getInterpolation() != null)
-			entity.getInterpolation()
-				.setInterpolationLength(2);
+		if (entity.getInterpolation() instanceof net.minecraft.world.entity.LinearInterpolationHandler interpolation)
+			interpolation.setInterpolationLength(2);
 		entity.moveOrInterpolateTo(position, entity.getYRot(), entity.getXRot());
 	}
 

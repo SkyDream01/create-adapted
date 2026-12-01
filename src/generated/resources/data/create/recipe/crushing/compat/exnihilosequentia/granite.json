@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "minecraft:granite"
-      ]
-    }
+    "minecraft:granite"
   ],
   "processing_time": 350,
   "results": [

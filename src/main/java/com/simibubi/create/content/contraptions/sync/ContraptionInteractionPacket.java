@@ -51,6 +51,6 @@ public record ContraptionInteractionPacket(InteractionHand hand, int target, Blo
 		if (sender.distanceToSqr(entityByID) > d)
 			return;
 		if (contraptionEntity.handlePlayerInteraction(sender, localPos, face, hand))
-			sender.swing(hand, true);
+			sender.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
 	}
 }

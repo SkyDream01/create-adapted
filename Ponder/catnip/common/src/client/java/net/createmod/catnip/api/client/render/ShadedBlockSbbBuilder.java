@@ -1,6 +1,6 @@
 package net.createmod.catnip.api.client.render;
 
-import com.mojang.blaze3d.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -65,7 +65,7 @@ public class ShadedBlockSbbBuilder implements VertexConsumer {
 	}
 
 	protected void prepareForGeometry(BakedQuad quad) {
-		prepareForGeometry(quad.materialInfo().shade());
+		prepareForGeometry(true);
 	}
 
 	@Override
@@ -107,6 +107,11 @@ public class ShadedBlockSbbBuilder implements VertexConsumer {
 
 	@Override
 	public VertexConsumer setUv2(int u, int v) {
+		throw new UnsupportedOperationException("ShadedBlockSbbBuilder only supports putBulkData!");
+	}
+
+	@Override
+	public VertexConsumer setUv3(float u, float v) {
 		throw new UnsupportedOperationException("ShadedBlockSbbBuilder only supports putBulkData!");
 	}
 

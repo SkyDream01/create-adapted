@@ -161,7 +161,7 @@ public class FilteringRenderer {
 		ms.pushPose();
 		ms.translate(pos.getX() - camera.x + offset.x, pos.getY() - camera.y + offset.y + 1 / 32f + 1 / 512f,
 			pos.getZ() - camera.z + offset.z);
-		ms.mulPose(Axis.XP.rotationDegrees(270));
+		ms.rotate(Axis.XP.rotationDegrees(270));
 		collector.submitCustomGeometry(ms, RenderTypes.debugQuads(), (pose, consumer) -> {
 			if (hasFilter)
 				renderFilterCorners(pose, consumer);
@@ -258,13 +258,13 @@ public class FilteringRenderer {
 		float xRot = net.minecraft.util.Mth.RAD_TO_DEG * com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.getXRot(state);
 		float yRot = net.minecraft.util.Mth.RAD_TO_DEG * com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock.getYRot(state);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(yRot));
-		ms.mulPose(Axis.XP.rotationDegrees(xRot + 90));
-		ms.mulPose(Axis.YP.rotationDegrees(180));
+		ms.rotate(Axis.YP.rotationDegrees(yRot));
+		ms.rotate(Axis.XP.rotationDegrees(xRot + 90));
+		ms.rotate(Axis.YP.rotationDegrees(180));
 		ms.translate(-.5, -.5, -.5);
 		ms.translate(behaviour.slot.xOffset * .5, 0, behaviour.slot.yOffset * .5);
 		ms.translate(.25f, 2.05f / 16f + 1 / 512f, .25f);
-		ms.mulPose(Axis.XP.rotationDegrees(-90));
+		ms.rotate(Axis.XP.rotationDegrees(-90));
 		ms.scale(.5f, .5f, .5f);
 	}
 
@@ -768,7 +768,7 @@ public class FilteringRenderer {
 		ms.scale(.5f, .5f, .5f);
 		renderThresholdFilterItemPass(filter, ms, collector, light);
 		ms.pushPose();
-		ms.mulPose(Axis.YP.rotationDegrees(180));
+		ms.rotate(Axis.YP.rotationDegrees(180));
 		ms.translate(0, 0, 1 / 128f);
 		renderThresholdFilterItemPass(filter, ms, collector, light);
 		ms.popPose();
@@ -795,17 +795,17 @@ public class FilteringRenderer {
 			case EAST -> 270;
 			default -> 0;
 		};
-		ms.mulPose(Axis.ZP.rotationDegrees(angle));
+		ms.rotate(Axis.ZP.rotationDegrees(angle));
 	}
 
 	private static void rotateToFace(PoseStack ms, Direction face) {
 		switch (face) {
 			case SOUTH -> { }
-			case NORTH -> ms.mulPose(Axis.YP.rotationDegrees(180));
-			case EAST -> ms.mulPose(Axis.YP.rotationDegrees(90));
-			case WEST -> ms.mulPose(Axis.YP.rotationDegrees(270));
-			case UP -> ms.mulPose(Axis.XP.rotationDegrees(270));
-			case DOWN -> ms.mulPose(Axis.XP.rotationDegrees(90));
+			case NORTH -> ms.rotate(Axis.YP.rotationDegrees(180));
+			case EAST -> ms.rotate(Axis.YP.rotationDegrees(90));
+			case WEST -> ms.rotate(Axis.YP.rotationDegrees(270));
+			case UP -> ms.rotate(Axis.XP.rotationDegrees(270));
+			case DOWN -> ms.rotate(Axis.XP.rotationDegrees(90));
 		}
 	}
 }

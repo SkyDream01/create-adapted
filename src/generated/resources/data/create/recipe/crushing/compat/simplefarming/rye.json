@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "simplefarming:rye"
-      ]
-    }
+    "simplefarming:rye"
   ],
   "processing_time": 150,
   "results": [

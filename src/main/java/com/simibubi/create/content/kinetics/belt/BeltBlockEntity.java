@@ -26,6 +26,7 @@ import com.simibubi.create.content.kinetics.belt.transport.BeltTunnelInteraction
 import com.simibubi.create.content.kinetics.belt.transport.ItemHandlerBeltSegment;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.logistics.tunnel.BrassTunnelBlockEntity;
+import com.simibubi.create.foundation.utility.DataFixerHelper;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.inventory.VersionedInventoryTrackerBehaviour;
 
@@ -52,10 +53,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.simibubi.create.foundation.item.IItemHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
@@ -237,7 +237,7 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 
 		if (!wasMoved) {
 			if (!isController())
-				controller = readBlockPos(compound.getCompoundOrEmpty("Controller"));
+				controller = DataFixerHelper.readBlockPos(compound, "Controller");
 			trackerUpdateTag = compound;
 			index = compound.getIntOr("Index", 0);
 			beltLength = compound.getIntOr("Length", 0);
@@ -268,10 +268,6 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 		tag.putInt("Y", pos.getY());
 		tag.putInt("Z", pos.getZ());
 		return tag;
-	}
-
-	private static BlockPos readBlockPos(CompoundTag tag) {
-		return new BlockPos(tag.getIntOr("X", 0), tag.getIntOr("Y", 0), tag.getIntOr("Z", 0));
 	}
 
 	private static <E extends Enum<E>> E readEnum(CompoundTag tag, String key, Class<E> enumClass, E fallback) {
@@ -575,8 +571,6 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 	}
 
 	private class BeltSegmentResourceHandler implements ResourceHandler<ItemResource> {
-		private final SlotJournal journal = new SlotJournal();
-
 		@Override
 		public int size() {
 			return 1;
@@ -609,63 +603,23 @@ public class BeltBlockEntity extends KineticBlockEntity implements Clearable {
 
 		@Override
 		public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
-			if (itemHandler == null || resource.isEmpty() || amount <= 0)
+			if (!(itemHandler instanceof ItemHandlerBeltSegment segment) || resource.isEmpty() || amount <= 0)
 				return 0;
 
-			ItemStack stack = resource.toStack(amount);
-			ItemStack remainder = itemHandler.insertItem(index, stack, true);
-			int inserted = amount - remainder.getCount();
-			if (inserted <= 0)
-				return 0;
-
-			journal.updateSnapshots(transaction);
-			itemHandler.insertItem(index, resource.toStack(inserted), false);
-			return inserted;
+			ItemStack remainder = segment.insertItem(index, resource.toStack(amount), false, transaction);
+			return amount - remainder.getCount();
 		}
 
 		@Override
 		public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
-			if (itemHandler == null || resource.isEmpty() || amount <= 0)
+			if (!(itemHandler instanceof ItemHandlerBeltSegment segment) || resource.isEmpty() || amount <= 0)
 				return 0;
 
 			ItemStack current = itemHandler.getStackInSlot(index);
 			if (!resource.matches(current))
 				return 0;
 
-			ItemStack extracted = itemHandler.extractItem(index, amount, true);
-			if (extracted.isEmpty())
-				return 0;
-
-			journal.updateSnapshots(transaction);
-			itemHandler.extractItem(index, extracted.getCount(), false);
-			return extracted.getCount();
-		}
-
-		private class SlotJournal extends SnapshotJournal<TransportedItemStack> {
-			@Override
-			protected TransportedItemStack createSnapshot() {
-				BeltInventory beltInventory = getInventory();
-				if (beltInventory == null)
-					return null;
-				TransportedItemStack stack = beltInventory.getStackAtOffset(index);
-				return stack == null ? null : stack.copy();
-			}
-
-			@Override
-			protected void revertToSnapshot(TransportedItemStack snapshot) {
-				BeltInventory beltInventory = getInventory();
-				if (beltInventory == null)
-					return;
-				TransportedItemStack current = beltInventory.getStackAtOffset(index);
-				if (current != null)
-					beltInventory.getTransportedItems()
-						.remove(current);
-				if (snapshot != null)
-					beltInventory.getTransportedItems()
-						.add(snapshot.copy());
-				setChanged();
-				sendData();
-			}
+			return segment.extractItem(index, amount, false, transaction).getCount();
 		}
 	}
 

@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:pink_snowbelle"
-      ]
-    }
+    "regions_unexplored:pink_snowbelle"
   ],
   "processing_time": 50,
   "results": [

@@ -33,14 +33,14 @@ public class GuiBlockModelBatchRenderer extends PictureInPictureRenderer<GuiBloc
 		if (state.rotateAroundBlockCenter()) {
 			poseStack.scale(1, -1, 1);
 			poseStack.translate(.5, .5, .5);
-			poseStack.mulPose(Axis.ZP.rotationDegrees(state.globalZRot()));
-			poseStack.mulPose(Axis.XP.rotationDegrees(state.globalXRot()));
-			poseStack.mulPose(Axis.YP.rotationDegrees(state.globalYRot()));
+			poseStack.rotate(Axis.ZP.rotationDegrees(state.globalZRot()));
+			poseStack.rotate(Axis.XP.rotationDegrees(state.globalXRot()));
+			poseStack.rotate(Axis.YP.rotationDegrees(state.globalYRot()));
 			poseStack.translate(-.5, -.5, -.5);
 		} else {
-			poseStack.mulPose(Axis.XP.rotationDegrees(state.globalXRot()));
-			poseStack.mulPose(Axis.YP.rotationDegrees(state.globalYRot()));
-			poseStack.mulPose(Axis.ZP.rotationDegrees(state.globalZRot()));
+			poseStack.rotate(Axis.XP.rotationDegrees(state.globalXRot()));
+			poseStack.rotate(Axis.YP.rotationDegrees(state.globalYRot()));
+			poseStack.rotate(Axis.ZP.rotationDegrees(state.globalZRot()));
 		}
 		for (GuiBlockModelBatchRenderState.Entry entry : state.entries()) {
 			poseStack.pushPose();

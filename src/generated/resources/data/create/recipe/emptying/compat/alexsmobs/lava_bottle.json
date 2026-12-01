@@ -7,12 +7,7 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "alexsmobs:lava_bottle"
-      ]
-    }
+    "alexsmobs:lava_bottle"
   ],
   "results": [
     {

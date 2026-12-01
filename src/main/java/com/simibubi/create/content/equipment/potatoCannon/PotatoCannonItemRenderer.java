@@ -1,6 +1,5 @@
 package com.simibubi.create.content.equipment.potatoCannon;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 import org.joml.Matrix4f;
@@ -25,7 +24,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState.FoilType;
 import net.minecraft.client.renderer.item.ItemStackRenderState.LayerRenderState;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
@@ -175,8 +174,8 @@ public class PotatoCannonItemRenderer implements ItemModel {
 		}
 
 		@Override
-		public List<BakedQuad> prepareQuadList() {
-			return delegate.prepareQuadList();
+		public void setQuads(ItemQuads quads) {
+			delegate.setQuads(quads);
 		}
 
 		@Override

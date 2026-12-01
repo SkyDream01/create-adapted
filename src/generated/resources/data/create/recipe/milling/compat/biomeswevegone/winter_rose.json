@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "biomeswevegone:winter_rose"
-      ]
-    }
+    "biomeswevegone:winter_rose"
   ],
   "processing_time": 50,
   "results": [

@@ -113,13 +113,18 @@ public class CreateAdvancement {
 		if (createBuilder.func != null)
 			createBuilder.icon(createBuilder.func.apply(registries));
 
-		mcBuilder.display(createBuilder.icon.getItem(), Component.translatable(titleKey()),
-			Component.translatable(descriptionKey()).withStyle(s -> s.withColor(0xDBA213)),
-			id.equals("root") ? BACKGROUND : null, createBuilder.type.advancementType, createBuilder.type.toast,
-			createBuilder.type.announce, createBuilder.type.hide);
+		Component title = Component.translatable(titleKey());
+		Component description = Component.translatable(descriptionKey()).withStyle(style -> style.withColor(0xDBA213));
+		if (id.equals("root")) {
+			mcBuilder.rootDisplay(createBuilder.icon.getItem(), title, description, BACKGROUND,
+				createBuilder.type.advancementType, createBuilder.type.toast, createBuilder.type.announce, createBuilder.type.hide);
+		} else {
+			mcBuilder.display(createBuilder.icon.getItem(), title, description,
+				createBuilder.type.advancementType, createBuilder.type.toast, createBuilder.type.announce, createBuilder.type.hide);
+		}
 
-		datagenResult = mcBuilder.save(t, Create.asResource(id)
-			.toString());
+		datagenResult = mcBuilder.build(Create.asResource(id));
+		t.accept(datagenResult);
 	}
 
 	void provideLang(BiConsumer<String, String> consumer) {
@@ -203,7 +208,7 @@ public class CreateAdvancement {
 		}
 
 		Builder whenBlockPlaced(Block block) {
-			return externalTrigger(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(block));
+			return externalTrigger(ItemUsedOnLocationTrigger.TriggerInstance.placedBlock(net.minecraft.core.registries.BuiltInRegistries.BLOCK, block));
 		}
 
 		Builder whenIconCollected() {

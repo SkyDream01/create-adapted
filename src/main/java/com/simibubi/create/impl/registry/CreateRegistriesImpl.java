@@ -5,16 +5,13 @@ import com.simibubi.create.api.registry.CreateRegistries;
 
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 @EventBusSubscriber
 public class CreateRegistriesImpl {
 	@SubscribeEvent
-	public static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {
-		event.dataPackRegistry(
-			CreateRegistries.POTATO_PROJECTILE_TYPE,
-			PotatoCannonProjectileType.CODEC,
-			PotatoCannonProjectileType.CODEC
-		);
+	public static void registerDatapackRegistries(NewDatapackRegistryEvent event) {
+		event.<PotatoCannonProjectileType>worldRegistry(builder -> builder.key(CreateRegistries.POTATO_PROJECTILE_TYPE)
+			.codec(PotatoCannonProjectileType.CODEC).networkCodec(PotatoCannonProjectileType.CODEC));
 	}
 }

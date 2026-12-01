@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "aether:aether_dirt"
-      ]
-    }
+    "aether:aether_dirt"
   ],
   "results": [
     {

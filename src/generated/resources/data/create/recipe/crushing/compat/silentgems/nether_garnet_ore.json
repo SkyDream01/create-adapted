@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "silentgems:nether_garnet_ore"
-      ]
-    }
+    "silentgems:nether_garnet_ore"
   ],
   "processing_time": 350,
   "results": [

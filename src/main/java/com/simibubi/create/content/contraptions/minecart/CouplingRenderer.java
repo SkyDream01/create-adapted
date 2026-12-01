@@ -79,8 +79,8 @@ public class CouplingRenderer {
 			return;
 		ms.pushPose();
 		ms.translate(firstEndpoint.x - camera.x, firstEndpoint.y - camera.y, firstEndpoint.z - camera.z);
-		ms.mulPose(Axis.YP.rotationDegrees(connectorYaw));
-		ms.mulPose(Axis.ZP.rotationDegrees(connectorPitch));
+		ms.rotate(Axis.YP.rotationDegrees(connectorYaw));
+		ms.rotate(Axis.ZP.rotationDegrees(connectorPitch));
 		ms.scale((float) difference.length(), 1, 1);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(connector),
 			BlockModelRenderState.EMPTY_TINTS, connectorLight, 0, 0);
@@ -96,14 +96,14 @@ public class CouplingRenderer {
 
 		ms.pushPose();
 		ms.translate(endpoint.origin.x - camera.x, endpoint.origin.y - camera.y, endpoint.origin.z - camera.z);
-		ms.mulPose(Axis.YP.rotationDegrees(endpoint.yaw));
-		ms.mulPose(Axis.ZP.rotationDegrees(endpoint.pitch));
-		ms.mulPose(Axis.XP.rotationDegrees(endpoint.roll));
+		ms.rotate(Axis.YP.rotationDegrees(endpoint.yaw));
+		ms.rotate(Axis.ZP.rotationDegrees(endpoint.pitch));
+		ms.rotate(Axis.XP.rotationDegrees(endpoint.roll));
 		ms.translate(endpoint.offset, 0, 0);
-		ms.mulPose(Axis.YP.rotationDegrees(endpoint.flip ? 180 : 0));
+		ms.rotate(Axis.YP.rotationDegrees(endpoint.flip ? 180 : 0));
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(attachment),
 			BlockModelRenderState.EMPTY_TINTS, light, 0, 0);
-		ms.mulPose(Axis.YP.rotationDegrees(connectorYaw - endpoint.yaw));
+		ms.rotate(Axis.YP.rotationDegrees(connectorYaw - endpoint.yaw));
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(ring),
 			BlockModelRenderState.EMPTY_TINTS, light, 0, 0);
 		ms.popPose();

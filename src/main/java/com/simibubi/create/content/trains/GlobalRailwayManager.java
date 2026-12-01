@@ -212,10 +212,10 @@ public class GlobalRailwayManager {
 		if (GlobalTrainDisplayData.updateTick)
 			GlobalTrainDisplayData.refresh();
 
-//		if (AllKeys.isKeyDown(GLFW.GLFW_KEY_H) && AllKeys.altDown())
+//		if (AllKeys.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_H) && AllKeys.altDown())
 //			for (TrackGraph trackGraph : trackNetworks.values())
 //				TrackGraphVisualizer.debugViewSignalData(trackGraph);
-//		if (AllKeys.isKeyDown(GLFW.GLFW_KEY_J) && AllKeys.altDown())
+//		if (AllKeys.isKeyDown(com.mojang.blaze3d.platform.InputConstants.KEY_J) && AllKeys.altDown())
 //			for (TrackGraph trackGraph : trackNetworks.values())
 //				TrackGraphVisualizer.debugViewNodes(trackGraph);
 	}

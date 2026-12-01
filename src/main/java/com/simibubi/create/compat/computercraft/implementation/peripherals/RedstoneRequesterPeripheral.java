@@ -1,5 +1,6 @@
 package com.simibubi.create.compat.computercraft.implementation.peripherals;
 
+import com.simibubi.create.compat.computercraft.implementation.ComputerUtil;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -64,7 +65,7 @@ public class RedstoneRequesterPeripheral extends SyncedPeripheral<RedstoneReques
 		for (int i = 0; i < stacks.size(); i++) {
 			ItemStack stack = stacks.get(i).stack;
 			Map<String, Object> details = new HashMap<>(
-				VanillaDetailRegistries.ITEM_STACK.getDetails(stack));
+				VanillaDetailRegistries.ITEM_STACK.getDetails(ComputerUtil.registries(), stack));
 			if (!details.get("name").equals("minecraft:air")) {
 				details.put("count", stacks.get(i).count);
 				result.put(i + 1, details); // +1 because lua
@@ -123,8 +124,8 @@ public class RedstoneRequesterPeripheral extends SyncedPeripheral<RedstoneReques
 			} else {
 				Object arg = arguments.get(i);
 				if (arg instanceof String itemName) {
-					Identifier Identifier = Identifier.tryParse(itemName);
-					ItemLike item = BuiltInRegistries.ITEM.get(Identifier);
+					Identifier id = Identifier.tryParse(itemName);
+					ItemLike item = BuiltInRegistries.ITEM.getValue(id);
 					list.add(new BigItemStack(new ItemStack(item), 1));
 				} else if (arg instanceof Map<?, ?> itemData) {
 					String itemName = "minecraft:air";
@@ -137,9 +138,11 @@ public class RedstoneRequesterPeripheral extends SyncedPeripheral<RedstoneReques
 						count = (countObj instanceof Number) ? ((Number) countObj).intValue() : 1;
 						if (count > 256)
 							throw new LuaException("Count for item " + itemName + " exceeds 256");
+						if (count < 1)
+							throw new LuaException("Count for item " + itemName + " must be positive");
 					}
-					Identifier Identifier = Identifier.tryParse(itemName);
-					ItemLike item = BuiltInRegistries.ITEM.get(Identifier);
+					Identifier id = Identifier.tryParse(itemName);
+					ItemLike item = BuiltInRegistries.ITEM.getValue(id);
 					list.add(new BigItemStack(new ItemStack(item), count));
 				}
 			}

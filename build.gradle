@@ -14,7 +14,7 @@ plugins {
     id("maven-publish")
     id("net.kyori.blossom") version "2.2.0" // https://github.com/KyoriPowered/blossom
     id("dev.ithundxr.silk") version "1.0.1" // https://github.com/ithundxr/silk
-    id("net.neoforged.moddev") version "2.0.141" // https://projects.neoforged.net/neoforged/ModDevGradle
+    id("net.neoforged.moddev") version "2.0.148" // https://projects.neoforged.net/neoforged/ModDevGradle
     id("me.modmuss50.mod-publish-plugin") version "1.1.0" // https://github.com/modmuss50/mod-publish-plugin
 }
 
@@ -26,6 +26,12 @@ group = "com.simibubi.create"
 version = mod_version + (dev && buildNumber != null ? "-${buildNumber}" : "")
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+def packagedGameTest = sourceSets.create("packagedGameTest")
+def gameTestDirectory = layout.buildDirectory.dir("gameTestServer")
+def stageGameTestMod = tasks.register("stageGameTestMod", Sync) {
+    from(tasks.named("jar"))
+    into(gameTestDirectory.map { it.dir("mods") })
+}
 
 println("Java: ${System.getProperty("java.version")}, JVM: ${System.getProperty("java.vm.version")} (${System.getProperty("java.vendor")}), Arch: ${System.getProperty("os.arch")}")
 
@@ -37,7 +43,11 @@ idea {
 }
 
 neoForge {
-    version = neo_version
+    enable {
+        version = neo_version
+        // Use NeoForge's patched binaries for the Java 25 development classpath.
+        disableRecompilation = true
+    }
 
     accessTransformers {
         publish(file("src/main/resources/META-INF/accesstransformer.cfg"))
@@ -49,6 +59,8 @@ neoForge {
             mappingsVersion = parchment_version
         }
     }
+
+    addModdingDependenciesTo(packagedGameTest)
 
     mods {
         "${mod_id}" {
@@ -103,6 +115,11 @@ neoForge {
 
         gameTestServer {
             type = "gameTestServer"
+            sourceSet.set(packagedGameTest)
+            loadedMods.set([])
+            gameDirectory.set(gameTestDirectory)
+            taskBefore(stageGameTestMod)
+            programArguments.addAll("--tests", "${mod_id}:*", "--report", "create-gametest-report.xml")
         }
     }
 }
@@ -144,7 +161,7 @@ dependencies {
     jarJar(api("com.tterrag.registrate:Registrate:$registrate_version"))
 
     if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
-        compileOnlyApi(files(layout.buildDirectory.file("flywheel-runtime/flywheel-neoforge-26.2-${flywheel_version}.jar")))
+        compileOnlyApi(files(layout.buildDirectory.file("flywheel-runtime/flywheel-neoforge-${minecraft_version}-${flywheel_version}.jar")))
     } else {
         compileOnlyApi("dev.engine-room.flywheel:flywheel-neoforge-api-$minecraft_dependency_version:$flywheel_version")
         jarJar(runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-$minecraft_dependency_version:$flywheel_version") {
@@ -201,9 +218,6 @@ dependencies {
 
 sourceSets.main {
     java {
-        // Temporary 26.2 port step: CC:Tweaked implementation API changed; keep the public hooks
-        // compiling while core Create is ported first.
-        exclude("com/simibubi/create/compat/computercraft/implementation/**")
         // Temporary 26.2 port step: JEI 30 changed category/rendering APIs. Keep only tiny core-facing
         // stubs until the optional JEI plugin is ported.
         exclude("com/simibubi/create/compat/jei/category/*.java")
@@ -215,7 +229,6 @@ sourceSets.main {
         exclude("com/simibubi/create/compat/jei/ScreenResourceWrapper.java")
         // Create screen spacing and Stock Keeper JEI GUI handlers have been ported to JEI 30.
         exclude("com/simibubi/create/compat/trainmap/FTBChunksTrainMap.java")
-        exclude("com/simibubi/create/infrastructure/gametest/**")
 		// The 26.2 server-data bridge restores registry entries, registry tags and
 		// data maps. Client/wiki/lang providers remain isolated for later ports.
         exclude("com/simibubi/create/infrastructure/command/CameraAngleCommand.java")
@@ -302,16 +315,16 @@ tasks.named("processFlywheelProbeResources", ProcessResources).configure {
                 flywheel_name: "Flywheel",
                 flywheel_version: flywheel_version,
                 flywheel_description: "An overhauled entity and block entity rendering API.",
-                minecraft_maven_version_range: "[26.2,26.3)",
-                neoforge_version_range: "[26.2.0.0,)"
+                minecraft_maven_version_range: "[${minecraft_version},26.4)",
+                neoforge_version_range: neo_version_range
         )
     }
 }
 
 tasks.register("flywheelRuntimeJar", Jar) {
     group = "build"
-    description = "Builds the isolated Flywheel 26.2 runtime port for Prism testing."
-    archiveBaseName = "flywheel-neoforge-26.2"
+    description = "Builds the adapted Flywheel runtime."
+    archiveBaseName = "flywheel-neoforge-${minecraft_version}"
     archiveVersion = flywheel_version
     destinationDirectory = layout.buildDirectory.dir("flywheel-runtime")
     from(sourceSets.flywheelProbe.output)
@@ -339,12 +352,12 @@ tasks.register("prepareEmbeddedFlywheel") {
         def metadataFile = new File(jarJarDir, "metadata.json")
         def metadata = new groovy.json.JsonSlurper().parse(metadataFile)
         metadata.jars.removeAll {
-            it.identifier?.group == "dev.engine-room.flywheel" && it.identifier?.artifact == "flywheel-neoforge-26.2"
+            it.identifier?.group == "dev.engine-room.flywheel" && it.identifier?.artifact == "flywheel-neoforge-${minecraft_version}"
         }
         metadata.jars.add([
                 identifier: [
                         group   : "dev.engine-room.flywheel",
-                        artifact: "flywheel-neoforge-26.2"
+                        artifact: "flywheel-neoforge-${minecraft_version}"
                 ],
                 version   : [
                         range          : flywheel_version_range,
@@ -364,12 +377,12 @@ tasks.register("prepareEmbeddedFlywheel") {
 		def catnipVersion = catnipJar.name
 			.substring("catnip-neoforge-".length(), catnipJar.name.length() - ".jar".length())
 		metadata.jars.removeAll {
-			it.identifier?.group == "net.createmod.catnip" && it.identifier?.artifact == "catnip-neoforge-26.2"
+			it.identifier?.group == "net.createmod.catnip" && it.identifier?.artifact == "catnip-neoforge-${minecraft_version}"
 		}
 		metadata.jars.add([
 				identifier: [
 						group   : "net.createmod.catnip",
-						artifact: "catnip-neoforge-26.2"
+						artifact: "catnip-neoforge-${minecraft_version}"
 				],
 				version   : [
 						range          : "[${catnipVersion}]".toString(),
@@ -383,108 +396,18 @@ tasks.register("prepareEmbeddedFlywheel") {
 }
 
 if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
+    neoForge.mods.register("flywheel") {
+        sourceSet(sourceSets.flywheelProbe)
+    }
     tasks.named("compileJava").configure {
         dependsOn(tasks.named("flywheelRuntimeJar"))
     }
 }
 
-var generateItemModelDefinitions = tasks.register("generateItemModelDefinitions") {
-    def outputDir = layout.buildDirectory.dir("generated/createItemModelDefinitions")
-    def itemModels = files(
-            fileTree("src/main/resources/assets/create/models/item") {
-                include("*.json")
-            },
-            fileTree("src/generated/resources/assets/create/models/item") {
-                include("*.json")
-            })
-
-    inputs.files(itemModels)
-    outputs.dir(outputDir)
-
-    doLast {
-        def targetDir = outputDir.get().asFile.toPath().resolve("assets/create/items").toFile()
-        def generatedModelDir = outputDir.get().asFile.toPath().resolve("assets/create/models/item").toFile()
-        delete(targetDir)
-        delete(generatedModelDir)
-        targetDir.mkdirs()
-        generatedModelDir.mkdirs()
-
-        def flatItemTextures = [
-                schematic          : "create:item/schematic",
-                empty_schematic    : "create:item/empty_schematic",
-                schematic_and_quill: "create:item/schematic_and_quill"
-        ]
-
-        itemModels.files.findAll { it.name.endsWith(".json") }.each { modelFile ->
-            def itemName = modelFile.name.substring(0, modelFile.name.length() - ".json".length())
-            def modelLocation = flatItemTextures.containsKey(itemName)
-                    ? "create:item/${itemName}_flat".toString()
-                    : "create:item/${itemName}".toString()
-            def modelDefinition = [
-                    model: [
-                            type : "minecraft:model",
-                            model: modelLocation
-                    ]
-            ]
-
-            def sourceModel = new groovy.json.JsonSlurper().parse(modelFile)
-            def trimMaterials = [
-                    "0.1": "minecraft:quartz",
-                    "0.2": "minecraft:iron",
-                    "0.3": "minecraft:netherite",
-                    "0.4": "minecraft:redstone",
-                    "0.5": "minecraft:copper",
-                    "0.6": "minecraft:gold",
-                    "0.7": "minecraft:emerald",
-                    "0.8": "minecraft:diamond",
-                    "0.9": "minecraft:lapis",
-                    "1.0": "minecraft:amethyst"
-            ]
-            def trimOverrides = sourceModel.overrides?.findAll {
-                it.predicate?.get("minecraft:trim_type") != null
-            }
-            if (trimOverrides) {
-                def cases = trimOverrides.collect {
-                    def predicate = it.predicate.get("minecraft:trim_type").toString()
-                    [
-                            when: trimMaterials[predicate],
-                            model: [type: "minecraft:model", model: it.model]
-                    ]
-                }.findAll { it.when != null }
-                def resinModel = "create:item/${itemName}_resin_trim".toString()
-                cases.add([when: "minecraft:resin", model: [type: "minecraft:model", model: resinModel]])
-                modelDefinition = [
-                        model: [
-                                type: "minecraft:select",
-                                property: "minecraft:trim_material",
-                                cases: cases,
-                                fallback: [type: "minecraft:model", model: modelLocation]
-                        ]
-                ]
-            }
-            new File(targetDir, modelFile.name).text =
-                    groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(modelDefinition)) + "\n"
-
-            if (flatItemTextures.containsKey(itemName)) {
-                def flatModel = [
-                        parent  : "minecraft:item/generated",
-                        textures: [
-                                layer0: flatItemTextures[itemName]
-                        ]
-                ]
-                new File(generatedModelDir, "${itemName}_flat.json").text =
-                        groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(flatModel)) + "\n"
-            }
-        }
-    }
-}
-
-sourceSets.main.resources.srcDir(generateItemModelDefinitions)
-
 jar {
 	// This is the isolated public-distribution project. Upstream Create client
 	// assets are supplied by the player at runtime. Keep only the small JSON
-	// compatibility layer authored/generated for Minecraft 26.2.
+	// compatibility layer authored/generated for this Minecraft version.
 	eachFile { details ->
 		def path = details.path.replace('\\', '/')
 		if (!path.startsWith("assets/"))
@@ -492,13 +415,11 @@ jar {
 
 		def isItemDefinition = path.startsWith("assets/create/items/") && path.endsWith(".json")
 		def isEquipmentDefinition = path.startsWith("assets/create/equipment/") && path.endsWith(".json")
-		def isGeneratedFlatModel = path == "assets/create/models/item/schematic_flat.json"
-			|| path == "assets/create/models/item/empty_schematic_flat.json"
-			|| path == "assets/create/models/item/schematic_and_quill_flat.json"
 		def isAtlasCompatibility = path == "assets/minecraft/atlases/blocks.json"
 			|| path == "assets/minecraft/atlases/particles.json"
 			|| path == "assets/minecraft/atlases/armor_trims.json"
-		if (!isItemDefinition && !isEquipmentDefinition && !isGeneratedFlatModel && !isAtlasCompatibility)
+		def isTrainHatOffset = path == "assets/minecraft/train_hat_info/cod.json"
+		if (!isItemDefinition && !isEquipmentDefinition && !isAtlasCompatibility && !isTrainHatOffset)
 			details.exclude()
 	}
     exclude("net/minecraft/**")
@@ -558,27 +479,39 @@ tasks.register("isolateFlywheelRelease", JavaExec) {
     }
 }
 
-def remapResourceLocationClassReferences = { File jarFile, boolean includeResourceLocations = true ->
+def remapResourceLocationClassReferences = { File jarFile, boolean relocateModelGenerators = false ->
     if (!jarFile.exists())
         return
 
     File tmpJar = new File(jarFile.parentFile, jarFile.name + ".rl-remap.tmp")
     boolean remapped = false
     def mappings = [
-            "net/minecraft/data/tags/TagsProvider\$TagAppender": "net/minecraft/data/tags/TagAppender"
+            "net/minecraft/data/tags/TagsProvider\$TagAppender": "net/minecraft/data/tags/TagAppender",
+            "net/minecraft/resources/ResourceLocation": "net/minecraft/resources/Identifier",
+            "net/minecraft/world/ItemInteractionResult": "com/simibubi/create/foundation/utility/LegacyItemInteractionResult"
     ]
-    if (includeResourceLocations) {
-        mappings.put("net/minecraft/resources/ResourceLocation", "net/minecraft/resources/Identifier")
-        mappings.put("net/minecraft/world/ItemInteractionResult",
-                "com/simibubi/create/foundation/utility/LegacyItemInteractionResult")
+    String legacyModelPackage = "net/neoforged/neoforge/client/model/generators/"
+    String privateModelPackage = "com/simibubi/create/foundation/data/legacy/model/"
+    def remapper = new org.objectweb.asm.commons.SimpleRemapper(mappings) {
+        @Override
+        String map(String internalName) {
+            if (relocateModelGenerators && internalName.startsWith(legacyModelPackage) && !internalName.contains('.'))
+                return privateModelPackage + internalName.substring(legacyModelPackage.length())
+            return super.map(internalName)
+        }
     }
-    def remapper = new org.objectweb.asm.commons.SimpleRemapper(mappings)
 
     new java.util.zip.ZipInputStream(new FileInputStream(jarFile)).withCloseable { input ->
         new java.util.zip.ZipOutputStream(new FileOutputStream(tmpJar)).withCloseable { output ->
             java.util.zip.ZipEntry entry
             while ((entry = input.nextEntry) != null) {
-                output.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+                String path = entry.name
+                if (relocateModelGenerators && path.startsWith(legacyModelPackage)) {
+                    if (entry.isDirectory())
+                        continue
+                    path = privateModelPackage + path.substring(legacyModelPackage.length())
+                }
+                output.putNextEntry(new java.util.zip.ZipEntry(path))
                 def entryBytes = new ByteArrayOutputStream()
                 byte[] buffer = new byte[8192]
                 int read
@@ -588,11 +521,24 @@ def remapResourceLocationClassReferences = { File jarFile, boolean includeResour
 
                 if (entry.name.endsWith(".class")
                         && !entry.name.startsWith("net/minecraft/")
-                        && !entry.name.startsWith("net/neoforged/neoforge/client/model/generators/")
+                        && (relocateModelGenerators || !entry.name.startsWith(legacyModelPackage))
                         && !entry.name.startsWith("com/mojang/")) {
                     def reader = new org.objectweb.asm.ClassReader(bytes)
                     def writer = new org.objectweb.asm.ClassWriter(reader, 0)
-                    def visitor = new org.objectweb.asm.commons.ClassRemapper(writer, remapper)
+                    def visitor = new org.objectweb.asm.commons.ClassRemapper(writer, remapper) {
+                        @Override
+                        org.objectweb.asm.MethodVisitor visitMethod(int access, String name, String descriptor,
+                                                                   String signature, String[] exceptions) {
+                            // The compatibility stubs expose both Identifier and ResourceLocation overloads.
+                            // The original overload is redundant once both types map to Identifier.
+                            if (relocateModelGenerators && descriptor.contains("Lnet/minecraft/resources/ResourceLocation;")) {
+                                if ((reader.className == legacyModelPackage + "ModelBuilder" && name == "texture")
+                                        || (reader.className == legacyModelPackage + "BlockModelProvider" && name == "withExistingParent"))
+                                    return null
+                            }
+                            return super.visitMethod(access, name, descriptor, signature, exceptions)
+                        }
+                    }
                     reader.accept(visitor, 0)
                     bytes = writer.toByteArray()
                     remapped = true
@@ -1190,7 +1136,7 @@ def patchNeoForgeRegisterHelper = { File neoForgeJar ->
     }
 }
 
-tasks.matching { it.name in ["runServer", "runClient", "runData", "runGameTestServer"] }.configureEach {
+tasks.matching { it.name in ["runServer", "runClient", "runData"] }.configureEach {
     doFirst {
         fileTree(layout.buildDirectory.dir("generated/jarJar")).matching {
             include("**/Registrate-*.jar")
@@ -1239,7 +1185,6 @@ tasks.matching { it.name in ["runServer", "runClient", "runData", "runGameTestSe
                     include(name: "net/neoforged/neoforge/client/model/generators/VariantBlockStateBuilder.class")
 					include(name: "net/neoforged/neoforge/common/data/ExistingFileHelper.class")
                     include(name: "net/neoforged/neoforge/common/util/INBTSerializable*.class")
-                    include(name: "net/neoforged/neoforge/registries/DeferredHolder.class")
                 }
             }
         }
@@ -1291,7 +1236,7 @@ tasks.matching { it.name in ["runServer", "runClient", "runData", "runGameTestSe
 }
 
 def patchLocalCatnipJar = tasks.register("patchLocalCatnipJar") {
-    dependsOn(gradle.includedBuild("Ponder").task(":catnip:neoforge:jar"))
+    dependsOn(tasks.named("compileJava"), gradle.includedBuild("Ponder").task(":catnip:neoforge:jar"))
     doLast {
         fileTree(layout.projectDirectory.dir("Ponder/catnip/neoforge/build/libs")).matching {
             include("catnip-neoforge-*.jar")
@@ -1322,7 +1267,7 @@ tasks.named("compileJava").configure {
 			it.name.startsWith("Registrate-") && it.name.endsWith(".jar")
 		}.each { registrateJar ->
 			patchRegistrateRegistryEntry(registrateJar)
-			remapResourceLocationClassReferences(registrateJar, false)
+			remapResourceLocationClassReferences(registrateJar)
 		}
 	}
 }
@@ -1350,11 +1295,11 @@ tasks.named("jar").configure {
             include("**/Registrate-*.jar")
         }.files.each { registrateJar ->
             patchRegistrateRegistryEntry(registrateJar)
-            remapResourceLocationClassReferences(registrateJar)
+            remapResourceLocationClassReferences(registrateJar, true)
         }
     }
     doLast {
-        remapResourceLocationClassReferences(archiveFile.get().asFile)
+        remapResourceLocationClassReferences(archiveFile.get().asFile, true)
     }
 }
 

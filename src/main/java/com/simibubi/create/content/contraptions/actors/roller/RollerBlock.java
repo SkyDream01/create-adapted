@@ -2,7 +2,6 @@ package com.simibubi.create.content.contraptions.actors.roller;
 
 import java.util.function.Predicate;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.contraptions.actors.AttachedActorBlock;
@@ -36,7 +35,6 @@ import org.jetbrains.annotations.NotNull;
 public class RollerBlock extends AttachedActorBlock implements IBE<RollerBlockEntity> {
 	private static final IPlacementHelper placementHelper = PlacementHelpers.register(new PlacementHelper());
 
-	public static final MapCodec<RollerBlock> CODEC = simpleCodec(RollerBlock::new);
 
 	public RollerBlock(Properties p_i48377_1_) {
 		super(p_i48377_1_);
@@ -101,9 +99,5 @@ public class RollerBlock extends AttachedActorBlock implements IBE<RollerBlockEn
 
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends HorizontalDirectionalBlock> codec() {
-		return CODEC;
-	}
 
 }

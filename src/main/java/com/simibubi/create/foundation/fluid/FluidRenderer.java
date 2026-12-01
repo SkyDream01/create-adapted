@@ -32,8 +32,8 @@ public class FluidRenderer {
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
-		ms.mulPose(Axis.XP.rotationDegrees(direction == Direction.UP ? 180 : direction == Direction.DOWN ? 0 : 270));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
+		ms.rotate(Axis.XP.rotationDegrees(direction == Direction.UP ? 180 : direction == Direction.DOWN ? 0 : 270));
 		ms.translate(0, -.5, 0);
 
 		float min = -radius;
@@ -45,7 +45,7 @@ public class FluidRenderer {
 		VertexConsumer builder = FluidRenderHelper.getFluidBuilder(buffer);
 		for (int i = 0; i < 4; i++) {
 			renderFluidStreamSide(fluidStack, min, yMin, max, yMax, radius, builder, ms.last(), light);
-			ms.mulPose(Axis.YP.rotationDegrees(90));
+			ms.rotate(Axis.YP.rotationDegrees(90));
 		}
 		if (progress != 1)
 			renderFluidStreamCap(fluidStack, min, radius, max, yMin, builder, ms.last(), light);
@@ -62,8 +62,8 @@ public class FluidRenderer {
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
-		ms.mulPose(Axis.XP.rotationDegrees(direction == Direction.UP ? 180 : direction == Direction.DOWN ? 0 : 270));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
+		ms.rotate(Axis.XP.rotationDegrees(direction == Direction.UP ? 180 : direction == Direction.DOWN ? 0 : 270));
 		ms.translate(0, -.5, 0);
 
 		float min = -radius;
@@ -76,7 +76,7 @@ public class FluidRenderer {
 		for (int i = 0; i < 4; i++) {
 			collector.submitCustomGeometry(ms, RenderTypes.translucentMovingBlock(), (pose, builder) ->
 				renderFluidStreamSide(fluidStack, min, yMin, max, yMax, radius, builder, pose, packedLight));
-			ms.mulPose(Axis.YP.rotationDegrees(90));
+			ms.rotate(Axis.YP.rotationDegrees(90));
 		}
 		if (progress != 1)
 			collector.submitCustomGeometry(ms, RenderTypes.translucentMovingBlock(), (pose, builder) ->
@@ -94,8 +94,8 @@ public class FluidRenderer {
 
 		ms.pushPose();
 		ms.translate(.5, .5, .5);
-		ms.mulPose(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
-		ms.mulPose(Axis.XP.rotationDegrees(direction == Direction.UP ? 180 : direction == Direction.DOWN ? 0 : 270));
+		ms.rotate(Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(direction)));
+		ms.rotate(Axis.XP.rotationDegrees(direction == Direction.UP ? 180 : direction == Direction.DOWN ? 0 : 270));
 		ms.translate(0, -.5, 0);
 
 		float min = -radius;
@@ -106,7 +106,7 @@ public class FluidRenderer {
 
 		for (int i = 0; i < 4; i++) {
 			renderFluidStreamSide(fluidStack, min, yMin, max, yMax, radius, builder, ms.last(), light);
-			ms.mulPose(Axis.YP.rotationDegrees(90));
+			ms.rotate(Axis.YP.rotationDegrees(90));
 		}
 		if (progress != 1)
 			renderFluidStreamCap(fluidStack, min, radius, max, yMin, builder, ms.last(), light);

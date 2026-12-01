@@ -7,12 +7,7 @@
   ],
   "type": "create:haunting",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "farmersdelight:tomato"
-      ]
-    }
+    "farmersdelight:tomato"
   ],
   "results": [
     {

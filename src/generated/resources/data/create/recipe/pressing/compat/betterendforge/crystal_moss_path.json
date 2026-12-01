@@ -7,12 +7,7 @@
   ],
   "type": "create:pressing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "betterendforge:crystal_moss"
-      ]
-    }
+    "betterendforge:crystal_moss"
   ],
   "results": [
     {

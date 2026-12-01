@@ -1,18 +1,20 @@
 package com.simibubi.create.content.fluids.potion;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import com.simibubi.create.Create;
-import com.simibubi.create.content.fluids.potion.PotionFluid.BottleType;
 import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe.Builder;
-import com.simibubi.create.foundation.mixin.accessor.PotionBrewingAccessor;
+import com.simibubi.create.foundation.recipe.CreateRecipeClientCache;
 
 import net.minecraft.core.Holder.Reference;
 import net.minecraft.core.registries.Registries;
@@ -22,133 +24,89 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.display.SlotDisplayContext;
+import net.minecraft.world.item.crafting.PotionIngredient;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.BrewingRecipe;
 import net.minecraft.world.level.Level;
 
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
-import net.neoforged.neoforge.common.brewing.BrewingRecipe;
-import net.neoforged.neoforge.common.brewing.IBrewingRecipe;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 
 public class PotionMixingRecipes {
 
 	public static final List<Item> SUPPORTED_CONTAINERS =
 		List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION);
 
-	private static List<RecipeHolder<MixingRecipe>> RECIPES;
-	private static Map<Item, List<MixingRecipe>> SORTED;
-
-	private static boolean alreadyGenerated = false;
-	private static boolean alreadySorted = false;
+	private static final Cache<Collection<RecipeHolder<?>>, MixingRecipes> RECIPES =
+		CacheBuilder.newBuilder().weakKeys().build();
 
 	public static List<RecipeHolder<MixingRecipe>> createRecipes(Level level) {
-		if (!alreadyGenerated) {
-			RECIPES = createRecipesImpl(level);
-			alreadyGenerated = true;
-		}
-
-		return RECIPES;
+		return getRecipes(level).recipes();
 	}
 
 	public static Map<Item, List<MixingRecipe>> sortRecipesByItem(Level level) {
-		if (!alreadySorted) {
-			SORTED = sortRecipesByItem(createRecipes(level));
-			alreadySorted = true;
-		}
-
-		return SORTED;
+		return getRecipes(level).byItem();
 	}
 
-	private static List<RecipeHolder<MixingRecipe>> createRecipesImpl(Level level) {
-		PotionBrewing potionBrewing = level.potionBrewing();
+	private static MixingRecipes getRecipes(Level level) {
+		Collection<RecipeHolder<?>> brewingSource = level.recipeAccess() instanceof RecipeManager manager
+			? manager.getRecipes() : CreateRecipeClientCache.getRecipes();
+		return RECIPES.asMap().computeIfAbsent(brewingSource, recipes -> {
+			List<RecipeHolder<MixingRecipe>> mixing = createRecipesImpl(level, recipes);
+			return new MixingRecipes(mixing, sortRecipesByItem(mixing));
+		});
+	}
+
+	private static List<RecipeHolder<MixingRecipe>> createRecipesImpl(Level level, Collection<RecipeHolder<?>> recipes) {
+		List<Reference<Potion>> potions = level.registryAccess().lookupOrThrow(Registries.POTION).listElements().toList();
 		List<RecipeHolder<MixingRecipe>> mixingRecipes = new ArrayList<>();
-		int recipeIndex = 0;
-
-		List<Item> allowedSupportedContainers = new ArrayList<>();
-		List<ItemStack> supportedContainerStacks = new ArrayList<>();
-		for (Item container : SUPPORTED_CONTAINERS) {
-			ItemStack stack = new ItemStack(container);
-			supportedContainerStacks.add(stack);
-			if (((PotionBrewingAccessor) potionBrewing).create$isContainer(stack))
-				allowedSupportedContainers.add(container);
-		}
-
-		for (Item container : allowedSupportedContainers) {
-			BottleType bottleType = PotionFluidHandler.bottleTypeFromItem(container);
-			for (PotionBrewing.Mix<Potion> mix : ((PotionBrewingAccessor) potionBrewing).create$getPotionMixes()) {
-				FluidStack fromFluid =
-					PotionFluidHandler.getFluidFromPotion(new PotionContents(mix.from()), bottleType, 1000);
-				FluidStack toFluid = PotionFluidHandler.getFluidFromPotion(new PotionContents(mix.to()), bottleType, 1000);
-
-				mixingRecipes.add(createRecipe("potion_mixing_vanilla_" + recipeIndex++, mix.ingredient(), fromFluid,
-					toFluid));
-			}
-		}
-
-		for (PotionBrewing.Mix<Item> mix : ((PotionBrewingAccessor) potionBrewing).create$getContainerMixes()) {
-			Item from = mix.from()
-				.value();
-			if (!allowedSupportedContainers.contains(from))
+		for (RecipeHolder<?> holder : recipes) {
+			if (!(holder.value() instanceof BrewingRecipe brewing))
 				continue;
-			Item to = mix.to()
-				.value();
-			if (!allowedSupportedContainers.contains(to))
-				continue;
-
-			BottleType fromBottleType = PotionFluidHandler.bottleTypeFromItem(from);
-			BottleType toBottleType = PotionFluidHandler.bottleTypeFromItem(to);
-			Ingredient ingredient = mix.ingredient();
-
-			List<Reference<Potion>> potions = level.registryAccess()
-				.lookupOrThrow(Registries.POTION)
-				.listElements()
-				.toList();
-
-			for (Reference<Potion> potion : potions) {
-				FluidStack fromFluid =
-					PotionFluidHandler.getFluidFromPotion(new PotionContents(potion), fromBottleType, 1000);
-				FluidStack toFluid = PotionFluidHandler.getFluidFromPotion(new PotionContents(potion), toBottleType,
-					1000);
-
-				mixingRecipes.add(createRecipe("potion_mixing_vanilla_" + recipeIndex++, ingredient, fromFluid, toFluid));
-			}
-		}
-
-		int moddedRecipeIndex = 0;
-		for (IBrewingRecipe recipe : potionBrewing.getRecipes()) {
-			if (!(recipe instanceof BrewingRecipe brewingRecipe))
-				continue;
-			ItemStack output = brewingRecipe.getOutput();
+			ItemStack output = brewing.getOutput().create();
 			if (!SUPPORTED_CONTAINERS.contains(output.getItem()))
 				continue;
-			Ingredient input = brewingRecipe.getInput();
-			Ingredient ingredient = brewingRecipe.getIngredient();
-			// Ingredient#items only exposes holders in 26.2 and discards the potion
-			// data components. The old getItems() returned complete ItemStacks; resolve
-			// the display to preserve the exact input potion in generated JEI recipes.
-			ItemStack inputStack = input.display()
-				.resolveForFirstStack(SlotDisplayContext.fromLevel(level));
-			if (inputStack.isEmpty())
+			Ingredient reagent = getReagent(brewing.getReagent(), potions);
+			if (reagent == null)
 				continue;
-			for (ItemStack container : supportedContainerStacks) {
-				if (!input.test(container))
+
+			FluidStack toFluid = PotionFluidHandler.getFluidFromPotionItem(output);
+			toFluid.setAmount(1000);
+			for (Item container : SUPPORTED_CONTAINERS) {
+				if (!brewing.getInput().ingredient().test(new ItemStack(container)))
 					continue;
-				FluidStack inputFluid = PotionFluidHandler.getFluidFromPotionItem(inputStack);
-				FluidStack outputFluid = PotionFluidHandler.getFluidFromPotionItem(output);
-				inputFluid.setAmount(1000);
-				outputFluid.setAmount(1000);
-				mixingRecipes.add(createRecipe("potion_mixing_modded_" + moddedRecipeIndex++, ingredient,
-					inputFluid, outputFluid));
+				for (Reference<Potion> potion : potions) {
+					ItemStack input = PotionContents.createItemStack(container, potion);
+					if (!brewing.getInput().test(input))
+						continue;
+					FluidStack fromFluid = PotionFluidHandler.getFluidFromPotionItem(input);
+					fromFluid.setAmount(1000);
+					mixingRecipes.add(createRecipe("potion_mixing_" + mixingRecipes.size(), reagent, fromFluid, toFluid.copy()));
+				}
 			}
 		}
-
-		return mixingRecipes;
+		return List.copyOf(mixingRecipes);
 	}
+
+	private static Ingredient getReagent(PotionIngredient reagent, List<Reference<Potion>> potions) {
+		if (reagent.potions().isEmpty())
+			return reagent.ingredient();
+
+		Ingredient[] variants = reagent.ingredient().items()
+			.flatMap(item -> potions.stream().map(potion -> PotionContents.createItemStack(item.value(), potion)))
+			.filter(reagent)
+			.map(stack -> DataComponentIngredient.of(false, stack))
+			.toArray(Ingredient[]::new);
+		return variants.length == 0 ? null : CompoundIngredient.of(variants);
+	}
+
+	private record MixingRecipes(List<RecipeHolder<MixingRecipe>> recipes, Map<Item, List<MixingRecipe>> byItem) {}
 
 	private static RecipeHolder<MixingRecipe> createRecipe(String id, Ingredient ingredient, FluidStack fromFluid,
 		FluidStack toFluid) {

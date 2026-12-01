@@ -61,7 +61,7 @@ public class WaterWheelRenderer<T extends WaterWheelBlockEntity> extends Kinetic
 	protected void transformRotatingModel(T be, PoseStack ms, float partialTicks) {
 		Axis axis = getRotationAxisOf(be);
 		ms.translate(.5, .5, .5);
-		ms.mulPose(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
+		ms.rotate(rotation(axis, getAngleForBe(be, be.getBlockPos(), axis, partialTicks)));
 		if (!large)
 			orientToAxis(axis, ms);
 		ms.translate(-.5, -.5, -.5);
@@ -70,10 +70,10 @@ public class WaterWheelRenderer<T extends WaterWheelBlockEntity> extends Kinetic
 	private static void orientToAxis(Axis axis, PoseStack ms) {
 		switch (axis) {
 			case X -> {
-				ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));
-				ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(90));
+				ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			}
-			case Z -> ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(90));
+			case Z -> ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(90));
 			case Y -> {
 			}
 		}

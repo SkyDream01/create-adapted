@@ -224,12 +224,12 @@ public class ContraptionControlsRenderer extends SmartBlockEntityRenderer<Contra
 		Direction facing = ctx.state.getValue(ContraptionControlsBlock.FACING);
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		ms.translate(-.5f, -.5f, -.5f);
 		ms.translate(.5f, 1 + 2 / 16f, 0.5f);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-67.5f));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-67.5f));
 		ms.translate(0, .02f, buttonDepth - .25f);
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(180));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(180));
 
 		int pixelWidth = Math.max(1, textPixelWidth(text));
 		float textScale = Math.min(FLOOR_LABEL_MAX_SCALE, FLOOR_LABEL_FIT_WIDTH / pixelWidth);
@@ -256,10 +256,10 @@ public class ContraptionControlsRenderer extends SmartBlockEntityRenderer<Contra
 		ms.translate(buttonMovement.x + buttonOffset.x, buttonMovement.y + buttonOffset.y,
 			buttonMovement.z + buttonOffset.z);
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		ms.translate(-.5f, -.5f, -.5f);
 		ms.translate(.5f, 14.45f / 16f, 10.31f / 16f);
-		ms.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-112.5f));
+		ms.rotate(com.mojang.math.Axis.XP.rotationDegrees(-112.5f));
 		ms.scale(.38f, .38f, .38f);
 		submitValueBoxFrame(ms, collector);
 		renderButtonFilterStack(filter, ms, collector, light);
@@ -279,7 +279,7 @@ public class ContraptionControlsRenderer extends SmartBlockEntityRenderer<Contra
 			return;
 
 		ms.pushPose();
-		ms.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(90));
+		ms.rotate(com.mojang.math.Axis.ZP.rotationDegrees(90));
 		FlatGuiItemRenderer.submit(stack, ms, collector, light, .5f);
 		ms.popPose();
 	}
@@ -446,7 +446,7 @@ public class ContraptionControlsRenderer extends SmartBlockEntityRenderer<Contra
 			return;
 		ms.pushPose();
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
+		ms.rotate(com.mojang.math.Axis.YP.rotationDegrees(AngleHelper.horizontalAngle(facing)));
 		ms.translate(-.5f, -.5f, -.5f);
 		collector.submitBlockModel(ms, RenderTypes.cutoutMovingBlock(), List.of(model), BlockModelRenderState.EMPTY_TINTS,
 			light, OverlayTexture.NO_OVERLAY, 0);

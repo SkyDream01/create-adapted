@@ -11,8 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
@@ -22,17 +20,15 @@ import org.jspecify.annotations.Nullable;
 public class CopycatBlockClientExtensions implements IClientBlockExtensions {
 
 	@Override
-	public boolean addHitEffects(BlockState state, Level level, @Nullable HitResult target, ParticleEngine manager) {
-		if (!(level instanceof ClientLevel clientLevel) || !(target instanceof BlockHitResult blockHit))
+	public boolean addHitEffects(BlockState state, Level level, BlockPos pos, Direction face, ParticleEngine manager) {
+		if (!(level instanceof ClientLevel clientLevel))
 			return false;
 
-		BlockPos pos = blockHit.getBlockPos();
 		BlockState material = CopycatBlock.getMaterial(level, pos);
 		if (material.isAir())
 			return false;
 
-		Direction face = blockHit.getDirection();
-		Vec3 location = blockHit.getLocation();
+		Vec3 location = Vec3.atCenterOf(pos).add(face.getStepX() * .5, face.getStepY() * .5, face.getStepZ() * .5);
 		double x = location.x + face.getStepX() * .01;
 		double y = location.y + face.getStepY() * .01;
 		double z = location.z + face.getStepZ() * .01;

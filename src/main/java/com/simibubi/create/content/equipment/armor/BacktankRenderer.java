@@ -66,7 +66,7 @@ public class BacktankRenderer extends KineticBlockEntityRenderer<BacktankBlockEn
 			rotateCentered(ms, com.mojang.math.Axis.YP,
 				180 + AngleHelper.horizontalAngle(facing));
 			ms.translate(0, 6.5f / 16, 11f / 16);
-			ms.mulPose(com.mojang.math.Axis.XP.rotation(angle));
+			ms.rotate(com.mojang.math.Axis.XP.rotation(angle));
 			ms.translate(0, -6.5f / 16, -11f / 16);
 			submitPart(state, ms, collector, cogs);
 			ms.popPose();
@@ -109,7 +109,7 @@ public class BacktankRenderer extends KineticBlockEntityRenderer<BacktankBlockEn
 
 	private static void rotateCentered(PoseStack ms, com.mojang.math.Axis axis, float degrees) {
 		ms.translate(.5f, .5f, .5f);
-		ms.mulPose(axis.rotationDegrees(degrees));
+		ms.rotate(axis.rotationDegrees(degrees));
 		ms.translate(-.5f, -.5f, -.5f);
 	}
 }

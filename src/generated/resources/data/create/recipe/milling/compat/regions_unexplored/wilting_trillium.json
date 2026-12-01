@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "regions_unexplored:wilting_trillium"
-      ]
-    }
+    "regions_unexplored:wilting_trillium"
   ],
   "processing_time": 50,
   "results": [

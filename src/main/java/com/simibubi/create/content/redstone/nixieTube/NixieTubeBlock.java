@@ -21,7 +21,6 @@ import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.simibubi.create.foundation.block.IBE;
 
-import net.createmod.catnip.api.data.Iterate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -365,10 +364,11 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 	}
 
 	public static void updateDisplayedRedstoneValue(NixieTubeBlockEntity be, BlockState state, boolean force) {
-		if (be.getLevel() == null || be.getLevel().isClientSide())
+		Level level = be.getLevel();
+		if (level == null || level.isClientSide())
 			return;
 		if (be.reactsToRedstone() || force)
-			be.updateRedstoneStrength(getPower(be.getLevel(), state, be.getBlockPos()));
+			be.updateRedstoneStrength(level.getBestNeighborSignal(be.getBlockPos()));
 	}
 
 	private void updateDisplayedRedstoneValue(BlockState state, Level level, BlockPos pos) {
@@ -377,30 +377,13 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock
 		withBlockEntityDo(level, pos, be -> NixieTubeBlock.updateDisplayedRedstoneValue(be, state, false));
 	}
 
-	static boolean isValidBlock(BlockGetter world, BlockPos pos, boolean above) {
-		BlockState state = world.getBlockState(pos.above(above ? 1 : -1));
-		return !state.getShape(world, pos)
-			.isEmpty();
-	}
-
-	private static int getPower(Level level, BlockState state, BlockPos pos) {
-		int power = 0;
-		for (Direction direction : Iterate.directions)
-			power = Math.max(level.getSignal(pos.relative(direction), direction), power);
-		for (Direction direction : Iterate.directions) {
-			if (state.getValue(FACING).getOpposite() != direction)
-				power = Math.max(level.getSignal(pos.relative(direction), Direction.UP), power);
-		}
-		return power;
-	}
-
 	@Override
 	protected boolean isPathfindable(BlockState state, PathComputationType pathComputationType) {
 		return false;
 	}
 
 	@Override
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		return side != null;
 	}
 

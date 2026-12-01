@@ -81,8 +81,7 @@ public final class CreateDataGen26 {
 		PackOutput output = generator.getPackOutput();
 		ExistingFileHelper existingFileHelper = Registrate26Compat.existingFileHelper(event);
 
-		GeneratedEntriesProvider generatedEntries =
-			new GeneratedEntriesProvider(output, event.getLookupProvider());
+		var generatedEntries = GeneratedEntriesProvider.create(output, event.getWorldLookupProvider());
 		CompletableFuture<HolderLookup.Provider> registries = generatedEntries.getRegistryProvider();
 		generator.addProvider(true, generatedEntries);
 

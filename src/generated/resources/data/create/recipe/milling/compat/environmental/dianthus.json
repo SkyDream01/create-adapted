@@ -7,12 +7,7 @@
   ],
   "type": "create:milling",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "environmental:dianthus"
-      ]
-    }
+    "environmental:dianthus"
   ],
   "processing_time": 50,
   "results": [

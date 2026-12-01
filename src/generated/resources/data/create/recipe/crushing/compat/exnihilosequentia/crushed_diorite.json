@@ -7,12 +7,7 @@
   ],
   "type": "create:crushing",
   "ingredients": [
-    {
-      "type": "neoforge:compound",
-      "ingredients": [
-        "exnihilosequentia:crushed_diorite"
-      ]
-    }
+    "exnihilosequentia:crushed_diorite"
   ],
   "processing_time": 100,
   "results": [

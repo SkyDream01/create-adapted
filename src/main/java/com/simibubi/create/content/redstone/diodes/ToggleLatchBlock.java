@@ -2,7 +2,6 @@ package com.simibubi.create.content.redstone.diodes;
 
 import org.jetbrains.annotations.NotNull;
 
-import com.mojang.serialization.MapCodec;
 import com.simibubi.create.AllItems;
 
 import net.minecraft.core.BlockPos;
@@ -28,7 +27,6 @@ public class ToggleLatchBlock extends AbstractDiodeBlock {
 
 	public static BooleanProperty POWERING = BooleanProperty.create("powering");
 
-	public static final MapCodec<ToggleLatchBlock> CODEC = simpleCodec(ToggleLatchBlock::new);
 
 	public ToggleLatchBlock(Properties properties) {
 		super(properties);
@@ -36,10 +34,6 @@ public class ToggleLatchBlock extends AbstractDiodeBlock {
 			.setValue(POWERED, false));
 	}
 
-	@Override
-	protected @NotNull MapCodec<? extends DiodeBlock> codec() {
-		return CODEC;
-	}
 
 	@Override
 	protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
@@ -102,7 +96,7 @@ public class ToggleLatchBlock extends AbstractDiodeBlock {
 	}
 
 	@Override
-	public boolean canConnectRedstone(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
+	public boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter world, BlockPos pos, Direction side) {
 		if (side == null)
 			return false;
 		return side.getAxis() == state.getValue(FACING)
