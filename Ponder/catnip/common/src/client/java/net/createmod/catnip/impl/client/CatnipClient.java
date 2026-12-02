@@ -6,7 +6,6 @@ import net.createmod.catnip.api.Catnip;
 import net.createmod.catnip.api.client.animation.AnimationTickHolder;
 import net.createmod.catnip.api.client.event.AtlasStitchedCallback;
 import net.createmod.catnip.api.client.event.ClientTickCallback;
-import net.createmod.catnip.api.client.event.LevelRenderCallback;
 import net.createmod.catnip.api.client.event.LevelRendererReloadCallback;
 import net.createmod.catnip.api.client.ghostblock.GhostBlocks;
 import net.createmod.catnip.api.client.gui.HudElements;
@@ -57,7 +56,6 @@ public final class CatnipClient {
 
 		ClientTickCallback.EVENT.pre().subscribe(CatnipClient::beforeClientTick);
 		LevelRendererReloadCallback.EVENT.subscribe(CatnipClient::onRendererReload);
-		LevelRenderCallback.AFTER_TRANSLUCENT_FEATURES.subscribe(CatnipClient::onLevelRender);
 		AtlasStitchedCallback.EVENT.subscribe(StitchedSprite::afterAtlasStitch);
 
 		ReloadListenerRegistries.INSTANCE.assets().register(CatnipReloadListener.ID, CatnipReloadListener.INSTANCE);

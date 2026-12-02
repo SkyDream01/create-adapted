@@ -10,19 +10,25 @@ import com.simibubi.create.Create;
 import com.simibubi.create.compat.trainmap.XaeroTrainMap;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import xaero.map.gui.GuiMap;
+import net.minecraft.client.gui.screens.Screen;
+import xaero.lib.client.gui.ScreenBase;
 
-@Mixin(GuiMap.class)
-public abstract class XaeroFullscreenMapMixin {
+@Mixin(value = ScreenBase.class, remap = false)
+public abstract class XaeroScreenBaseMixin {
 	@Unique
-	private boolean create$failedToRenderTrainMap = false;
+	private boolean create$failedToRenderTrainMap;
 
-	@Inject(method = "renderPreDropdown(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("TAIL"), require = 0)
+	// Keep the overlay below dropdowns without forcing ASM to recompute GuiMap's frames.
+	@Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At(value = "INVOKE",
+		target = "Lxaero/lib/client/gui/ScreenBase;renderPreDropdown(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+		shift = At.Shift.AFTER), require = 0)
 	private void create$xaeroMapFullscreenRender(GuiGraphicsExtractor guiGraphics, int scaledMouseX, int scaledMouseY, float partialTicks, CallbackInfo ci) {
+		if (create$failedToRenderTrainMap)
+			return;
+
 		try {
-			if (!create$failedToRenderTrainMap)
-				XaeroTrainMap.onRender(guiGraphics, (GuiMap) (Object) this, scaledMouseX, scaledMouseY, partialTicks);
-		} catch (Throwable e) {
+			XaeroTrainMap.onRender(guiGraphics, (Screen) (Object) this, scaledMouseX, scaledMouseY);
+		} catch (Exception | LinkageError e) {
 			Create.LOGGER.error("Failed to render Xaero's World Map train map integration:", e);
 			create$failedToRenderTrainMap = true;
 		}

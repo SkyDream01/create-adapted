@@ -8,6 +8,7 @@ import dev.engine_room.flywheel.lib.backend.SimpleBackend;
 import dev.engine_room.flywheel.lib.util.RendererReloadCache;
 import dev.engine_room.flywheel.lib.util.ResourceUtil;
 import dev.engine_room.flywheel.lib.util.ResourceReloadHolder;
+import dev.engine_room.flywheel.lib.util.ShadersModHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.Identifier;
 
@@ -19,7 +20,8 @@ public final class BackendManagerImpl {
 			.supported(() -> true)
 			.register(ResourceUtil.rl("off"));
 
-	private static Backend backend = OFF_BACKEND;
+	private static volatile Backend backend = OFF_BACKEND;
+	private static boolean shaderPackInUse;
 
 	private BackendManagerImpl() {
 	}
@@ -53,6 +55,7 @@ public final class BackendManagerImpl {
 	}
 
 	private static void chooseBackend() {
+		shaderPackInUse = ShadersModHelper.isShaderPackInUse();
 		var preferred = FlwConfig.INSTANCE.backend();
 		if (preferred.isSupported()) {
 			backend = preferred;
@@ -64,16 +67,32 @@ public final class BackendManagerImpl {
 		var startIndex = backendsByPriority.indexOf(preferred) + 1;
 
 		// For safety in case we don't find anything
-		backend = OFF_BACKEND;
+		var fallback = OFF_BACKEND;
 		for (int i = startIndex; i < backendsByPriority.size(); i++) {
 			var candidate = backendsByPriority.get(i);
 			if (candidate.isSupported()) {
-				backend = candidate;
+				fallback = candidate;
 				break;
 			}
 		}
 
-		FlwImpl.LOGGER.warn("Flywheel backend fell back from '{}' to '{}'", Backend.REGISTRY.getIdOrThrow(preferred), Backend.REGISTRY.getIdOrThrow(backend));
+		backend = fallback;
+		FlwImpl.LOGGER.warn("Flywheel backend fell back from '{}' to '{}'", Backend.REGISTRY.getIdOrThrow(preferred), Backend.REGISTRY.getIdOrThrow(fallback));
+	}
+
+	public static boolean updateBackendForShaderPack() {
+		if (ShadersModHelper.isShaderPackInUse() == shaderPackInUse) {
+			return false;
+		}
+
+		Backend previous = backend;
+		chooseBackend();
+		if (backend == previous) {
+			return false;
+		}
+
+		VisualizationManagerImpl.resetAll();
+		return true;
 	}
 
 	public static String getBackendString() {

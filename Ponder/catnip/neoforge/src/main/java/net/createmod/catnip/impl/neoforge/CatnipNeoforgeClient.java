@@ -1,26 +1,31 @@
 package net.createmod.catnip.impl.neoforge;
 
-import java.util.function.Function;
 import java.util.Map;
 
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexSorting;
 
 import net.createmod.catnip.api.Catnip;
+import net.createmod.catnip.api.client.animation.AnimationTickHolder;
 import net.createmod.catnip.api.client.command.ClientCommands;
 import net.createmod.catnip.api.client.event.AtlasStitchedCallback;
 import net.createmod.catnip.api.client.event.ClientTickCallback;
 import net.createmod.catnip.api.client.event.LevelRenderCallback;
+import net.createmod.catnip.api.client.ghostblock.GhostBlocks;
+import net.createmod.catnip.api.client.outliner.Outliner;
 import net.createmod.catnip.api.client.render.PonderRenderTypes;
 import net.createmod.catnip.impl.client.CatnipClient;
+import net.createmod.catnip.impl.client.render.MultiBufferSource;
 import net.createmod.catnip.impl.neoforge.service.NeoForgeClientHooksHelper;
 import net.createmod.catnip.impl.neoforge.service.NeoForgeRenderPipelineRegistry;
 import net.createmod.catnip.impl.neoforge.service.NeoforgeHudElements;
-import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
-import net.minecraft.client.renderer.StagedVertexBuffer;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.createmod.catnip.impl.client.render.MultiBufferSource;
+import net.minecraft.client.renderer.StagedVertexBuffer;
+import net.minecraft.client.renderer.rendertype.PreparedRenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -30,12 +35,12 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.PrepareRenderBuffersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
-import net.createmod.catnip.api.client.ghostblock.GhostBlocks;
-import net.minecraft.client.Minecraft;
 
 @Mod(value = Catnip.ID, dist = Dist.CLIENT)
 public final class CatnipNeoforgeClient {
@@ -85,6 +90,11 @@ public final class CatnipNeoforgeClient {
 	public static class ClientEvents {
 		private static final StagedVertexBuffer GHOST_BUFFER =
 			new StagedVertexBuffer(() -> "Catnip placement ghosts", RenderType.TRANSIENT_BUFFER_SIZE);
+		private static PreparedGhosts preparedGhosts;
+
+		private record PreparedGhosts(PreparedRenderType type, StagedVertexBuffer.ExecuteInfo draw) {
+		}
+
 		@SubscribeEvent
 		public static void beforeClientTick(ClientTickEvent.Pre event) {
 			ClientTickCallback.EVENT.pre().invoker().onTick();
@@ -103,16 +113,39 @@ public final class CatnipNeoforgeClient {
 		}
 
 		@SubscribeEvent
-		public static void afterTranslucentBlocks(RenderLevelStageEvent.AfterTranslucentBlocks event) {
+		public static void submitOutlines(SubmitCustomGeometryEvent event) {
+			// Value boxes can upload glyphs while preparing text, before the render pass starts.
+			Outliner.getInstance().submitOutlines(event.getPoseStack(), event.getSubmitNodeCollector(),
+				event.getLevelRenderState().cameraRenderState.pos, AnimationTickHolder.getPartialTicks());
+		}
+
+		@SubscribeEvent
+		public static void prepareGhostBuffers(PrepareRenderBuffersEvent event) {
+			// Only classic transparency fires AfterTranslucentBlocks.
+			if (Minecraft.getInstance().gameRenderer.useImprovedTransparency())
+				return;
+
 			var type = PonderRenderTypes.ghostBlock();
 			var draw = GHOST_BUFFER.appendDraw(type.format(), type.primitiveTopology(),
 				VertexSorting.DISTANCE_TO_ORIGIN);
-			GhostBlocks.getInstance().bufferAfterTranslucentBlocks(event.getPoseStack(),
-				GHOST_BUFFER.getVertexBuilder(draw), Minecraft.getInstance().gameRenderer.mainCamera().position());
+			GhostBlocks.getInstance().bufferAfterTranslucentBlocks(new PoseStack(),
+				GHOST_BUFFER.getVertexBuilder(draw), event.getLevelRenderState().cameraRenderState.pos);
 			GHOST_BUFFER.upload();
 			var executeInfo = GHOST_BUFFER.getExecuteInfo(draw);
 			if (executeInfo != null)
-				type.prepare().drawFromBuffer(executeInfo, event.getRenderPass());
+				preparedGhosts = new PreparedGhosts(type.prepare(), executeInfo);
+		}
+
+		@SubscribeEvent
+		public static void afterTranslucentBlocks(RenderLevelStageEvent.AfterTranslucentBlocks event) {
+			if (preparedGhosts != null)
+				preparedGhosts.type().drawFromBuffer(preparedGhosts.draw(), event.getRenderPass());
+		}
+
+		@SubscribeEvent
+		public static void afterLevel(RenderLevelStageEvent.AfterLevel event) {
+			// Recycling the buffers can insert GPU fences and also needs a closed render pass.
+			preparedGhosts = null;
 			GHOST_BUFFER.endFrame();
 		}
 

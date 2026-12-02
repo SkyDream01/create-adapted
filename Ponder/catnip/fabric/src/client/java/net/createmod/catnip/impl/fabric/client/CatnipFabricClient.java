@@ -20,6 +20,7 @@ public final class CatnipFabricClient implements ClientModInitializer {
 		ClientTickEvents.START_CLIENT_TICK.register(_ -> ClientTickCallback.EVENT.pre().invoker().onTick());
 		ClientTickEvents.END_CLIENT_TICK.register(_ -> ClientTickCallback.EVENT.post().invoker().onTick());
 		InvalidateRenderStateCallback.EVENT.register(LevelRendererReloadCallback.EVENT.invoker()::onReload);
+		LevelRenderCallback.AFTER_TRANSLUCENT_FEATURES.subscribe(CatnipClient::onLevelRender);
 		LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(context -> LevelRenderCallback.AFTER_TRANSLUCENT_FEATURES.invoker().onRender(
 			context.levelRenderer(), context.levelState(), context.poseStack()
 		));

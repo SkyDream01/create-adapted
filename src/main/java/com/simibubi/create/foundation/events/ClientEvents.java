@@ -199,8 +199,6 @@ public class ClientEvents {
 		SuperRenderTypeBuffer buffer = DefaultSuperRenderTypeBuffer.getInstance();
 		Vec3 camera = Minecraft.getInstance().gameRenderer.mainCamera()
 			.position();
-		ScrollValueRenderer.render(event.getPoseStack(), buffer, camera);
-		Outliner.getInstance().renderOutlines(event.getPoseStack(), buffer, camera, AnimationTickHolder.getPartialTicks());
 		ArmInteractionPointHandler.renderSelection(event.getPoseStack(), buffer, camera);
 		CreateClient.SCHEMATIC_HANDLER.render(event.getPoseStack(), buffer, camera);
 		ChainConveyorConnectionHandler.drawConnectionPreview(event.getPoseStack(), buffer, camera);

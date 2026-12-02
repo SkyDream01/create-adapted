@@ -1,11 +1,12 @@
 package com.simibubi.create.compat.trainmap;
 
+import java.lang.reflect.Field;
 import java.util.List;
 
-import com.mojang.blaze3d.platform.Window;
 import org.joml.Matrix3x2fStack;
+
+import com.mojang.blaze3d.platform.Window;
 import com.simibubi.create.Create;
-import com.simibubi.create.foundation.mixin.compat.xaeros.XaeroFullscreenMapAccessor;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
@@ -18,6 +19,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.neoforged.fml.util.ObfuscationReflectionHelper;
 import net.neoforged.neoforge.client.event.InputEvent;
 import xaero.lib.client.gui.ScreenBase;
 import xaero.map.gui.GuiMap;
@@ -27,6 +29,10 @@ public class XaeroTrainMap {
 	private static ResourceKey<Level> renderedDimension;
 	private static boolean encounteredException;
 	private static int framesSinceRender = 100;
+	private static MapViewFields mapViewFields;
+
+	private record MapViewFields(Field cameraX, Field cameraZ, Field scale) {
+	}
 
 	public static void tick() {
 		framesSinceRender++;
@@ -62,17 +68,23 @@ public class XaeroTrainMap {
 			event.setCanceled(true);
 	}
 
-	public static void onRender(GuiGraphicsExtractor graphics, GuiMap screen, int mouseX, int mouseY,
-		float partialTicks) {
-		XaeroFullscreenMapAccessor accessor = (XaeroFullscreenMapAccessor) screen;
-		framesSinceRender = 0;
-		double cameraX = accessor.create$getCameraX();
-		double cameraZ = accessor.create$getCameraZ();
-		double mapScale = accessor.create$getScale();
-		renderedDimension = accessor.create$getMapProcessor()
+	public static void onRender(GuiGraphicsExtractor graphics, Screen screen, int mouseX, int mouseY)
+		throws IllegalAccessException {
+		if (!(screen instanceof GuiMap map))
+			return;
+
+		if (mapViewFields == null)
+			mapViewFields = new MapViewFields(ObfuscationReflectionHelper.findField(GuiMap.class, "cameraX"),
+				ObfuscationReflectionHelper.findField(GuiMap.class, "cameraZ"),
+				ObfuscationReflectionHelper.findField(GuiMap.class, "scale"));
+		double cameraX = mapViewFields.cameraX().getDouble(map);
+		double cameraZ = mapViewFields.cameraZ().getDouble(map);
+		double mapScale = mapViewFields.scale().getDouble(map);
+		renderedDimension = map.getMapProcessor()
 			.getMapWorld()
 			.getCurrentDimension()
 			.getDimId();
+		framesSinceRender = 0;
 
 		if (!AllConfigs.client().showTrainMapOverlay.get()) {
 			renderToggleWidgetAndTooltip(graphics, mouseX, mouseY);

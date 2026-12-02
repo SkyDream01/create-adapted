@@ -406,6 +406,8 @@ if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
 }
 
 jar {
+    archiveBaseName = "create-adapted-neoforge-${minecraft_version}"
+
 	// This is the isolated public-distribution project. Upstream Create client
 	// assets are supplied by the player at runtime. Keep only the small JSON
 	// compatibility layer authored/generated for this Minecraft version.

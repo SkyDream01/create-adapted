@@ -3,18 +3,33 @@ package dev.engine_room.flywheel.impl.mixin;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import dev.engine_room.flywheel.impl.BackendManagerImpl;
 import dev.engine_room.flywheel.impl.event.LevelRenderMatrices;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 
-/**
- * View bobbing and hurt camera motion are multiplied into a local copy
- * of the level projection. CameraRenderState only retains the unmodified base
- * projection, so capture the matrix actually uploaded for world rendering.
- */
 @Mixin(GameRenderer.class)
 abstract class GameRendererMixin {
+	@Inject(
+		method = "extract",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/renderer/extract/LevelExtractor;extract(Lnet/minecraft/client/DeltaTracker;Lnet/minecraft/client/Camera;F)V"
+		)
+	)
+	private void flywheel$updateShaderPackBackend(CallbackInfo ci) {
+		if (BackendManagerImpl.updateBackendForShaderPack()) {
+			// Chunk compilers may have omitted block entities rendered by the old backend.
+			Minecraft.getInstance().levelExtractor.allChanged();
+		}
+	}
+
+	// View bobbing and hurt camera motion are applied to the uploaded matrix,
+	// while CameraRenderState still holds the base projection.
 	@ModifyArg(
 		method = "renderLevel()V",
 		at = @At(
