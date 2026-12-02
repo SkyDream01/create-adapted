@@ -6,6 +6,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.logistics.funnel.AbstractFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.BeltFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelBlock;
+import com.simibubi.create.content.trains.schedule.destination.FetchPackagesInstruction;
 import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 
@@ -25,7 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTypes;
 @GameTestGroup(path = "regressions")
 public class TestRegressions {
 	@GameTest(template = "issue9334_belt_funnel_interactions")
-	public static void brassFunnelsUnlockAfterSignalRemoval(CreateGameTestHelper helper) {
+	public static void brassFunnelsRecoverMissedSignalChanges(CreateGameTestHelper helper) {
 		BlockPos funnel = new BlockPos(7, 4, 6);
 		BlockPos beltFunnel = new BlockPos(9, 4, 6);
 		BlockPos source = new BlockPos(8, 4, 6);
@@ -49,9 +50,10 @@ public class TestRegressions {
 			.thenExecuteAfter(4, () -> {
 				helper.assertBlockProperty(funnel, AbstractFunnelBlock.POWERED, false);
 				helper.assertBlockProperty(beltFunnel, AbstractFunnelBlock.POWERED, false);
-				helper.setBlock(source, Blocks.REDSTONE_BLOCK);
+				helper.getLevel().setBlock(helper.absolutePos(source), Blocks.REDSTONE_BLOCK.defaultBlockState(),
+					Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 			})
-			.thenExecuteAfter(4, () -> {
+			.thenExecuteAfter(15, () -> {
 				helper.assertBlockProperty(funnel, AbstractFunnelBlock.POWERED, true);
 				helper.assertBlockProperty(beltFunnel, AbstractFunnelBlock.POWERED, true);
 				helper.getBlockEntity(BlockEntityTypes.BARREL, inventory).setItem(0, new ItemStack(Items.EMERALD));
@@ -68,6 +70,23 @@ public class TestRegressions {
 				helper.assertItemEntityPresent(Items.EMERALD, funnel, 2);
 			})
 			.thenSucceed();
+	}
+
+	@GameTest(template = "issue9334_belt_funnel_interactions")
+	public static void packageRetrievalIgnoresMalformedFilters(CreateGameTestHelper helper) {
+		var instruction = new FetchPackagesInstruction();
+		helper.assertTrue(instruction.getFilterForRegex().test("Depot A"), "Blank filter should match any address");
+
+		instruction.getData().putString("Text", "Depot *");
+		var depotFilter = instruction.getFilterForRegex();
+		helper.assertTrue(depotFilter.test("Depot A") && !depotFilter.test("Station A"), "Glob should filter addresses");
+
+		for (String invalid : new String[] {"[", "[[]"}) {
+			instruction.getData().putString("Text", invalid);
+			var filter = instruction.getFilterForRegex();
+			helper.assertTrue(!filter.test("Depot A") && !filter.test(""), "Invalid filter matched an address");
+		}
+		helper.succeed();
 	}
 
 	// https://github.com/Creators-of-Create/Create/issues/9615

@@ -3,6 +3,7 @@ package com.simibubi.create.foundation.utility;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
@@ -11,9 +12,14 @@ import com.google.common.cache.LoadingCache;
 import net.createmod.catnip.api.data.Glob;
 
 public class GlobCache {
+	// Keep the empty regex marker used by destination suggestions to skip invalid filters.
+	private static final Pattern INVALID_PATTERN = Pattern.compile("");
 	private static final CacheLoader<String, Pattern> LOADER = CacheLoader.from(globPattern -> {
-		String regex = Glob.toRegexPattern(globPattern, "");
-		return Pattern.compile(regex);
+		try {
+			return Pattern.compile(Glob.toRegexPattern(globPattern));
+		} catch (PatternSyntaxException ignored) {
+			return INVALID_PATTERN;
+		}
 	});
 	private static final LoadingCache<String, Pattern> GLOB_CACHE = CacheBuilder.newBuilder()
 		.expireAfterAccess(15, TimeUnit.MINUTES)
@@ -25,6 +31,7 @@ public class GlobCache {
 	}
 
 	public static Predicate<String> getPredicate(String globPattern) {
-		return get(globPattern).asMatchPredicate();
+		Pattern pattern = get(globPattern);
+		return pattern == INVALID_PATTERN ? value -> false : pattern.asMatchPredicate();
 	}
 }

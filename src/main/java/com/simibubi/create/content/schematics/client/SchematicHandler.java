@@ -299,15 +299,20 @@ public class SchematicHandler implements GuiLayer {
 			.handleRightClick();
 	}
 
-	public void onKeyInput(InputConstants.Key key, boolean pressed) {
-		if (!active || !AllKeys.TOOL_MENU.getKeybind().isActiveAndMatches(key))
-			return;
-		if (pressed && !selectionScreen.focused)
+	public boolean onToolMenuInput(InputConstants.Key key, boolean pressed) {
+		if (!active || selectionScreen == null)
+			return false;
+		var binding = AllKeys.TOOL_MENU.getKeybind();
+		if (pressed) {
+			if (!binding.isActiveAndMatches(key))
+				return false;
 			selectionScreen.focused = true;
-		if (!pressed && selectionScreen.focused) {
-			selectionScreen.focused = false;
+		} else {
+			if (!selectionScreen.focused || !binding.getKey().equals(key))
+				return false;
 			selectionScreen.onClose();
 		}
+		return true;
 	}
 
 	public boolean mouseScrolled(double delta) {

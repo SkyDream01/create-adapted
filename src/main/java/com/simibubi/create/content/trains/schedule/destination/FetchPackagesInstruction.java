@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map.Entry;
 import java.util.function.Predicate;
-import java.util.regex.PatternSyntaxException;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -103,7 +102,6 @@ public class FetchPackagesInstruction extends TextScheduleInstruction {
 			return null;
 
 		Predicate<String> regex = getFilterForRegex();
-		boolean anyMatch = false;
 		ArrayList<GlobalStation> validStations = new ArrayList<>();
 		Train train = runtime.train;
 
@@ -132,13 +130,8 @@ public class FetchPackagesInstruction extends TextScheduleInstruction {
 						continue;
 					if (PackageItem.matchAddress(stack, port.address))
 						continue;
-					try {
-						if (!regex.test(PackageItem.getAddress(stack)))
-							continue;
-						anyMatch = true;
+					if (regex.test(PackageItem.getAddress(stack)))
 						validStations.add(globalStation);
-					} catch (PatternSyntaxException ignored) {
-					}
 				}
 			}
 		}
@@ -152,8 +145,7 @@ public class FetchPackagesInstruction extends TextScheduleInstruction {
 
 		DiscoveredPath best = train.navigation.findPathTo(validStations, Double.MAX_VALUE);
 		if (best == null) {
-			if (anyMatch)
-				train.status.failedNavigation();
+			train.status.failedNavigation();
 			runtime.startCooldown();
 			return null;
 		}

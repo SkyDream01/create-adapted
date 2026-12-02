@@ -76,7 +76,7 @@ public class ItemStackHandler implements IItemHandlerModifiable {
 
 	@Override
 	public int getSlotLimit(int slot) {
-		return Item.DEFAULT_MAX_STACK_SIZE;
+		return Item.ABSOLUTE_MAX_STACK_SIZE;
 	}
 
 	protected int getStackLimit(int slot, ItemStack stack) {

@@ -101,8 +101,8 @@ public class FunnelBlockEntity extends SmartBlockEntity implements IHaveHovering
 			return;
 
 		BlockState state = getBlockState();
-		// Recover saved locks and signal changes that did not notify the funnel.
-		if (AbstractFunnelBlock.isFunnel(state) && state.getValue(AbstractFunnelBlock.POWERED))
+		// Recover saved state and signal changes that did not notify the funnel.
+		if (AbstractFunnelBlock.isFunnel(state))
 			AbstractFunnelBlock.refreshPoweredState(state, serverLevel, worldPosition);
 	}
 

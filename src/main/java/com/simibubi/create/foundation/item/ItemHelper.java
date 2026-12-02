@@ -126,7 +126,7 @@ public class ItemHelper {
 			}
 			int amount = inv.getAmountAsInt(slot);
 			if (amount > 0 && !resource.isEmpty()) {
-				fullness += (float) amount / Math.min(slotLimit, resource.getMaxStackSize());
+				fullness += Math.min(1f, (float) amount / Math.min(slotLimit, resource.getMaxStackSize()));
 				occupiedSlots++;
 			}
 		}

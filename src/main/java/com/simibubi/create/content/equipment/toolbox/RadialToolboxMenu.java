@@ -147,7 +147,16 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 	}
 
-	@Override public void tick() { ticksOpen++; super.tick(); }
+	@Override
+	public void tick() {
+		// The button can be released before the queued screen opens.
+		if (!ToolboxHandlerClient.isOpeningKeyDown()) {
+			onClose();
+			return;
+		}
+		ticksOpen++;
+		super.tick();
+	}
 
 	@Override
 	public void removed() {
@@ -242,11 +251,19 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 
 	@Override
 	public boolean keyReleased(KeyEvent event) {
-		if (AllKeys.TOOLBELT.getKeybind().isActiveAndMatches(InputConstants.getKey(event))) {
-			onClose();
-			return true;
-		}
-		return super.keyReleased(event);
+		return closeOnRelease(InputConstants.getKey(event)) || super.keyReleased(event);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		return closeOnRelease(InputConstants.Type.MOUSE.getOrCreate(event.button())) || super.mouseReleased(event);
+	}
+
+	private boolean closeOnRelease(InputConstants.Key key) {
+		if (!AllKeys.TOOLBELT.getKeybind().getKey().equals(key))
+			return false;
+		onClose();
+		return true;
 	}
 
 	public enum State { SELECT_BOX, SELECT_ITEM, SELECT_ITEM_UNEQUIP, DETACH }

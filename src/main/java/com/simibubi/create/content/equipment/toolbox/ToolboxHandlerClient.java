@@ -30,24 +30,30 @@ public class ToolboxHandlerClient {
 	static int COOLDOWN = 0;
 
 	public static void clientTick() {
-		if (COOLDOWN > 0 && !AllKeys.TOOLBELT.isPressed())
+		if (COOLDOWN > 0 && !isOpeningKeyDown())
 			COOLDOWN--;
+	}
+
+	static boolean isOpeningKeyDown() {
+		InputConstants.Key key = AllKeys.TOOLBELT.getKeybind().getKey();
+		return key.getType() == InputConstants.Type.MOUSE ? AllKeys.isMouseButtonDown(key.getValue())
+			: AllKeys.isKeyDown(key.getValue());
 	}
 
 	public static boolean onPickItem() {
 		return false;
 	}
 
-	public static void onKeyInput(InputConstants.Key key, boolean pressed) {
+	public static boolean onToolboxInput(InputConstants.Key key, boolean pressed) {
 		if (!pressed || !AllKeys.TOOLBELT.getKeybind().isActiveAndMatches(key) || COOLDOWN > 0)
-			return;
+			return false;
 
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.gameMode == null || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
-			return;
+			return false;
 		LocalPlayer player = mc.player;
 		if (player == null)
-			return;
+			return false;
 		Level level = player.level();
 
 		List<ToolboxBlockEntity> toolboxes = ToolboxHandler.getNearest(level, player, 8);
@@ -67,18 +73,19 @@ public class ToolboxHandlerClient {
 						RadialToolboxMenu.State.SELECT_ITEM_UNEQUIP, selected);
 					screen.prevSlot(data.getIntOr("Slot", 0));
 					ScreenOpener.open(screen);
-					return;
+					return true;
 				}
 			}
 			ScreenOpener.open(new RadialToolboxMenu(List.of(), RadialToolboxMenu.State.DETACH, null));
-			return;
+			return true;
 		}
 
 		if (toolboxes.isEmpty())
-			return;
+			return false;
 		ScreenOpener.open(toolboxes.size() == 1
 			? new RadialToolboxMenu(toolboxes, RadialToolboxMenu.State.SELECT_ITEM, toolboxes.getFirst())
 			: new RadialToolboxMenu(toolboxes, RadialToolboxMenu.State.SELECT_BOX, null));
+		return true;
 	}
 
 	public static void renderOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {

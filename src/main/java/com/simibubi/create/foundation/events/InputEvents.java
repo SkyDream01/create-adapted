@@ -40,12 +40,14 @@ public class InputEvents {
 
 	@SubscribeEvent
 	public static void onKeyInput(InputEvent.Key event) {
-		if (Minecraft.getInstance().gui.screen() != null)
-			return;
 		InputConstants.Key key = InputConstants.getKey(event.getKeyEvent());
 		boolean pressed = event.getAction() != InputConstants.RELEASE;
-		CreateClient.SCHEMATIC_HANDLER.onKeyInput(key, pressed);
-		ToolboxHandlerClient.onKeyInput(key, pressed);
+		boolean inGame = Minecraft.getInstance().gui.screen() == null;
+		if (inGame || !pressed)
+			CreateClient.SCHEMATIC_HANDLER.onToolMenuInput(key, pressed);
+		if (!inGame)
+			return;
+		ToolboxHandlerClient.onToolboxInput(key, pressed);
 		RadialWrenchHandler.onInput(key, pressed);
 	}
 
@@ -63,12 +65,18 @@ public class InputEvents {
 
 	@SubscribeEvent
 	public static void onMouseInput(InputEvent.MouseButton.Pre event) {
-		if (Minecraft.getInstance().gui.screen() != null)
-			return;
 		int button = event.getButton();
+		InputConstants.Key key = InputConstants.Type.MOUSE.getOrCreate(button);
 		boolean pressed = event.getAction() != InputConstants.RELEASE;
-		RadialWrenchHandler.onInput(InputConstants.Type.MOUSE.getOrCreate(button), pressed);
-		if (CreateClient.SCHEMATIC_HANDLER.onMouseInput(button, pressed)
+		if (Minecraft.getInstance().gui.screen() != null) {
+			if (!pressed)
+				CreateClient.SCHEMATIC_HANDLER.onToolMenuInput(key, false);
+			return;
+		}
+		RadialWrenchHandler.onInput(key, pressed);
+		if (CreateClient.SCHEMATIC_HANDLER.onToolMenuInput(key, pressed)
+			|| ToolboxHandlerClient.onToolboxInput(key, pressed)
+			|| CreateClient.SCHEMATIC_HANDLER.onMouseInput(button, pressed)
 			|| CreateClient.SCHEMATIC_AND_QUILL_HANDLER.onMouseInput(button, pressed))
 			event.setCanceled(true);
 	}

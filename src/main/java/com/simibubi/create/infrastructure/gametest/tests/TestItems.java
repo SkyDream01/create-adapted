@@ -26,6 +26,7 @@ import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -43,9 +44,12 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
 import com.simibubi.create.foundation.item.IItemHandler;
 import com.simibubi.create.foundation.item.ItemHandlerHelper;
+import com.simibubi.create.foundation.item.ItemHelper;
 
 @GameTestGroup(path = "items")
 public class TestItems {
@@ -392,8 +396,9 @@ public class TestItems {
 		ItemVaultBlockEntity vault = type.create(BlockPos.ZERO, state);
 		var inventory = vault.getInventoryOfBlock();
 		int lastSlot = inventory.getSlots() - 1;
-		ItemStack diamonds = new ItemStack(Items.DIAMOND, 7);
-		inventory.setStackInSlot(lastSlot, diamonds);
+		ItemStack diamonds = new ItemStack(Items.DIAMOND, Item.ABSOLUTE_MAX_STACK_SIZE);
+		diamonds.set(DataComponents.MAX_STACK_SIZE, Item.ABSOLUTE_MAX_STACK_SIZE);
+		helper.assertTrue(inventory.insertItem(lastSlot, diamonds, false).isEmpty(), "Vault rejected part of a valid stack");
 
 		CompoundTag saved = vault.saveWithoutMetadata(registries);
 		CompoundTag legacy = saved.copy();
@@ -404,6 +409,20 @@ public class TestItems {
 			var restored = reloaded.getInventoryOfBlock();
 			helper.assertTrue(ItemStack.matches(diamonds, restored.getStackInSlot(lastSlot)), "Vault lost its saved stack");
 		}
+		helper.succeed();
+	}
+
+	@GameTest(template = "vault_comparator_output")
+	public static void inventoryComparatorClampsOverfilledSlots(CreateGameTestHelper helper) {
+		ItemStack stack = new ItemStack(Items.DIAMOND, Item.ABSOLUTE_MAX_STACK_SIZE);
+		stack.set(DataComponents.MAX_STACK_SIZE, Item.ABSOLUTE_MAX_STACK_SIZE);
+		var inventory = new ItemStacksResourceHandler(NonNullList.of(ItemStack.EMPTY, stack)) {
+			@Override
+			protected int getCapacity(int slot, ItemResource resource) {
+				return Item.DEFAULT_MAX_STACK_SIZE;
+			}
+		};
+		helper.assertValueEqual(ItemHelper.calcRedstoneFromInventory(inventory), 15, "signal from an overfilled slot");
 		helper.succeed();
 	}
 
