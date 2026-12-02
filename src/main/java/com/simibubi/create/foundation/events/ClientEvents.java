@@ -8,6 +8,7 @@ import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorConnectio
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorInteractionHandler;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRenderer;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRidingHandler;
+import com.simibubi.create.content.kinetics.fan.AirCurrent;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelConnectionHandler;
 import com.simibubi.create.content.logistics.depot.EjectorTargetHandler;
 import com.simibubi.create.content.logistics.packagePort.PackagePortTargetSelectionHandler;
@@ -55,6 +56,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollVa
 import com.simibubi.create.foundation.item.TooltipModifier;
 import com.simibubi.create.foundation.recipe.CreateRecipeClientCache;
 import com.simibubi.create.foundation.render.SelectionBoxRenderer;
+import com.simibubi.create.foundation.sound.SoundScapes;
 import com.simibubi.create.foundation.utility.ServerSpeedProvider;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.infrastructure.command.AllCommands;
@@ -144,6 +146,11 @@ public class ClientEvents {
 		CouplingHandlerClient.tick();
 		ContraptionPlayerPassengerRotation.tick();
 		CameraDistanceModifier.tick();
+		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.level != null && !minecraft.isPaused()) {
+			SoundScapes.tick();
+			AirCurrent.Client.tickClientPlayerSounds();
+		}
 	}
 
 	@SubscribeEvent
@@ -177,6 +184,8 @@ public class ClientEvents {
 		if (event.getLevel().isClientSide()) {
 			CreateClient.SOUL_PULSE_EFFECT_HANDLER.refresh();
 			CreateRecipeClientCache.clear();
+			SoundScapes.invalidateAll();
+			AirCurrent.Client.stopPlayerSound();
 		}
 	}
 

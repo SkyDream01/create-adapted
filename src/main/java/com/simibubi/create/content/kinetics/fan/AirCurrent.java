@@ -392,11 +392,19 @@ public class AirCurrent {
 		}
 
 		public static void tickClientPlayerSounds() {
-			if (!isClientPlayerInAirCurrent && flyingSound != null)
+			if (!isClientPlayerInAirCurrent && flyingSound != null) {
+				flyingSound.fadeOut();
 				if (flyingSound.isFaded())
-					flyingSound.stopSound();
-				else
-					flyingSound.fadeOut();
+					stopPlayerSound();
+			}
+			isClientPlayerInAirCurrent = false;
+		}
+
+		public static void stopPlayerSound() {
+			if (flyingSound != null) {
+				flyingSound.stopSound();
+				flyingSound = null;
+			}
 			isClientPlayerInAirCurrent = false;
 		}
 	}

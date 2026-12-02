@@ -5,10 +5,10 @@ import java.util.Locale;
 import java.util.function.Function;
 
 import org.jspecify.annotations.Nullable;
+import org.lwjgl.sdl.SDLMouse;
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.api.client.platform.ModClientHooksHelper;
@@ -59,9 +59,10 @@ public class FabricClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public boolean isKeyPressed(KeyMapping mapping) {
-		int keyCode = KeyMappingHelper.getBoundKeyOf(mapping).getValue();
-		Window window = Minecraft.getInstance().getWindow();
-		return InputConstants.isKeyDown(keyCode);
+		InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(mapping);
+		return key.getType() == InputConstants.Type.MOUSE
+			? (SDLMouse.SDL_GetMouseState(null, null) & (1 << (key.getValue() - 1))) != 0
+			: InputConstants.isKeyDown(key.getValue());
 	}
 
 	@Override

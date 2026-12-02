@@ -135,7 +135,6 @@ public class DeployTool extends PlacementToolBase {
 
 		schematicHandler.getTransformation()
 			.moveTo(target);
-		schematicHandler.markDirty();
 		schematicHandler.deploy();
 		return true;
 	}

@@ -206,14 +206,14 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 				tooltip(graphics, List.of(entry.isEmpty()
 					? CreateLang.translate("gui.stock_ticker.empty_category_name_placeholder").component()
 					: entry.getHoverName(), clickToEdit), mouseX, mouseY);
-				if (click == 0)
+				if (click == InputConstants.MOUSE_BUTTON_LEFT)
 					startEditing(i);
 				return true;
 			}
 
 			if (x > 140 && x <= 156 && y > 0 && y <= 16) {
 				tooltip(graphics, List.of(CreateLang.translate("gui.stock_ticker.delete_category").component()), mouseX, mouseY);
-				if (click == 0) {
+				if (click == InputConstants.MOUSE_BUTTON_LEFT) {
 					if (!entry.isEmpty())
 						ClientNetworkHelper.INSTANCE.sendToServer(
 							new StockKeeperCategoryRefundPacket(menu.contentHolder.getBlockPos(), entry));
@@ -225,7 +225,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 
 			if (x > 158 && x < 170 && y > 1 && y <= 10 && i > 0) {
 				tooltip(graphics, List.of(CreateLang.translateDirect("gui.schedule.move_up")), mouseX, mouseY);
-				if (click == 0) {
+				if (click == InputConstants.MOUSE_BUTTON_LEFT) {
 					schedule.remove(i);
 					schedule.add(isShiftDown() ? 0 : i - 1, entry);
 					init();
@@ -235,7 +235,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 
 			if (x > 158 && x < 170 && y > 10 && y <= 20 && i < schedule.size() - 1) {
 				tooltip(graphics, List.of(CreateLang.translateDirect("gui.schedule.move_down")), mouseX, mouseY);
-				if (click == 0) {
+				if (click == InputConstants.MOUSE_BUTTON_LEFT) {
 					schedule.remove(i);
 					schedule.add(isShiftDown() ? schedule.size() : i + 1, entry);
 					init();
@@ -247,7 +247,7 @@ public class StockKeeperCategoryScreen extends AbstractSimiContainerScreen<Stock
 
 		if (x > 0 && x <= 16 && y > 0 && y <= 16) {
 			tooltip(graphics, List.of(CreateLang.translate("gui.stock_ticker.new_category").component()), mouseX, mouseY);
-			if (click == 0) {
+			if (click == InputConstants.MOUSE_BUTTON_LEFT) {
 				playUiSound(SoundEvents.UI_BUTTON_CLICK.value(), 1, 1);
 				startEditing(-1);
 			}

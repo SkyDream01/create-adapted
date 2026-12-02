@@ -22,6 +22,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.DyeColor;
@@ -206,7 +207,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		int selected = scrollMode ? scrollSlot : hoveredSlot;
-		if (event.button() == 0) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			if (selected == DEPOSIT) { closeWithCooldown(); return true; }
 			if (state == State.SELECT_BOX && selected >= 0 && selected < toolboxes.size()) {
 				state = State.SELECT_ITEM; selectedBox = toolboxes.get(selected); return true;
@@ -214,7 +215,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 			if ((state == State.DETACH || state == State.SELECT_ITEM || state == State.SELECT_ITEM_UNEQUIP)
 				&& (selected == UNEQUIP || selected >= 0)) { closeWithCooldown(); return true; }
 		}
-		if (event.button() == 1 && state == State.SELECT_ITEM && toolboxes.size() > 1) {
+		if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && state == State.SELECT_ITEM && toolboxes.size() > 1) {
 			state = State.SELECT_BOX; return true;
 		}
 		return super.mouseClicked(event, doubleClick);
@@ -233,7 +234,7 @@ public class RadialToolboxMenu extends AbstractSimiScreen {
 				scrollMode = true;
 				scrollSlot = i;
 				mouseClicked(new MouseButtonEvent(0, 0,
-					new net.minecraft.client.input.MouseButtonInfo(0, event.modifiers())), false);
+					new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, event.modifiers())), false);
 				return true;
 			}
 		return super.keyPressed(event);

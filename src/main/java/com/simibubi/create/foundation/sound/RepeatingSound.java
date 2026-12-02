@@ -32,7 +32,7 @@ public class RepeatingSound {
 		Vec3 meanPos = scape.getMeanPos();
 
 		world.playLocalSound(meanPos.x, meanPos.y, meanPos.z, event, SoundSource.AMBIENT,
-			scape.getVolume() * relativeVolume, sharedPitch, true);
+			scape.getVolume() * relativeVolume, sharedPitch, false);
 	}
 
 }

@@ -39,6 +39,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -92,6 +93,17 @@ public class FunnelBlockEntity extends SmartBlockEntity implements IHaveHovering
 			return state.getValue(FunnelBlock.EXTRACTING) ? Mode.EXTRACT : Mode.COLLECT;
 
 		return Mode.INVALID;
+	}
+
+	@Override
+	public void lazyTick() {
+		if (!(level instanceof ServerLevel serverLevel))
+			return;
+
+		BlockState state = getBlockState();
+		// Recover saved locks and signal changes that did not notify the funnel.
+		if (AbstractFunnelBlock.isFunnel(state) && state.getValue(AbstractFunnelBlock.POWERED))
+			AbstractFunnelBlock.refreshPoweredState(state, serverLevel, worldPosition);
 	}
 
 	@Override
@@ -265,10 +277,9 @@ public class FunnelBlockEntity extends SmartBlockEntity implements IHaveHovering
 	public int getAmountToExtract() {
 		if (!supportsAmountOnFilter())
 			return 64;
-		int amountToExtract = invManipulation.getAmountFromFilter();
 		if (!filtering.isActive())
-			amountToExtract = 1;
-		return amountToExtract;
+			return 1;
+		return filtering.anyAmount() ? Item.ABSOLUTE_MAX_STACK_SIZE : filtering.getAmount();
 	}
 
 	public ExtractionCountMode getModeToExtract() {

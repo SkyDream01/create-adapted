@@ -2,6 +2,10 @@ package com.simibubi.create.infrastructure.gametest.tests;
 
 import static com.simibubi.create.infrastructure.gametest.CreateGameTestHelper.TEN_SECONDS;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.logistics.funnel.AbstractFunnelBlock;
+import com.simibubi.create.content.logistics.funnel.BeltFunnelBlock;
+import com.simibubi.create.content.logistics.funnel.FunnelBlock;
 import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 
@@ -12,11 +16,60 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import com.simibubi.create.infrastructure.gametest.GameTest;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 @GameTestGroup(path = "regressions")
 public class TestRegressions {
+	@GameTest(template = "issue9334_belt_funnel_interactions")
+	public static void brassFunnelsUnlockAfterSignalRemoval(CreateGameTestHelper helper) {
+		BlockPos funnel = new BlockPos(7, 4, 6);
+		BlockPos beltFunnel = new BlockPos(9, 4, 6);
+		BlockPos source = new BlockPos(8, 4, 6);
+		BlockPos inventory = funnel.below();
+		helper.setBlock(inventory, Blocks.BARREL);
+		helper.setBlock(beltFunnel.below(), AllBlocks.DEPOT.get());
+		helper.setBlock(funnel, AllBlocks.BRASS_FUNNEL.getDefaultState()
+			.setValue(FunnelBlock.FACING, Direction.UP)
+			.setValue(FunnelBlock.EXTRACTING, true));
+		helper.setBlock(beltFunnel, AllBlocks.BRASS_BELT_FUNNEL.getDefaultState()
+			.setValue(BeltFunnelBlock.SHAPE, BeltFunnelBlock.Shape.PULLING));
+
+		helper.startSequence()
+			.thenExecute(() -> helper.setBlock(source, Blocks.REDSTONE_BLOCK))
+			.thenExecuteAfter(4, () -> {
+				helper.assertBlockProperty(funnel, AbstractFunnelBlock.POWERED, true);
+				helper.assertBlockPresent(AllBlocks.BRASS_BELT_FUNNEL.get(), beltFunnel);
+				helper.assertBlockProperty(beltFunnel, AbstractFunnelBlock.POWERED, true);
+				helper.setBlock(source, Blocks.AIR);
+			})
+			.thenExecuteAfter(4, () -> {
+				helper.assertBlockProperty(funnel, AbstractFunnelBlock.POWERED, false);
+				helper.assertBlockProperty(beltFunnel, AbstractFunnelBlock.POWERED, false);
+				helper.setBlock(source, Blocks.REDSTONE_BLOCK);
+			})
+			.thenExecuteAfter(4, () -> {
+				helper.assertBlockProperty(funnel, AbstractFunnelBlock.POWERED, true);
+				helper.assertBlockProperty(beltFunnel, AbstractFunnelBlock.POWERED, true);
+				helper.getBlockEntity(BlockEntityTypes.BARREL, inventory).setItem(0, new ItemStack(Items.EMERALD));
+			})
+			.thenExecuteAfter(4, () -> {
+				helper.assertContainerContains(inventory, Items.EMERALD);
+				helper.getLevel().setBlock(helper.absolutePos(source), Blocks.AIR.defaultBlockState(),
+					Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+			})
+			.thenExecuteAfter(15, () -> {
+				helper.assertBlockProperty(funnel, AbstractFunnelBlock.POWERED, false);
+				helper.assertBlockProperty(beltFunnel, AbstractFunnelBlock.POWERED, false);
+				helper.assertContainerEmpty(inventory);
+				helper.assertItemEntityPresent(Items.EMERALD, funnel, 2);
+			})
+			.thenSucceed();
+	}
+
 	// https://github.com/Creators-of-Create/Create/issues/9615
 	@GameTest(template = "issue9615_efficient_deployers", timeoutTicks = TEN_SECONDS)
 	public static void issue9615_efficientDeployers(CreateGameTestHelper helper) {

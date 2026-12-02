@@ -1,5 +1,6 @@
 package com.simibubi.create.foundation.events;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllBlocks;
@@ -41,9 +42,11 @@ public class InputEvents {
 	public static void onKeyInput(InputEvent.Key event) {
 		if (Minecraft.getInstance().gui.screen() != null)
 			return;
-		CreateClient.SCHEMATIC_HANDLER.onKeyInput(event.getKey(), event.getAction() != 0);
-		ToolboxHandlerClient.onKeyInput(event.getKey(), event.getAction() != 0);
-		RadialWrenchHandler.onKeyInput(event.getKey(), event.getAction() != 0);
+		InputConstants.Key key = InputConstants.getKey(event.getKeyEvent());
+		boolean pressed = event.getAction() != InputConstants.RELEASE;
+		CreateClient.SCHEMATIC_HANDLER.onKeyInput(key, pressed);
+		ToolboxHandlerClient.onKeyInput(key, pressed);
+		RadialWrenchHandler.onInput(key, pressed);
 	}
 
 	@SubscribeEvent
@@ -63,8 +66,8 @@ public class InputEvents {
 		if (Minecraft.getInstance().gui.screen() != null)
 			return;
 		int button = event.getButton();
-		boolean pressed = event.getAction() != 0;
-		RadialWrenchHandler.onKeyInput(button, pressed);
+		boolean pressed = event.getAction() != InputConstants.RELEASE;
+		RadialWrenchHandler.onInput(InputConstants.Type.MOUSE.getOrCreate(button), pressed);
 		if (CreateClient.SCHEMATIC_HANDLER.onMouseInput(button, pressed)
 			|| CreateClient.SCHEMATIC_AND_QUILL_HANDLER.onMouseInput(button, pressed))
 			event.setCanceled(true);

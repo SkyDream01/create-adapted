@@ -306,8 +306,10 @@ public class MechanicalMixerBlockEntity extends BasinOperatingBlockEntity {
 	public void tickAudio() {
 		super.tickAudio();
 
-		// SoundEvents.BLOCK_STONE_BREAK
-		boolean slow = Math.abs(getSpeed()) < 65;
+		float speed = Math.abs(getSpeed());
+		if (!running || speed == 0 || !isSpeedRequirementFulfilled())
+			return;
+		boolean slow = speed < 65;
 		if (slow && AnimationTickHolder.getTicks() % 2 == 0)
 			return;
 		if (runningTicks == 20)

@@ -9,10 +9,10 @@ import java.util.function.Supplier;
 
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jspecify.annotations.Nullable;
+import org.lwjgl.sdl.SDLMouse;
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline.Builder;
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -71,9 +71,13 @@ public class NeoForgeClientHooksHelper implements ModClientHooksHelper {
 
 	@Override
 	public boolean isKeyPressed(KeyMapping mapping) {
-		int keyCode = mapping.getKey().getValue();
-		Window window = Minecraft.getInstance().getWindow();
-		return InputConstants.isKeyDown(keyCode) && mapping.isConflictContextAndModifierActive();
+		if (!mapping.isConflictContextAndModifierActive())
+			return false;
+
+		InputConstants.Key key = mapping.getKey();
+		return key.getType() == InputConstants.Type.MOUSE
+			? (SDLMouse.SDL_GetMouseState(null, null) & (1 << (key.getValue() - 1))) != 0
+			: InputConstants.isKeyDown(key.getValue());
 	}
 
 	@Override

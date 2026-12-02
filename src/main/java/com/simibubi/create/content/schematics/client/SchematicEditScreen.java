@@ -160,7 +160,6 @@ public class SchematicEditScreen extends AbstractSimiScreen {
 			}
 			handler.getTransformation()
 				.init(newLocation, settings, handler.getBounds());
-			handler.markDirty();
 			handler.deploy();
 		} catch (NumberFormatException ignored) {
 		}

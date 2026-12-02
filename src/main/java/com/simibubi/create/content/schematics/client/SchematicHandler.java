@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import com.google.common.collect.ImmutableList;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
@@ -55,15 +56,12 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 
 public class SchematicHandler implements GuiLayer {
 
-	private static final int SYNC_DELAY = 10;
-
 	private String displayedSchematic;
 	private SchematicTransformation transformation;
 	private AABB bounds;
 	private boolean deployed;
 	private boolean active;
 	private ToolType currentTool;
-	private int syncCooldown;
 	private int activeHotbarSlot;
 	private ItemStack activeSchematicItem;
 	private AABBOutline outline;
@@ -98,7 +96,6 @@ public class SchematicHandler implements GuiLayer {
 		ItemStack stack = findSchematicInHand(player);
 		if (stack == null) {
 			active = false;
-			syncCooldown = 0;
 			if (!activeSchematicItem.isEmpty() && itemLost(player)) {
 				activeHotbarSlot = 0;
 				activeSchematicItem = ItemStack.EMPTY;
@@ -113,11 +110,6 @@ public class SchematicHandler implements GuiLayer {
 		if (!active)
 			return;
 
-		if (syncCooldown > 0)
-			syncCooldown--;
-		if (syncCooldown == 1)
-			sync();
-
 		selectionScreen.update();
 		currentTool.getTool()
 			.updateSelection();
@@ -126,7 +118,6 @@ public class SchematicHandler implements GuiLayer {
 	private void clearActiveState() {
 		active = false;
 		deployed = false;
-		syncCooldown = 0;
 		activeHotbarSlot = 0;
 		activeSchematicItem = ItemStack.EMPTY;
 		displayedSchematic = null;
@@ -294,7 +285,7 @@ public class SchematicHandler implements GuiLayer {
 	}
 
 	public boolean onMouseInput(int button, boolean pressed) {
-		if (!active || !pressed || button != 1)
+		if (!active || !pressed || button != InputConstants.MOUSE_BUTTON_RIGHT)
 			return false;
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.player.isShiftKeyDown())
@@ -308,8 +299,8 @@ public class SchematicHandler implements GuiLayer {
 			.handleRightClick();
 	}
 
-	public void onKeyInput(int key, boolean pressed) {
-		if (!active || !AllKeys.TOOL_MENU.doesModifierAndCodeMatch(key))
+	public void onKeyInput(InputConstants.Key key, boolean pressed) {
+		if (!active || !AllKeys.TOOL_MENU.getKeybind().isActiveAndMatches(key))
 			return;
 		if (pressed && !selectionScreen.focused)
 			selectionScreen.focused = true;
@@ -352,7 +343,7 @@ public class SchematicHandler implements GuiLayer {
 	}
 
 	public void markDirty() {
-		syncCooldown = SYNC_DELAY;
+		sync();
 	}
 
 	public void sync() {
@@ -397,6 +388,7 @@ public class SchematicHandler implements GuiLayer {
 				this::equip);
 		}
 		deployed = true;
+		sync();
 		if (renderers[0] == null)
 			setupRenderer();
 	}
@@ -406,14 +398,20 @@ public class SchematicHandler implements GuiLayer {
 	}
 
 	public void printInstantly() {
-		if (activeSchematicItem.isEmpty())
+		if (activeSchematicItem.isEmpty() || !deployed)
 			return;
-		ClientNetworkHelper.INSTANCE.sendToServer(new SchematicPlacePacket(activeSchematicItem.copy()));
+		StructurePlaceSettings settings = transformation.toSettings();
+		ItemStack blueprint = activeSchematicItem.copy();
+		blueprint.set(AllDataComponents.SCHEMATIC_DEPLOYED, true);
+		blueprint.set(AllDataComponents.SCHEMATIC_ANCHOR, transformation.getAnchor());
+		blueprint.set(AllDataComponents.SCHEMATIC_ROTATION, settings.getRotation());
+		blueprint.set(AllDataComponents.SCHEMATIC_MIRROR, settings.getMirror());
+		ClientNetworkHelper.INSTANCE.sendToServer(new SchematicPlacePacket(blueprint));
 		activeSchematicItem.set(AllDataComponents.SCHEMATIC_DEPLOYED, false);
 		SchematicInstances.clearHash(activeSchematicItem);
 		active = false;
 		deployed = false;
-		markDirty();
+		sync();
 	}
 
 	public boolean isActive() {

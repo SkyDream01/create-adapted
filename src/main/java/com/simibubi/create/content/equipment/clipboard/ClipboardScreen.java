@@ -10,6 +10,7 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import org.jetbrains.annotations.Nullable;
 
 import com.google.common.collect.Lists;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.AllSoundEvents;
@@ -392,15 +393,15 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int pKeyCode = event.key();
-		if (pKeyCode == 266) {
+		if (pKeyCode == InputConstants.KEY_PAGEUP) {
 			backward.onPress(event);
 			return true;
 		}
-		if (pKeyCode == 267) {
+		if (pKeyCode == InputConstants.KEY_PAGEDOWN) {
 			forward.onPress(event);
 			return true;
 		}
-		if (editingIndex != -1 && pKeyCode != 256) {
+		if (editingIndex != -1 && pKeyCode != InputConstants.KEY_ESCAPE) {
 			keyPressedWhileEditing(event);
 			clearDisplayCache();
 			return true;
@@ -438,8 +439,8 @@ public class ClipboardScreen extends AbstractSimiScreen {
 			return true;
 		} else {
 			switch (pKeyCode) {
-			case 257:
-			case 335:
+			case InputConstants.KEY_RETURN:
+			case InputConstants.KEY_NUMPADENTER:
 				if (event.hasShiftDown()) {
 					editContext.insertText("\n");
 					return true;
@@ -459,7 +460,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 				}
 				editingIndex = -1;
 				return true;
-			case 259:
+			case InputConstants.KEY_BACKSPACE:
 				if (currentEntries.get(editingIndex).text.getString()
 					.isEmpty() && currentEntries.size() > 1) {
 					currentEntries.remove(editingIndex);
@@ -475,7 +476,7 @@ public class ClipboardScreen extends AbstractSimiScreen {
 				}
 				editContext.removeCharsFromCursor(-1);
 				return true;
-			case 261:
+			case InputConstants.KEY_DELETE:
 				if (event.hasControlDown()) {
 					int prevPos = editContext.getCursorPos();
 					editContext.moveByWords(1);
@@ -485,30 +486,30 @@ public class ClipboardScreen extends AbstractSimiScreen {
 				}
 				editContext.removeCharsFromCursor(1);
 				return true;
-			case 262:
+			case InputConstants.KEY_RIGHT:
 				if (event.hasControlDown()) {
 					editContext.moveByWords(1, event.hasShiftDown());
 					return true;
 				}
 				editContext.moveByChars(1, event.hasShiftDown());
 				return true;
-			case 263:
+			case InputConstants.KEY_LEFT:
 				if (event.hasControlDown()) {
 					editContext.moveByWords(-1, event.hasShiftDown());
 					return true;
 				}
 				editContext.moveByChars(-1, event.hasShiftDown());
 				return true;
-			case 264:
+			case InputConstants.KEY_DOWN:
 				keyDown(event.hasShiftDown());
 				return true;
-			case 265:
+			case InputConstants.KEY_UP:
 				keyUp(event.hasShiftDown());
 				return true;
-			case 268:
+			case InputConstants.KEY_HOME:
 				keyHome(event.hasShiftDown());
 				return true;
-			case 269:
+			case InputConstants.KEY_END:
 				keyEnd(event.hasShiftDown());
 				return true;
 			default:
@@ -578,10 +579,9 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		double pMouseX = event.x();
 		double pMouseY = event.y();
-		int pButton = event.button();
 		if (super.mouseClicked(event, doubleClick))
 			return true;
-		if (pButton != 0)
+		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT)
 			return true;
 
 		if (hoveredEntry != -1) {
@@ -659,10 +659,9 @@ public class ClipboardScreen extends AbstractSimiScreen {
 	public boolean mouseDragged(MouseButtonEvent event, double pDragX, double pDragY) {
 		double pMouseX = event.x();
 		double pMouseY = event.y();
-		int pButton = event.button();
 		if (super.mouseDragged(event, pDragX, pDragY))
 			return true;
-		if (pButton != 0)
+		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT)
 			return true;
 		if (editingIndex == -1)
 			return false;

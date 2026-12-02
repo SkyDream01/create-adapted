@@ -628,6 +628,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 		if (editingCondition != null || editingDestination != null)
 			return false;
 
+		boolean leftClick = click == InputConstants.MOUSE_BUTTON_LEFT;
 		Component empty = CommonComponents.EMPTY;
 
 		int mx = (int) mouseX;
@@ -662,7 +663,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				components.add(empty);
 				components.add(clickToEdit);
 				renderActionTooltip(graphics, components, mx, my);
-				if (click == 0)
+				if (leftClick)
 					startEditing(entry.instruction, confirmed -> {
 						if (confirmed)
 							entry.instruction = editingDestination;
@@ -674,7 +675,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				if (y > 0 && y <= 14) {
 					renderActionTooltip(graphics,
 						ImmutableList.of(CreateLang.translateDirect("gui.schedule.remove_entry")), mx, my);
-					if (click == 0) {
+					if (leftClick) {
 						entries.remove(entry);
 						init();
 					}
@@ -683,7 +684,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				if (y > cardHeight - 14) {
 					renderActionTooltip(graphics,
 						ImmutableList.of(CreateLang.translateDirect("gui.schedule.duplicate")), mx, my);
-					if (click == 0) {
+					if (leftClick) {
 						entries.add(entries.indexOf(entry), entry.clone(minecraft.level.registryAccess()));
 						init();
 					}
@@ -695,7 +696,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				if (y > 7 && y <= 20 && i > 0) {
 					renderActionTooltip(graphics, ImmutableList.of(CreateLang.translateDirect("gui.schedule.move_up")),
 						mx, my);
-					if (click == 0) {
+					if (leftClick) {
 						entries.remove(entry);
 						entries.add(i - 1, entry);
 						init();
@@ -705,7 +706,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				if (y > 20 && y <= 33 && i < entries.size() - 1) {
 					renderActionTooltip(graphics,
 						ImmutableList.of(CreateLang.translateDirect("gui.schedule.move_down")), mx, my);
-					if (click == 0) {
+					if (leftClick) {
 						entries.remove(entry);
 						entries.add(i + 1, entry);
 						init();
@@ -719,13 +720,13 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				float chaseTarget = horizontalScrolls.get(i)
 					.getChaseTarget();
 				if (x > 12 && x <= 19 && !Mth.equal(chaseTarget, 0)) {
-					if (click == 0)
+					if (leftClick)
 						horizontalScrolls.get(i)
 							.chase(chaseTarget - 1, 0.5f, Chaser.EXP);
 					return true;
 				}
 				if (x > 177 && x <= 184 && !Mth.equal(chaseTarget, entry.conditions.size() - 1)) {
-					if (click == 0)
+					if (leftClick)
 						horizontalScrolls.get(i)
 							.chase(chaseTarget + 1, 0.5f, Chaser.EXP);
 					return true;
@@ -762,12 +763,12 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 					if (canRemove)
 						components.add(rClickToDelete);
 					renderActionTooltip(graphics, components, mx, my);
-					if (canRemove && click == 1) {
+					if (canRemove && click == InputConstants.MOUSE_BUTTON_RIGHT) {
 						conditions.remove(row);
 						if (conditions.isEmpty())
 							columns.remove(conditions);
 					}
-					if (click == 0)
+					if (leftClick)
 						startEditing(condition, confirmed -> {
 							conditions.remove(row);
 							if (confirmed) {
@@ -783,7 +784,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 				if (y > 18 * conditions.size() && y <= 18 * conditions.size() + 10 && x >= w / 2 - 5 && x < w / 2 + 5) {
 					renderActionTooltip(graphics,
 						ImmutableList.of(CreateLang.translateDirect("gui.schedule.add_condition")), mx, my);
-					if (click == 0)
+					if (leftClick)
 						startEditing(new ScheduledDelay(), confirmed -> {
 							if (confirmed)
 								conditions.add(editingCondition);
@@ -799,7 +800,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 
 			renderActionTooltip(graphics,
 				ImmutableList.of(CreateLang.translateDirect("gui.schedule.alternative_condition")), mx, my);
-			if (click == 0)
+			if (leftClick)
 				startEditing(new ScheduledDelay(), confirmed -> {
 					if (!confirmed)
 						return;
@@ -814,7 +815,7 @@ public class ScheduleScreen extends AbstractSimiContainerScreen<ScheduleMenu> {
 			return false;
 
 		renderActionTooltip(graphics, ImmutableList.of(CreateLang.translateDirect("gui.schedule.add_entry")), mx, my);
-		if (click == 0)
+		if (leftClick)
 			startEditing(new DestinationInstruction(), confirmed -> {
 				if (!confirmed)
 					return;

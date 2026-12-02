@@ -8,6 +8,7 @@ import static com.simibubi.create.foundation.gui.AllGuiTextures.TOOLBELT_SELECTE
 import java.util.Comparator;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllKeys;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 
@@ -37,8 +38,8 @@ public class ToolboxHandlerClient {
 		return false;
 	}
 
-	public static void onKeyInput(int key, boolean pressed) {
-		if (!pressed || !AllKeys.TOOLBELT.doesModifierAndCodeMatch(key) || COOLDOWN > 0)
+	public static void onKeyInput(InputConstants.Key key, boolean pressed) {
+		if (!pressed || !AllKeys.TOOLBELT.getKeybind().isActiveAndMatches(key) || COOLDOWN > 0)
 			return;
 
 		Minecraft mc = Minecraft.getInstance();

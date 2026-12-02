@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.redstone.Orientation;
 
 public abstract class AbstractFunnelBlock extends Block
 	implements IBE<FunnelBlockEntity>, IWrenchable, ProperWaterloggedBlock {
@@ -73,9 +74,9 @@ public abstract class AbstractFunnelBlock extends Block
 		super.createBlockStateDefinition(builder.add(POWERED, WATERLOGGED));
 	}
 
+	@Override
 	public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
-		net.minecraft.world.level.redstone.Orientation orientation,
-								boolean isMoving) {
+		Orientation orientation, boolean isMoving) {
 		if (level.isClientSide())
 			return;
 		InvManipulationBehaviour behaviour = BlockEntityBehaviour.get(level, pos, InvManipulationBehaviour.TYPE);
@@ -87,10 +88,14 @@ public abstract class AbstractFunnelBlock extends Block
 	}
 
 	@Override
-	public void tick(BlockState state, ServerLevel worldIn, BlockPos pos, RandomSource r) {
-		boolean previouslyPowered = state.getValue(POWERED);
-		if (previouslyPowered != worldIn.hasNeighborSignal(pos))
-			worldIn.setBlock(pos, state.cycle(POWERED), Block.UPDATE_CLIENTS);
+	public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+		refreshPoweredState(state, level, pos);
+	}
+
+	static void refreshPoweredState(BlockState state, ServerLevel level, BlockPos pos) {
+		boolean powered = level.hasNeighborSignal(pos);
+		if (state.getValue(POWERED) != powered)
+			level.setBlock(pos, state.setValue(POWERED, powered), Block.UPDATE_CLIENTS);
 	}
 
 	public static ItemStack tryInsert(Level worldIn, BlockPos pos, ItemStack toInsert, boolean simulate) {

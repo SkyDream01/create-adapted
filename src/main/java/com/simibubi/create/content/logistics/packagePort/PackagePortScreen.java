@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableList;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlockEntity;
 import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.foundation.gui.AllIcons;
@@ -164,7 +165,8 @@ public class PackagePortScreen extends AbstractSimiContainerScreen<PackagePortMe
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		boolean hitEnter = getFocused() instanceof EditBox && (event.key() == 257 || event.key() == 335);
+		boolean hitEnter = getFocused() instanceof EditBox
+			&& (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER);
 		if (hitEnter && addressBox.isFocused()) {
 			addressBox.setFocused(false);
 			return true;

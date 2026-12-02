@@ -13,7 +13,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.settings.KeyModifier;
 
 @EventBusSubscriber(Dist.CLIENT)
 public enum AllKeys {
@@ -85,20 +84,6 @@ public enum AllKeys {
 		return keybind.getTranslatedKeyMessage()
 			.getString()
 			.toUpperCase();
-	}
-
-	public boolean doesModifierAndCodeMatch(int code) {
-		boolean codeMatches = code == keybind.getKey().getValue();
-
-		boolean modifierMatches;
-		KeyModifier modifier = keybind.getKeyModifier();
-		if (modifier == KeyModifier.NONE) {
-			modifierMatches = true;
-		} else {
-			modifierMatches = KeyModifier.getActiveModifiers().contains(modifier);
-		}
-
-		return codeMatches && modifierMatches;
 	}
 
 	public static boolean isKeyDown(int key) {

@@ -1,14 +1,12 @@
 package com.simibubi.create.foundation.sound;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-import com.simibubi.create.foundation.sound.SoundScapes.AmbienceGroup;
-import com.simibubi.create.foundation.sound.SoundScapes.PitchGroup;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
-import net.createmod.catnip.api.client.animation.AnimationTickHolder;
-import net.createmod.catnip.api.math.VecHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -17,79 +15,72 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 class SoundScape {
-	List<ContinuousSound> continuous;
-	List<RepeatingSound> repeating;
-	private float pitch;
-	private AmbienceGroup group;
-	private Vec3 meanPos;
-	private PitchGroup pitchGroup;
+	private final List<ContinuousSound> continuous = new ArrayList<>();
+	private final List<RepeatingSound> repeating = new ArrayList<>();
+	// Block entities report sources before the client finishes the tick.
+	private final Set<BlockPos> sources = new HashSet<>();
+	private final float pitch;
+	private Vec3 meanPos = Vec3.ZERO;
+	private int soundCount;
 
-	public SoundScape(float pitch, AmbienceGroup group) {
-		this.pitchGroup = SoundScapes.getGroupFromPitch(pitch);
+	public SoundScape(float pitch) {
 		this.pitch = pitch;
-		this.group = group;
-		continuous = new ArrayList<>();
-		repeating = new ArrayList<>();
 	}
 
 	public SoundScape continuous(SoundEvent sound, float relativeVolume, float relativePitch) {
-		return add(new ContinuousSound(sound, this, pitch * relativePitch, relativeVolume));
+		continuous.add(new ContinuousSound(sound, this, pitch * relativePitch, relativeVolume));
+		return this;
 	}
 
 	public SoundScape repeating(SoundEvent sound, float relativeVolume, float relativePitch, int delay) {
-		return add(new RepeatingSound(sound, this, pitch * relativePitch, relativeVolume, delay));
-	}
-
-	public SoundScape add(ContinuousSound continuousSound) {
-		continuous.add(continuousSound);
+		repeating.add(new RepeatingSound(sound, this, pitch * relativePitch, relativeVolume, delay));
 		return this;
 	}
 
-	public SoundScape add(RepeatingSound repeatingSound) {
-		repeating.add(repeatingSound);
-		return this;
+	public void addSource(BlockPos pos) {
+		sources.add(pos);
 	}
 
-	public void play() {
-		continuous.forEach(Minecraft.getInstance()
-			.getSoundManager()::play);
-	}
+	public boolean tick() {
+		if (sources.isEmpty()) {
+			remove();
+			return false;
+		}
 
-	public void tick() {
-		if (AnimationTickHolder.getTicks() % SoundScapes.UPDATE_INTERVAL == 0)
-			meanPos = null;
+		boolean starting = soundCount == 0;
+		soundCount = sources.size();
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		for (BlockPos pos : sources) {
+			x += pos.getX();
+			y += pos.getY();
+			z += pos.getZ();
+		}
+		meanPos = new Vec3(x / soundCount + .5, y / soundCount + .5, z / soundCount + .5);
+		sources.clear();
+
+		if (starting)
+			continuous.forEach(Minecraft.getInstance().getSoundManager()::play);
 		repeating.forEach(RepeatingSound::tick);
+		return true;
 	}
 
 	public void remove() {
+		soundCount = 0;
 		continuous.forEach(ContinuousSound::remove);
 	}
 
 	public Vec3 getMeanPos() {
-		return meanPos == null ? meanPos = determineMeanPos() : meanPos;
-	}
-
-	private Vec3 determineMeanPos() {
-		meanPos = Vec3.ZERO;
-		int amount = 0;
-		for (BlockPos blockPos : SoundScapes.getAllLocations(group, pitchGroup)) {
-			meanPos = meanPos.add(VecHelper.getCenterOf(blockPos));
-			amount++;
-		}
-		if (amount == 0)
-			return meanPos;
-		return meanPos.scale(1f / amount);
+		return meanPos;
 	}
 
 	public float getVolume() {
-		Entity renderViewEntity = Minecraft.getInstance().getCameraEntity();
-		float distanceMultiplier = 0;
-		if (renderViewEntity != null) {
-			double distanceTo = renderViewEntity.position()
-				.distanceTo(getMeanPos());
-			distanceMultiplier = (float) Mth.lerp(distanceTo / SoundScapes.MAX_AMBIENT_SOURCE_DISTANCE, 2, 0);
-		}
-		int soundCount = SoundScapes.getSoundCount(group, pitchGroup);
+		Entity camera = Minecraft.getInstance().getCameraEntity();
+		if (soundCount == 0 || camera == null)
+			return 0;
+		double distance = camera.position().distanceTo(meanPos);
+		float distanceMultiplier = (float) Mth.clampedLerp(distance / SoundScapes.MAX_AMBIENT_SOURCE_DISTANCE, 2, 0);
 		float max = AllConfigs.client().ambientVolumeCap.getF();
 		float argMax = (float) SoundScapes.SOUND_VOLUME_ARG_MAX;
 		return Mth.clamp(soundCount / (argMax * 10f), 0.025f, max) * distanceMultiplier;

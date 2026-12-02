@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.AllItems;
@@ -89,7 +90,7 @@ public class SchematicAndQuillHandler {
 	}
 
 	public boolean onMouseInput(int button, boolean pressed) {
-		if (!pressed || button != 1 || !isActive())
+		if (!pressed || button != InputConstants.MOUSE_BUTTON_RIGHT || !isActive())
 			return false;
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null)

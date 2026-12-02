@@ -4,6 +4,7 @@ import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.compat.Mods;
@@ -371,7 +372,8 @@ public class StationScreen extends AbstractStationScreen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		boolean hitEnter = getFocused() instanceof EditBox && (event.key() == 257 || event.key() == 335);
+		boolean hitEnter = getFocused() instanceof EditBox
+			&& (event.key() == InputConstants.KEY_RETURN || event.key() == InputConstants.KEY_NUMPADENTER);
 
 		if (hitEnter && nameBox.isFocused()) {
 			nameBox.setFocused(false);

@@ -1,5 +1,6 @@
 package com.simibubi.create.content.contraptions.wrench;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.AllKeys;
 
@@ -22,11 +23,11 @@ public class RadialWrenchHandler {
 			COOLDOWN--;
 	}
 
-	public static void onKeyInput(int key, boolean pressed) {
+	public static void onInput(InputConstants.Key key, boolean pressed) {
 		if (!pressed)
 			return;
 
-		if (!AllKeys.ROTATE_MENU.doesModifierAndCodeMatch(key))
+		if (!AllKeys.ROTATE_MENU.getKeybind().isActiveAndMatches(key))
 			return;
 
 		if (COOLDOWN > 0)

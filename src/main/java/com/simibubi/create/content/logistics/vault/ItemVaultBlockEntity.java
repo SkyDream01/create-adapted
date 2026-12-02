@@ -509,7 +509,8 @@ public class ItemVaultBlockEntity extends SmartBlockEntity implements IMultiBloc
 	static void deserializeInventory(HolderLookup.Provider registries, ItemStackHandler handler, Tag tag) {
 		if (tag == null)
 			return;
-		if (tag instanceof CompoundTag legacyInventory) {
+		if (tag instanceof CompoundTag legacyInventory
+			&& (legacyInventory.contains("Items") || legacyInventory.contains("Size"))) {
 			handler.deserializeNBT(registries, legacyInventory);
 			return;
 		}

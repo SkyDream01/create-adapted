@@ -3,11 +3,16 @@ package com.simibubi.create.infrastructure.gametest.tests;
 import static com.simibubi.create.infrastructure.gametest.CreateGameTestHelper.FIFTEEN_SECONDS;
 import static com.simibubi.create.infrastructure.gametest.CreateGameTestHelper.TEN_SECONDS;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity;
 import com.simibubi.create.content.schematics.SchematicExport;
 import com.simibubi.create.content.schematics.SchematicItem;
+import com.simibubi.create.content.schematics.SchematicPrinter;
 import com.simibubi.create.content.schematics.cannon.SchematicannonBlockEntity;
 import com.simibubi.create.content.schematics.cannon.SchematicannonBlockEntity.State;
 import com.simibubi.create.foundation.utility.CreatePaths;
@@ -15,7 +20,10 @@ import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import com.simibubi.create.infrastructure.gametest.GameTest;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityTypes;
@@ -27,9 +35,43 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 
 @GameTestGroup(path = "misc")
 public class TestMisc {
+	@GameTest(template = "schematicannon")
+	public static void legacySchematicPalette(CreateGameTestHelper helper) {
+		Path ownerDir = CreatePaths.UPLOADED_SCHEMATICS_DIR.resolve("Deployer");
+		try {
+			Files.createDirectories(ownerDir);
+			Path schematicFile = Files.createTempFile(ownerDir, "legacy_palette_", ".nbt");
+			try {
+				NbtIo.writeCompressed(TagParser.parseCompoundFully("""
+					{DataVersion:3465,size:[1,1,1],blocks:[{pos:[0,0,0],state:0}],
+					palette:[{Name:"minecraft:oak_log",Properties:{axis:"x"}}],entities:[]}
+					"""), schematicFile);
+				ItemStack blueprint = SchematicItem.create(helper.getLevel(), schematicFile.getFileName().toString(), "Deployer");
+				BlockPos anchor = helper.absolutePos(new BlockPos(1, 2, 1));
+				blueprint.set(AllDataComponents.SCHEMATIC_DEPLOYED, true);
+				blueprint.set(AllDataComponents.SCHEMATIC_ANCHOR, anchor);
+				SchematicPrinter printer = new SchematicPrinter();
+				printer.loadSchematic(blueprint, helper.getLevel(), true);
+				if (!printer.isLoaded() || printer.isErrored() || !printer.advanceCurrentPos())
+					helper.fail("Legacy blueprint did not load");
+				printer.handleCurrentTarget((pos, state, blockEntity) -> {
+					helper.assertValueEqual(pos, anchor, "legacy block position");
+					helper.assertValueEqual(state, Blocks.OAK_LOG.defaultBlockState()
+						.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), "legacy block state");
+				}, (pos, entity) -> helper.fail("Expected a block in the legacy blueprint"));
+			} finally {
+				Files.deleteIfExists(schematicFile);
+			}
+		} catch (IOException | com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+			throw new IllegalStateException("Could not create the legacy blueprint", e);
+		}
+		helper.succeed();
+	}
+
 	@GameTest(template = "schematicannon", timeoutTicks = FIFTEEN_SECONDS)
 	public static void schematicannon(CreateGameTestHelper helper) {
 		// load the structure

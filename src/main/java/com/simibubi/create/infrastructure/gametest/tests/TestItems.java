@@ -11,6 +11,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.logistics.tunnel.BrassTunnelBlockEntity.SelectionMode;
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
@@ -21,12 +22,14 @@ import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
 
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import com.simibubi.create.infrastructure.gametest.GameTest;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -39,6 +42,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
+import net.minecraft.world.level.storage.TagValueInput;
 
 import com.simibubi.create.foundation.item.IItemHandler;
 import com.simibubi.create.foundation.item.ItemHandlerHelper;
@@ -378,6 +382,29 @@ public class TestItems {
 		BlockPos endShulker = new BlockPos(1, 3, 1);
 		helper.pullLever(lever);
 		helper.succeedWhen(() -> helper.assertContentPresent(originalContent, endShulker));
+	}
+
+	@GameTest(template = "vault_comparator_output")
+	public static void vaultInventoryRoundTrip(CreateGameTestHelper helper) {
+		var registries = helper.getLevel().registryAccess();
+		var type = AllBlockEntityTypes.ITEM_VAULT.get();
+		var state = AllBlocks.ITEM_VAULT.getDefaultState();
+		ItemVaultBlockEntity vault = type.create(BlockPos.ZERO, state);
+		var inventory = vault.getInventoryOfBlock();
+		int lastSlot = inventory.getSlots() - 1;
+		ItemStack diamonds = new ItemStack(Items.DIAMOND, 7);
+		inventory.setStackInSlot(lastSlot, diamonds);
+
+		CompoundTag saved = vault.saveWithoutMetadata(registries);
+		CompoundTag legacy = saved.copy();
+		legacy.put("Inventory", inventory.serializeNBT(registries));
+		for (CompoundTag data : List.of(saved, legacy)) {
+			ItemVaultBlockEntity reloaded = type.create(BlockPos.ZERO, state);
+			reloaded.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, data));
+			var restored = reloaded.getInventoryOfBlock();
+			helper.assertTrue(ItemStack.matches(diamonds, restored.getStackInSlot(lastSlot)), "Vault lost its saved stack");
+		}
+		helper.succeed();
 	}
 
 	@GameTest(template = "vault_comparator_output")
