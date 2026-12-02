@@ -323,44 +323,49 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0 && Mods.JEI.isLoaded() && event.x() > leftPos + 25 && event.x() <= leftPos + 40
+		boolean leftClick = event.button() == InputConstants.MOUSE_BUTTON_LEFT;
+		boolean rightClick = event.button() == InputConstants.MOUSE_BUTTON_RIGHT;
+		if (!leftClick && !rightClick)
+			return super.mouseClicked(event, doubleClick);
+
+		if (leftClick && Mods.JEI.isLoaded() && event.x() > leftPos + 25 && event.x() <= leftPos + 40
 			&& event.y() > topPos + 18 && event.y() <= topPos + 33) {
 			SearchSyncMode.cycleConfig();
 			playUiSound(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1, 1);
 			return true;
 		}
-		if (event.button() == 0 && isAdmin && event.x() > leftPos + 186 && event.x() <= leftPos + 201
+		if (leftClick && isAdmin && event.x() > leftPos + 186 && event.x() <= leftPos + 201
 			&& event.y() > topPos + 18 && event.y() <= topPos + 33) {
 			isLocked = !isLocked;
 			ClientNetworkHelper.INSTANCE.sendToServer(new StockKeeperLockPacket(blockEntity.getBlockPos(), isLocked));
 			playUiSound(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1, 1);
 			return true;
 		}
-		if (event.button() == 0 && event.x() >= leftPos + 143 && event.x() < leftPos + 221
+		if (leftClick && event.x() >= leftPos + 143 && event.x() < leftPos + 221
 			&& event.y() >= topPos + panelHeight - 39 && event.y() < topPos + panelHeight - 21) {
 			sendOrder();
 			return true;
 		}
 		int recipeIndex = hoveredRecipeIndex(event.x(), event.y());
-		if (recipeIndex >= 0 && (event.button() == 0 || event.button() == 1)) {
+		if (recipeIndex >= 0) {
 			CraftableBigItemStack craftable = recipesToOrder.get(recipeIndex);
-			requestCraftable(craftable,
-				(event.button() == 1 ? -1 : 1) * transferAmount(craftable.stack));
+			int transfer = transferAmount(craftable.stack);
+			requestCraftable(craftable, leftClick ? transfer : -transfer);
 			if (craftable.count <= 0)
 				recipesToOrder.remove(craftable);
 			return true;
 		}
 		int orderIndex = hoveredOrderIndex(event.x(), event.y());
-		if (orderIndex >= 0 && (event.button() == 0 || event.button() == 1)) {
+		if (orderIndex >= 0) {
 			BigItemStack order = itemsToOrder.get(orderIndex);
 			reduceOrder(orderIndex, transferAmount(order.stack));
 			return true;
 		}
 		int index = hoveredStockIndex(event.x(), event.y());
-		if (index >= 0 && (event.button() == 0 || event.button() == 1)) {
+		if (index >= 0) {
 			BigItemStack stock = flattenedItems.get(index);
 			int transfer = transferAmount(stock.stack);
-			changeOrder(stock, event.button() == 1 ? -transfer : transfer);
+			changeOrder(stock, leftClick ? transfer : -transfer);
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
