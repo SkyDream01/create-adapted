@@ -1,5 +1,7 @@
 package dev.engine_room.flywheel.backend;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+
 import dev.engine_room.flywheel.api.backend.Backend;
 import dev.engine_room.flywheel.backend.compile.IndirectPrograms;
 import dev.engine_room.flywheel.backend.compile.InstancingPrograms;
@@ -19,7 +21,8 @@ public final class Backends {
 	public static final Backend INSTANCING = SimpleBackend.builder()
 			.engineFactory(level -> new EngineImpl(level, new InstancedDrawManager(InstancingPrograms.get()), 256))
 			.priority(500)
-			.supported(() -> GlCompat.SUPPORTS_INSTANCING && InstancingPrograms.allLoaded() && !ShadersModHelper.isShaderPackInUse())
+			.supported(() -> RenderSystem.tryGetDevice() != null && GlCompat.SUPPORTS_INSTANCING
+				&& InstancingPrograms.allLoaded() && !ShadersModHelper.isShaderPackInUse())
 			.register(ResourceUtil.rl("instancing"));
 
 	/**
@@ -30,14 +33,15 @@ public final class Backends {
 			.priority(() -> {
 				// Read from GlCompat in these provider because loading GlCompat
 				// at the same time the backends are registered causes GlCapabilities to be null.
-				if (GlCompat.DRIVER == Driver.INTEL) {
+				if (RenderSystem.tryGetDevice() != null && GlCompat.DRIVER == Driver.INTEL) {
 					// Intel has very poor performance with indirect rendering, and on top of that has graphics bugs
 					return 1;
 				} else {
 					return 1000;
 				}
 			})
-			.supported(() -> GlCompat.SUPPORTS_INDIRECT && IndirectPrograms.allLoaded() && !ShadersModHelper.isShaderPackInUse())
+			.supported(() -> RenderSystem.tryGetDevice() != null && GlCompat.SUPPORTS_INDIRECT
+				&& IndirectPrograms.allLoaded() && !ShadersModHelper.isShaderPackInUse())
 			.register(ResourceUtil.rl("indirect"));
 
 	private Backends() {

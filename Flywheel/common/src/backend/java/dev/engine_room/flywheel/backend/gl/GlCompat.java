@@ -13,6 +13,8 @@ import org.lwjgl.opengl.KHRShaderSubgroup;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+
 import dev.engine_room.flywheel.backend.FlwBackend;
 import dev.engine_room.flywheel.backend.compile.core.Compilation;
 import dev.engine_room.flywheel.backend.gl.shader.GlProgram;
@@ -21,17 +23,27 @@ import dev.engine_room.flywheel.lib.math.MoreMath;
 
 public final class GlCompat {
 	@UnknownNullability
-	public static final GLCapabilities CAPABILITIES;
-	static {
-		GLCapabilities caps;
-		try {
-			caps = GL.getCapabilities();
-		} catch (IllegalStateException e) {
-			// This happens with vulkanmod installed.
-			FlwBackend.LOGGER.warn("Failed to get GL capabilities; default Flywheel backends will be disabled.");
-			caps = null;
+	public static final GLCapabilities CAPABILITIES = readCapabilities();
+
+	private static GLCapabilities readCapabilities() {
+		var device = RenderSystem.tryGetDevice();
+		if (device == null) {
+			return null;
 		}
-		CAPABILITIES = caps;
+
+		// LWJGL can retain capabilities from another context even when Minecraft renders with Vulkan.
+		String backendName = device.getDeviceInfo().backendName();
+		if (!"OpenGL".equals(backendName)) {
+			FlwBackend.LOGGER.info("Minecraft is using {}; Flywheel's OpenGL backends are unavailable.", backendName);
+			return null;
+		}
+
+		try {
+			return GL.getCapabilities();
+		} catch (IllegalStateException e) {
+			FlwBackend.LOGGER.warn("Failed to get GL capabilities; Flywheel's OpenGL backends are unavailable.");
+			return null;
+		}
 	}
 
 	public static final String GL_VENDOR_STRING = safeGetString(GL20C.GL_VENDOR);
