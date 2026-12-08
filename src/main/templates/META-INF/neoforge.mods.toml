@@ -1,16 +1,24 @@
 modLoader = "javafml"
 loaderVersion = "[0,)"
 license = "${mod_license}"
-issueTrackerURL = "https://github.com/AlexSensey/create-adapted/issues"
+issueTrackerURL = "https://github.com/SkyDream01/create-adapted/issues"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_compat_version}"
 displayName = "${mod_name}"
-displayURL = "https://github.com/AlexSensey/create-adapted"
+displayURL = "https://github.com/SkyDream01/create-adapted"
 logoFile = "icon.png"
 authors = "${mod_author}"
-description = '''${mod_description}'''
+description = '''
+${mod_description}
+
+Create: Adapted by AlexSensey and contributors
+https://github.com/AlexSensey/create-adapted
+
+Original Create by The Creators of Create
+https://github.com/Creators-of-Create/Create
+'''
 
 [[mixins]]
 config = "create.mixins.json"
