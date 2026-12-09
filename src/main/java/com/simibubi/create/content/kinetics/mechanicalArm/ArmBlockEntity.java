@@ -2,6 +2,7 @@ package com.simibubi.create.content.kinetics.mechanicalArm;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import net.minecraft.world.Clearable;
 
@@ -58,7 +59,7 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 	// Server
 	List<ArmInteractionPoint> inputs;
 	List<ArmInteractionPoint> outputs;
-	ListTag interactionPointTag;
+	private ListTag interactionPointTag;
 
 	// Both
 	float chasedPointProgress;
@@ -513,6 +514,12 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 		return true;
 	}
 
+	void setInteractionPoints(ListTag points) {
+		interactionPointTag = points;
+		updateInteractionPoints = true;
+		setChanged();
+	}
+
 	protected void initInteractionPoints() {
 		if (!updateInteractionPoints || interactionPointTag == null)
 			return;
@@ -596,6 +603,8 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 		chasedPointIndex = tag.getIntOr("TargetPointIndex", -1);
 		chasedPointProgress = tag.getFloatOr("MovementProgress", 0);
 		interactionPointTag = tag.getListOrEmpty("InteractionPoints");
+		if (!Objects.equals(interactionPointTagBefore, interactionPointTag))
+			updateInteractionPoints = true;
 		redstoneLocked = tag.getBooleanOr("Powered", false);
 
 		boolean hadGoggles = goggles;
@@ -608,8 +617,6 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 			Client.queueUpdate(this);
 
 		boolean ceiling = isOnCeiling();
-		if (interactionPointTagBefore == null || interactionPointTagBefore.size() != interactionPointTag.size())
-			updateInteractionPoints = true;
 		if (shouldRebuildClientInteractionPoints() && isAreaActuallyLoaded(worldPosition, getRange() + 1)) {
 			rebuildInteractionPoints();
 			updateInteractionPoints = false;

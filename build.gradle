@@ -407,6 +407,10 @@ if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
 
 jar {
     archiveBaseName = "create-adapted-neoforge-${minecraft_version}"
+    def suffix = providers.gradleProperty("mod_jar_suffix").getOrElse("")
+    if (!suffix.isEmpty()) {
+        archiveVersion = "${project.version}-${suffix}"
+    }
 
 	// This is the isolated public-distribution project. Upstream Create client
 	// assets are supplied by the player at runtime. Keep only the small JSON

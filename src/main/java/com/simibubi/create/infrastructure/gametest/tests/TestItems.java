@@ -9,6 +9,8 @@ import java.util.stream.Stream;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmPlacementPacket;
 import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.logistics.tunnel.BrassTunnelBlockEntity.SelectionMode;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
@@ -44,6 +46,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.storage.TagValueInput;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 
@@ -82,6 +85,47 @@ public class TestItems {
 					state -> Component.literal("Blaze burner isn't lit!")
 				);
 		});
+	}
+
+	@GameTest(template = "arm_purgatory", timeoutTicks = CreateGameTestHelper.TEN_SECONDS)
+	public static void armAppliesLatePlacementSettings(CreateGameTestHelper helper) {
+		BlockPos armPos = new BlockPos(1, 2, 3);
+		BlockPos inputPos = new BlockPos(1, 2, 1);
+		BlockPos outputPos = new BlockPos(3, 2, 1);
+		helper.setBlock(new BlockPos(3, 2, 3), Blocks.AIR);
+		helper.setBlock(armPos, Blocks.AIR);
+		helper.setBlock(armPos, AllBlocks.MECHANICAL_ARM.get());
+
+		var level = helper.getLevel();
+		var registries = level.registryAccess();
+		var armType = AllBlockEntityTypes.MECHANICAL_ARM.get();
+		var arm = helper.getBlockEntity(armType, armPos);
+		var empty = arm.saveWithoutMetadata(registries);
+		arm.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, empty));
+
+		BlockPos armWorldPos = helper.absolutePos(armPos);
+		var input = ArmInteractionPoint.create(level, helper.absolutePos(inputPos), helper.getBlockState(inputPos));
+		var output = ArmInteractionPoint.create(level, helper.absolutePos(outputPos), helper.getBlockState(outputPos));
+		input.cycleMode();
+		var packet = new ArmPlacementPacket(List.of(input, output), armWorldPos);
+
+		helper.startSequence()
+			.thenExecuteAfter(2, () -> {
+				packet.handle(FakePlayerFactory.getMinecraft(level));
+				var saved = arm.saveWithoutMetadata(registries);
+				helper.assertValueEqual(saved.getListOrEmpty("InteractionPoints"), packet.tag(), "saved placement targets");
+
+				var restored = armType.create(armWorldPos, arm.getBlockState());
+				restored.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, saved));
+				var restoredPoints = restored.saveWithoutMetadata(registries).getListOrEmpty("InteractionPoints");
+				helper.assertValueEqual(restoredPoints, packet.tag(), "restored placement targets");
+				helper.pullLever(new BlockPos(2, 3, 2));
+			})
+			.thenWaitUntil(() -> {
+				var depot = helper.getBlockEntity(AllBlockEntityTypes.DEPOT.get(), outputPos);
+				helper.assertTrue(depot.getHeldItem().is(Items.DIAMOND), "Arm did not move the diamond to the selected output");
+			})
+			.thenSucceed();
 	}
 
 	@GameTest(template = "arm_purgatory", timeoutTicks = CreateGameTestHelper.TEN_SECONDS)

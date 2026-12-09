@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.simibubi.create.AllKeys;
 
 import net.createmod.catnip.api.client.lang.FontHelper.Palette;
@@ -50,6 +51,10 @@ public class ItemDescription {
 
 		@Override
 		public void modify(ItemTooltipEvent context) {
+			// Search indexes also build tooltips on worker threads, where font measurement can upload glyphs.
+			if (!RenderSystem.isOnRenderThread())
+				return;
+
 			String tooltipKey = getTooltipTranslationKey(item);
 			String summaryKey = tooltipKey + ".summary";
 			boolean hasSummary = translationExists(summaryKey);

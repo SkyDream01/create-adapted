@@ -47,7 +47,7 @@ public record ArmPlacementPacket(ListTag tag, BlockPos pos) implements Serverbou
 		if (!(blockEntity instanceof ArmBlockEntity arm))
 			return;
 
-		arm.interactionPointTag = this.tag;
+		arm.setInteractionPoints(tag);
 	}
 
 	public record ClientBoundRequest(BlockPos pos) implements ClientboundPacketPayload {

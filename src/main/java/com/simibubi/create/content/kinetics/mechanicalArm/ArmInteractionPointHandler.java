@@ -49,7 +49,9 @@ public class ArmInteractionPointHandler {
 	private static final int INPUT_COLOR = 0x7FCDE0;
 	private static final int OUTPUT_COLOR = 0xDDC166;
 
-	static List<ArmInteractionPoint> currentSelection = new ArrayList<>();
+	private static final List<ArmInteractionPoint> currentSelection = new ArrayList<>();
+	private static final Map<BlockPos, List<ArmInteractionPoint>> pendingPlacements = new HashMap<>();
+	private static Level selectionLevel;
 	static Map<BlockPos, SuperGlueEntity> previewEntities = new HashMap<>();
 	static Map<SuperGlueEntity, Integer> previewEntityColors = new IdentityHashMap<>();
 	static ItemStack currentItem;
@@ -80,6 +82,7 @@ public class ArmInteractionPointHandler {
 		ItemStack heldItem = player.getMainHandItem();
 		if (!isHoldingArm(heldItem))
 			return false;
+		updateSelectionLevel(world);
 		if (lastSelectionGameTime == world.getGameTime() && pos.equals(lastSelectionPos))
 			return true;
 		if (currentItem == null)
@@ -125,55 +128,58 @@ public class ArmInteractionPointHandler {
 		}
 	}
 
-	public static void flushSettings(BlockPos pos) {
-		if (currentSelection == null)
+	static void capturePlacement(Level level, BlockPos pos) {
+		updateSelectionLevel(level);
+		if (currentSelection.isEmpty())
 			return;
 
-		int removed = 0;
-		for (Iterator<ArmInteractionPoint> iterator = currentSelection.iterator(); iterator.hasNext(); ) {
-			ArmInteractionPoint point = iterator.next();
-			if (point.getPos().closerThan(pos, ArmBlockEntity.getRange()))
-				continue;
-			iterator.remove();
-			removed++;
-		}
+		// Placing the last item can empty the player's hand before the server requests its settings.
+		pendingPlacements.put(pos.immutable(), List.copyOf(currentSelection));
+		clearSelection();
+		currentItem = null;
+	}
 
-		LocalPlayer player = Minecraft.getInstance().player;
+	public static void flushSettings(BlockPos pos) {
+		Minecraft minecraft = Minecraft.getInstance();
+		updateSelectionLevel(minecraft.level);
+		List<ArmInteractionPoint> placement = pendingPlacements.remove(pos);
+		LocalPlayer player = minecraft.player;
+		if (placement == null || player == null)
+			return;
+
+		int range = ArmBlockEntity.getRange();
+		List<ArmInteractionPoint> points = placement.stream()
+			.filter(point -> point.getPos().closerThan(pos, range))
+			.toList();
+		int removed = placement.size() - points.size();
 		if (removed > 0) {
 			Component message = CreateLang.builder()
 				.translate("mechanical_arm.points_outside_range", removed)
 				.style(ChatFormatting.RED)
 				.component();
-			if (player != null)
-				player.sendOverlayMessage(message);
+			player.sendOverlayMessage(message);
 		} else {
-			int inputs = 0;
-			int outputs = 0;
-			for (ArmInteractionPoint armInteractionPoint : currentSelection) {
-				if (armInteractionPoint.getMode() == Mode.DEPOSIT)
-					outputs++;
-				else
-					inputs++;
-			}
-			if (inputs + outputs > 0 && player != null) {
-				Component message = CreateLang.builder()
-					.translate("mechanical_arm.summary", inputs, outputs)
-					.style(ChatFormatting.WHITE)
-					.component();
-				player.sendOverlayMessage(message);
-			}
+			int outputs = (int) points.stream().filter(point -> point.getMode() == Mode.DEPOSIT).count();
+			Component message = CreateLang.builder()
+				.translate("mechanical_arm.summary", points.size() - outputs, outputs)
+				.style(ChatFormatting.WHITE)
+				.component();
+			player.sendOverlayMessage(message);
 		}
 
-		ClientNetworkHelper.INSTANCE.sendToServer(new ArmPlacementPacket(currentSelection, pos));
-		clearSelection();
-		currentItem = null;
+		if (!points.isEmpty())
+			ClientNetworkHelper.INSTANCE.sendToServer(new ArmPlacementPacket(points, pos));
 	}
 
 	public static void tick() {
-		Player player = Minecraft.getInstance().player;
-
-		if (player == null)
+		Minecraft minecraft = Minecraft.getInstance();
+		Level level = minecraft.level;
+		updateSelectionLevel(level);
+		Player player = minecraft.player;
+		if (level == null || player == null)
 			return;
+
+		pendingPlacements.keySet().removeIf(pos -> !AllBlocks.MECHANICAL_ARM.has(level.getBlockState(pos)));
 
 		ItemStack heldItemMainhand = player.getMainHandItem();
 		if (AllItems.WRENCH.isIn(heldItemMainhand)) {
@@ -311,6 +317,18 @@ public class ArmInteractionPointHandler {
 	private static void clearSelection() {
 		currentSelection.clear();
 		clearPreviews();
+	}
+
+	private static void updateSelectionLevel(Level level) {
+		if (selectionLevel == level)
+			return;
+		selectionLevel = level;
+		pendingPlacements.clear();
+		clearSelection();
+		currentItem = null;
+		lastBlockPos = -1;
+		lastSelectionGameTime = -1;
+		lastSelectionPos = null;
 	}
 
 	private static void clearPreviews() {

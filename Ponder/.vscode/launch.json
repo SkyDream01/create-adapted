@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "neoforge - Client",
+      "presentation": {
+        "group": "Mod Development - neoforge",
+        "order": 0
+      },
+      "projectName": "catnip-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@F:\\Project\\create-adapted\\Ponder\\catnip\\neoforge\\build\\moddev\\clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@F:\\Project\\create-adapted\\Ponder\\catnip\\neoforge\\build\\moddev\\clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dcatnip%%F:\\Project\\create-adapted\\Ponder\\catnip\\neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\catnip\\neoforge\\run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "neoforge - Server",
+      "presentation": {
+        "group": "Mod Development - neoforge",
+        "order": 1
+      },
+      "projectName": "catnip-neoforge",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@F:\\Project\\create-adapted\\Ponder\\catnip\\neoforge\\build\\moddev\\serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@F:\\Project\\create-adapted\\Ponder\\catnip\\neoforge\\build\\moddev\\serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dcatnip%%F:\\Project\\create-adapted\\Ponder\\catnip\\neoforge\\bin\\main"
+      ],
+      "cwd": "${workspaceFolder}\\catnip\\neoforge\\run\\server",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    }
+  ]
+}
