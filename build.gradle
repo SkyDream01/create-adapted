@@ -22,12 +22,15 @@ plugins {
 boolean dev = System.getenv("RELEASE") == null || System.getenv("RELEASE") == "false"
 String buildNumber = System.getenv("BUILD_NUMBER")
 String gitHash = calculateGitHash() + (hasUnstaged() ? "-modified" : "")
+String jarSuffix = providers.gradleProperty("mod_jar_suffix").getOrElse("")
+String releaseVersion = jarSuffix.isEmpty() ? mod_version : "${mod_version}-${jarSuffix}"
 
 group = "com.simibubi.create"
-version = mod_version + (dev && buildNumber != null ? "-${buildNumber}" : "")
+version = releaseVersion + (dev && buildNumber != null ? "-${buildNumber}" : "")
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 def packagedGameTest = sourceSets.create("packagedGameTest")
+def connectedCompatibility = sourceSets.create("connectedCompatibility")
 def gameTestDirectory = layout.buildDirectory.dir("gameTestServer")
 def stageGameTestMod = tasks.register("stageGameTestMod", Sync) {
     from(tasks.named("jar"))
@@ -62,6 +65,7 @@ neoForge {
     }
 
     addModdingDependenciesTo(packagedGameTest)
+    addModdingDependenciesTo(connectedCompatibility)
 
     mods {
         "${mod_id}" {
@@ -265,7 +269,7 @@ sourceSets.main {
     }
 
     blossom.javaSources {
-        property("version", mod_version)
+        property("version", releaseVersion)
         property("gitCommit", gitHash.toString())
     }
 }
@@ -335,11 +339,21 @@ tasks.register("flywheelRuntimeJar", Jar) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
+def connectedCompatibilityJar = tasks.register("connectedCompatibilityJar", Jar) {
+    archiveBaseName = "create-connected-compatibility"
+    destinationDirectory = layout.buildDirectory.dir("connected-compatibility")
+    from(connectedCompatibility.output)
+    from("src/connectedCompatibility/services") {
+        into("META-INF/services")
+    }
+    manifest.attributes("FMLModType": "LIBRARY", "Automatic-Module-Name": "create.connected.compatibility")
+}
+
 // The adapted Flywheel and Catnip builds are MIT licensed, so the public
 // edition embeds them as standard NeoForge Jar-in-Jar dependencies. Ponder and
 // Registrate are already supplied by the normal jarJar configuration.
 tasks.register("prepareEmbeddedFlywheel") {
-    dependsOn(tasks.named("jarJar"), tasks.named("flywheelRuntimeJar"))
+    dependsOn(tasks.named("jarJar"), tasks.named("flywheelRuntimeJar"), connectedCompatibilityJar)
 
     doLast {
         def jarJarDir = layout.buildDirectory.dir("generated/jarJar/META-INF/jarjar").get().asFile
@@ -367,6 +381,21 @@ tasks.register("prepareEmbeddedFlywheel") {
                 path      : "META-INF/jarjar/${embeddedName}".toString(),
                 isObfuscated: false
         ])
+
+		def compatibilityJar = connectedCompatibilityJar.get().archiveFile.get().asFile
+		copy {
+			from(compatibilityJar)
+			into(jarJarDir)
+		}
+		metadata.jars.removeAll {
+			it.identifier?.group == project.group && it.identifier?.artifact == "create-connected-compatibility"
+		}
+		metadata.jars.add([
+				identifier: [group: project.group, artifact: "create-connected-compatibility"],
+				version: [range: "[${project.version}]".toString(), artifactVersion: project.version],
+				path: "META-INF/jarjar/${compatibilityJar.name}".toString(),
+				isObfuscated: false
+		])
 
 		def catnipJar = fileTree("Ponder/catnip/neoforge/build/libs").matching {
 			include("catnip-neoforge-*.jar")
@@ -407,10 +436,6 @@ if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
 
 jar {
     archiveBaseName = "create-adapted-neoforge-${minecraft_version}"
-    def suffix = providers.gradleProperty("mod_jar_suffix").getOrElse("")
-    if (!suffix.isEmpty()) {
-        archiveVersion = "${project.version}-${suffix}"
-    }
 
 	// This is the isolated public-distribution project. Upstream Create client
 	// assets are supplied by the player at runtime. Keep only the small JSON
@@ -1309,6 +1334,7 @@ tasks.named("jarJar").configure {
 tasks.named("jar").configure {
     dependsOn(tasks.named("prepareEmbeddedFlywheel"))
     dependsOn(patchLocalCatnipJar)
+    inputs.file(connectedCompatibilityJar.flatMap { it.archiveFile })
     doFirst {
         fileTree(layout.buildDirectory.dir("generated/jarJar")).matching {
             include("**/Registrate-*.jar")
@@ -1368,8 +1394,7 @@ tasks.named("processResources").configure {
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
-        "mod_version"           : mod_version,
-        "mod_compat_version"    : mod_compat_version,
+        "mod_version"           : releaseVersion,
         "mod_id"                : mod_id,
         "mod_name"              : mod_name,
         "mod_author"            : mod_author,
@@ -1412,8 +1437,8 @@ publishMods {
     file = jar.archiveFile
     changelog = silk.changelog
     type = STABLE
-    version = "$mod_version+mc$minecraft_version"
-    displayName = "$mod_name $mod_version for mc$minecraft_version"
+    version = releaseVersion
+    displayName = "$mod_name $releaseVersion for mc$minecraft_version"
     modLoaders.add("neoforge")
 
     curseforge {
@@ -1432,7 +1457,7 @@ publishMods {
         accessToken = providers.environmentVariable("GITHUB_TOKEN")
         repository = "AlexSensey/create-adapted"
         commitish = gitHash
-        tagName = "mc$minecraft_version-$mod_version"
+        tagName = "mc$minecraft_version-$releaseVersion"
         file.unset()
         file.unsetConvention()
 

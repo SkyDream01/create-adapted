@@ -5,7 +5,7 @@ issueTrackerURL = "https://github.com/SkyDream01/create-adapted/issues"
 
 [[mods]]
 modId = "${mod_id}"
-version = "${mod_compat_version}"
+version = "${mod_version}"
 displayName = "${mod_name}"
 displayURL = "https://github.com/SkyDream01/create-adapted"
 logoFile = "icon.png"
