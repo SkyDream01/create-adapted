@@ -1,6 +1,6 @@
 # Create 26.3 adaptation — external assets edition
 
-Adaptation version: **0.996**
+Adaptation version: **99.99**
 
 Compatibility target:
 

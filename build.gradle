@@ -23,10 +23,12 @@ boolean dev = System.getenv("RELEASE") == null || System.getenv("RELEASE") == "f
 String buildNumber = System.getenv("BUILD_NUMBER")
 String gitHash = calculateGitHash() + (hasUnstaged() ? "-modified" : "")
 String jarSuffix = providers.gradleProperty("mod_jar_suffix").getOrElse("")
-String releaseVersion = jarSuffix.isEmpty() ? mod_version : "${mod_version}-${jarSuffix}"
+String releaseSuffix = jarSuffix.isEmpty() ? "" : "-${jarSuffix}"
+String buildSuffix = dev && buildNumber != null ? "-${buildNumber}" : ""
+String releaseVersion = "${mod_version}${releaseSuffix}"
 
 group = "com.simibubi.create"
-version = releaseVersion + (dev && buildNumber != null ? "-${buildNumber}" : "")
+version = releaseVersion + buildSuffix
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 def packagedGameTest = sourceSets.create("packagedGameTest")
@@ -436,6 +438,7 @@ if (providers.gradleProperty("useRealFlywheel").orNull == "true") {
 
 jar {
     archiveBaseName = "create-adapted-neoforge-${minecraft_version}"
+    archiveVersion = "${adaptation_version}${releaseSuffix}${buildSuffix}"
 
 	// This is the isolated public-distribution project. Upstream Create client
 	// assets are supplied by the player at runtime. Keep only the small JSON
