@@ -6,15 +6,20 @@ import static com.simibubi.create.infrastructure.gametest.CreateGameTestHelper.T
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.redstone.thresholdSwitch.ThresholdSwitchBlockEntity;
 import com.simibubi.create.content.schematics.SchematicExport;
 import com.simibubi.create.content.schematics.SchematicItem;
 import com.simibubi.create.content.schematics.SchematicPrinter;
 import com.simibubi.create.content.schematics.cannon.SchematicannonBlockEntity;
 import com.simibubi.create.content.schematics.cannon.SchematicannonBlockEntity.State;
+import com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsBehaviour.ValueSettings;
+import com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour;
 import com.simibubi.create.foundation.utility.CreatePaths;
 import com.simibubi.create.infrastructure.gametest.CreateGameTestHelper;
 import com.simibubi.create.infrastructure.gametest.GameTestGroup;
@@ -33,9 +38,11 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 @GameTestGroup(path = "misc")
 public class TestMisc {
@@ -102,6 +109,53 @@ public class TestMisc {
 			BlockPos lastBlock = new BlockPos(1, 4, 7);
 			helper.assertBlockPresent(Blocks.WOOL.red(), lastBlock);
 		});
+	}
+
+	@GameTest(template = "schematicannon", timeoutTicks = TEN_SECONDS)
+	public static void schematicannonRestoresListFilter(CreateGameTestHelper helper) {
+		BlockPos source = new BlockPos(5, 2, 1);
+		BlockPos target = new BlockPos(1, 2, 1);
+		BlockPos supply = new BlockPos(3, 2, 5);
+		ServerLevel level = helper.getLevel();
+		helper.setBlock(source, AllBlocks.SMART_CHUTE.get());
+		helper.setBlock(supply, Blocks.CHEST);
+		var chest = helper.getBlockEntity(BlockEntityTypes.CHEST, supply);
+		var sourceFilter = helper.getBlockEntity(AllBlockEntityTypes.SMART_CHUTE.get(), source)
+			.getBehaviour(FilteringBehaviour.TYPE);
+		ItemStack listFilter = AllItems.FILTER.asStack();
+		listFilter.set(AllDataComponents.FILTER_ITEMS, ItemContainerContents.fromItems(List.of(new ItemStack(Items.IRON_INGOT))));
+		listFilter.set(AllDataComponents.FILTER_ITEMS_BLACKLIST, true);
+		listFilter.set(AllDataComponents.FILTER_ITEMS_RESPECT_NBT, true);
+		ValueSettings settings = new ValueSettings(1, 3);
+		sourceFilter.setFilter(listFilter);
+		sourceFilter.setValueSettings(null, settings, false);
+		chest.setItem(0, AllBlocks.SMART_CHUTE.asStack());
+		chest.setItem(1, AllItems.FILTER.asStack());
+
+		BlockPos sourcePos = helper.absolutePos(source);
+		var exported = SchematicExport.saveSchematic(CreatePaths.UPLOADED_SCHEMATICS_DIR.resolve("Deployer"),
+			"schematicannon_list_filter_gametest", true, level, sourcePos, sourcePos);
+		ItemStack schematic = SchematicItem.create(level, exported.fileName(), "Deployer");
+		schematic.set(AllDataComponents.SCHEMATIC_DEPLOYED, true);
+		schematic.set(AllDataComponents.SCHEMATIC_ANCHOR, helper.absolutePos(target));
+		var cannon = helper.getBlockEntity(AllBlockEntityTypes.SCHEMATICANNON.get(), new BlockPos(3, 2, 6));
+		cannon.inventory.setStackInSlot(0, schematic);
+		cannon.inventory.setStackInSlot(4, new ItemStack(Items.GUNPOWDER));
+		cannon.skipMissing = false;
+		cannon.state = State.RUNNING;
+
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue("ready".equals(cannon.statusMsg), "Cannon did not load the blueprint"))
+			.thenExecute(() -> cannon.state = State.RUNNING)
+			.thenWaitUntil(() -> helper.assertBlockPresent(AllBlocks.SMART_CHUTE.get(), target))
+			.thenExecute(() -> {
+				helper.assertTrue(chest.getItem(1).isEmpty(), "Cannon did not consume the supplied filter");
+				var printedFilter = helper.getBlockEntity(AllBlockEntityTypes.SMART_CHUTE.get(), target)
+					.getBehaviour(FilteringBehaviour.TYPE);
+				helper.assertTrue(ItemStack.matches(listFilter, printedFilter.getFilter()), "Printed chute lost its list filter");
+				helper.assertValueEqual(printedFilter.getValueSettings(), settings, "printed filter amount and mode");
+			})
+			.thenSucceed();
 	}
 
 	@GameTest(template = "shearing")
