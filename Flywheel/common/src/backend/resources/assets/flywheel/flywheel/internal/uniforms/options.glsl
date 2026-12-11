@@ -1,6 +1,10 @@
 // options.glsl - Houses uniforms for many of the game's settings, focusing on video and accessibility settings.
 
+#ifdef _FLW_VULKAN
+layout(std140, binding = 10) uniform _FlwOptionsUniforms {
+#else
 layout(std140) uniform _FlwOptionsUniforms {
+#endif
     float flw_brightnessOption;
     uint flw_fovOption;
     float flw_distortionOption;

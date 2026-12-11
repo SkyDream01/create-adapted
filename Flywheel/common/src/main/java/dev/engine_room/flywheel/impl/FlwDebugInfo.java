@@ -141,8 +141,11 @@ public final class FlwDebugInfo {
 	}
 
 	private static void addMeshDebugInfo(StringBuilder out, DrawManager<? extends AbstractInstancer<?>> drawManager) {
-		var meshPool = drawManager.meshPool()
-				.pooledMeshes();
+		var pool = drawManager.meshPool();
+		if (pool == null) {
+			return;
+		}
+		var meshPool = pool.pooledMeshes();
 
 		appendHeader2(out, "Meshes");
 

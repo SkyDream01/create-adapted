@@ -1,5 +1,7 @@
 package dev.engine_room.flywheel.backend.engine.uniform;
 
+import java.nio.ByteBuffer;
+
 import dev.engine_room.flywheel.api.backend.RenderContext;
 import dev.engine_room.flywheel.backend.gl.shader.GlProgram;
 
@@ -32,6 +34,10 @@ public final class Uniforms {
 		for (UniformBuffer buffer : ALL_BUFFERS) {
 			buffer.bind();
 		}
+	}
+
+	public static ByteBuffer data(int binding) {
+		return ALL_BUFFERS[binding].data();
 	}
 
 	private static void deleteAll() {

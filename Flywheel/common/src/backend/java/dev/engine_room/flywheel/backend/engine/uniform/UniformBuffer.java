@@ -1,5 +1,7 @@
 package dev.engine_room.flywheel.backend.engine.uniform;
 
+import java.nio.ByteBuffer;
+
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL32;
 
@@ -26,6 +28,10 @@ public class UniformBuffer {
 
 	public long ptr() {
 		return clientBuffer.ptr();
+	}
+
+	ByteBuffer data() {
+		return clientBuffer.asBuffer();
 	}
 
 	public void markDirty() {

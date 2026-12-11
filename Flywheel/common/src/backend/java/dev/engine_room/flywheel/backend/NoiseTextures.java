@@ -16,10 +16,7 @@ public class NoiseTextures {
 	public static DynamicTexture BLUE_NOISE;
 
 	public static void reload(ResourceManager manager) {
-		if (BLUE_NOISE != null) {
-			BLUE_NOISE.close();
-			BLUE_NOISE = null;
-		}
+		delete();
 		var optional = manager.getResource(NOISE_TEXTURE);
 
 		if (optional.isEmpty()) {
@@ -33,6 +30,13 @@ public class NoiseTextures {
 			BLUE_NOISE = new DynamicTexture(() -> "Flywheel blue noise", image);
 		} catch (IOException e) {
 			FlwBackend.LOGGER.error("Failed to load Flywheel blue-noise texture", e);
+		}
+	}
+
+	public static void delete() {
+		if (BLUE_NOISE != null) {
+			BLUE_NOISE.close();
+			BLUE_NOISE = null;
 		}
 	}
 }

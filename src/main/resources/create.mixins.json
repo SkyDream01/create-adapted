@@ -64,6 +64,8 @@
     "client.LivingEntityRendererMixin",
     "client.LivingEntityRenderStateMixin",
     "client.PlayerRendererMixin",
+    "client.RenderPearlEarlyDisplayMixin",
+    "client.VulkanRenderPipelineMixin",
     "client.EntityRenderersThreadSafetyMixin",
     "compat.xaeros.XaeroScreenBaseMixin",
     "compat.xaeros.XaeroPauseScreenOverrideMixin"

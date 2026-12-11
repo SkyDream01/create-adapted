@@ -1,4 +1,8 @@
+#ifdef _FLW_VULKAN
+layout(std140, binding = 12) uniform _FlwLevelUniforms {
+#else
 layout(std140) uniform _FlwLevelUniforms {
+#endif
     vec4 flw_skyColor;
     vec4 flw_cloudColor;
 

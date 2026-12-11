@@ -1,10 +1,8 @@
 package dev.engine_room.flywheel.backend.compile.core;
 
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Consumer;
 
 import dev.engine_room.flywheel.backend.gl.shader.GlShader;
@@ -25,15 +23,8 @@ public class ShaderCache {
 			return cached.unwrap();
 		}
 
-		Compilation ctx = new Compilation();
-		ctx.version(glslVersion);
-		ctx.define(shaderType.define);
-
-		callback.accept(ctx);
-
-		expand(sourceComponents, ctx::appendComponent);
-
-		ShaderResult out = ctx.compile(shaderType, name);
+		var assembled = Compilation.assemble(glslVersion, shaderType, callback, sourceComponents);
+		ShaderResult out = assembled.compile(shaderType, name);
 		inner.put(key, out);
 		return out.unwrap();
 	}
@@ -45,22 +36,6 @@ public class ShaderCache {
 				.map(ShaderResult::unwrap)
 				.forEach(GlShader::delete);
 		inner.clear();
-	}
-
-	private static void expand(List<SourceComponent> rootSources, Consumer<SourceComponent> out) {
-		var included = new LinkedHashSet<SourceComponent>(); // use hash set to deduplicate. linked to preserve order
-		for (var component : rootSources) {
-			recursiveDepthFirstInclude(included, component);
-			included.add(component);
-		}
-		included.forEach(out);
-	}
-
-	private static void recursiveDepthFirstInclude(Set<SourceComponent> included, SourceComponent component) {
-		for (var include : component.included()) {
-			recursiveDepthFirstInclude(included, include);
-		}
-		included.addAll(component.included());
 	}
 
 	private record ShaderKey(GlslVersion glslVersion, ShaderType shaderType, String name) {

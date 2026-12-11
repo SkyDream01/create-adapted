@@ -10,13 +10,13 @@ layout (depth_greater) out float gl_FragDepth;
 #endif
 
 #ifdef _FLW_CRUMBLING
-uniform sampler2D _flw_crumblingTex;
+FLW_TEXTURE(16) uniform sampler2D _flw_crumblingTex;
 
-in vec2 _flw_crumblingTexCoord;
+FLW_LOCATION(10) in vec2 _flw_crumblingTexCoord;
 #endif
 
 #ifdef _FLW_DEBUG
-flat in uvec2 _flw_ids;
+FLW_LOCATION(9) flat in uvec2 _flw_ids;
 #endif
 
 #ifdef _FLW_OIT
@@ -66,7 +66,7 @@ out vec4 _flw_accumulate;
 
 #else
 
-out vec4 _flw_outputColor;
+FLW_LOCATION(0) out vec4 _flw_outputColor;
 
 #endif
 

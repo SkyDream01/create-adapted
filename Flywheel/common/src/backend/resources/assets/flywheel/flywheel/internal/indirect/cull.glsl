@@ -27,7 +27,9 @@ layout(std430, binding = _FLW_MATRIX_BUFFER_BINDING) restrict readonly buffer Ma
     Matrices _flw_matrices[];
 };
 
+#ifndef _FLW_VULKAN
 layout(binding = 0) uniform sampler2D _flw_depthPyramid;
+#endif
 
 // Disgustingly vectorized sphere frustum intersection taking advantage of ahead of time packing.
 // Only uses 6 fmas and some boolean ops.

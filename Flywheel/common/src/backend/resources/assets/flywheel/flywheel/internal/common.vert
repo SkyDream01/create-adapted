@@ -1,7 +1,8 @@
 #include "flywheel:internal/fog_distance.glsl"
+#include "flywheel:internal/io.glsl"
 
 #ifdef _FLW_CRUMBLING
-out vec2 _flw_crumblingTexCoord;
+FLW_LOCATION(10) out vec2 _flw_crumblingTexCoord;
 
 const int DOWN = 0;
 const int UP = 1;
@@ -72,11 +73,15 @@ mat3 _flw_normalMatrix;
 #endif
 
 #ifdef _FLW_DEBUG
-flat out uvec2 _flw_ids;
+FLW_LOCATION(9) flat out uvec2 _flw_ids;
 #endif
 
 void _flw_main(in FlwInstance instance, in uint stableInstanceID, in uint baseVertex) {
+    #ifdef _FLW_VULKAN
+    flw_vertexId = uint(gl_VertexIndex) - baseVertex;
+    #else
     flw_vertexId = gl_VertexID - baseVertex;
+    #endif
 
     _flw_layoutVertex();
     flw_instanceVertex(instance);

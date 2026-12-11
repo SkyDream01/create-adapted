@@ -185,7 +185,7 @@ public abstract class DrawManager<N extends AbstractInstancer<?>> {
 
 	public abstract void triggerFallback();
 
-	public abstract MeshPool meshPool();
+	public abstract @Nullable MeshPool meshPool();
 
 	public Map<InstancerKey<?>, N> instancers() {
 		return instancers;

@@ -1,16 +1,17 @@
 #include "flywheel:internal/material.glsl"
 #include "flywheel:internal/api_impl.glsl"
 #include "flywheel:internal/uniforms/uniforms.glsl"
+#include "flywheel:internal/io.glsl"
 
-in vec4 flw_vertexPos;
-in vec4 flw_vertexColor;
-in vec2 flw_vertexTexCoord;
-flat in ivec2 flw_vertexOverlay;
-in vec2 flw_vertexLight;
-in vec3 flw_vertexNormal;
+FLW_LOCATION(0) in vec4 flw_vertexPos;
+FLW_LOCATION(1) in vec4 flw_vertexColor;
+FLW_LOCATION(2) in vec2 flw_vertexTexCoord;
+FLW_LOCATION(3) flat in ivec2 flw_vertexOverlay;
+FLW_LOCATION(4) in vec2 flw_vertexLight;
+FLW_LOCATION(5) in vec3 flw_vertexNormal;
 
-in float flw_distance;
-in float flw_cylindricalDistance;
+FLW_LOCATION(6) in float flw_distance;
+FLW_LOCATION(7) in float flw_cylindricalDistance;
 
 // Match Minecraft 26.2: spherical environment fog, cylindrical distance fog.
 float _flw_linearFogFactor(float distance, vec2 range) {
@@ -36,6 +37,6 @@ vec4 flw_fragColor;
 ivec2 flw_fragOverlay;
 vec2 flw_fragLight;
 
-uniform sampler2D flw_diffuseTex;
-uniform sampler2D flw_overlayTex;
-uniform sampler2D flw_lightTex;
+FLW_TEXTURE(13) uniform sampler2D flw_diffuseTex;
+FLW_TEXTURE(14) uniform sampler2D flw_overlayTex;
+FLW_TEXTURE(15) uniform sampler2D flw_lightTex;

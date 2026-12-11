@@ -10,6 +10,7 @@ import dev.engine_room.flywheel.backend.engine.indirect.IndirectDrawManager;
 import dev.engine_room.flywheel.backend.engine.instancing.InstancedDrawManager;
 import dev.engine_room.flywheel.backend.gl.Driver;
 import dev.engine_room.flywheel.backend.gl.GlCompat;
+import dev.engine_room.flywheel.backend.vulkan.VulkanEngine;
 import dev.engine_room.flywheel.lib.backend.SimpleBackend;
 import dev.engine_room.flywheel.lib.util.ResourceUtil;
 import dev.engine_room.flywheel.lib.util.ShadersModHelper;
@@ -19,17 +20,19 @@ public final class Backends {
 	 * Use GPU instancing to render everything.
 	 */
 	public static final Backend INSTANCING = SimpleBackend.builder()
-			.engineFactory(level -> new EngineImpl(level, new InstancedDrawManager(InstancingPrograms.get()), 256))
+			.engineFactory(level -> VulkanEngine.isSupported(false) ? new VulkanEngine(level, false)
+					: new EngineImpl(level, new InstancedDrawManager(InstancingPrograms.get()), 256))
 			.priority(500)
-			.supported(() -> RenderSystem.tryGetDevice() != null && GlCompat.SUPPORTS_INSTANCING
-				&& InstancingPrograms.allLoaded() && !ShadersModHelper.isShaderPackInUse())
+			.supported(() -> !ShadersModHelper.isShaderPackInUse() && (VulkanEngine.isSupported(false)
+					|| RenderSystem.tryGetDevice() != null && GlCompat.SUPPORTS_INSTANCING && InstancingPrograms.allLoaded()))
 			.register(ResourceUtil.rl("instancing"));
 
 	/**
 	 * Use Compute shaders to cull instances.
 	 */
 	public static final Backend INDIRECT = SimpleBackend.builder()
-			.engineFactory(level -> new EngineImpl(level, new IndirectDrawManager(IndirectPrograms.get()), 256))
+			.engineFactory(level -> VulkanEngine.isSupported(true) ? new VulkanEngine(level, true)
+					: new EngineImpl(level, new IndirectDrawManager(IndirectPrograms.get()), 256))
 			.priority(() -> {
 				// Read from GlCompat in these provider because loading GlCompat
 				// at the same time the backends are registered causes GlCapabilities to be null.
@@ -40,8 +43,8 @@ public final class Backends {
 					return 1000;
 				}
 			})
-			.supported(() -> RenderSystem.tryGetDevice() != null && GlCompat.SUPPORTS_INDIRECT
-				&& IndirectPrograms.allLoaded() && !ShadersModHelper.isShaderPackInUse())
+			.supported(() -> !ShadersModHelper.isShaderPackInUse() && (VulkanEngine.isSupported(true)
+					|| RenderSystem.tryGetDevice() != null && GlCompat.SUPPORTS_INDIRECT && IndirectPrograms.allLoaded()))
 			.register(ResourceUtil.rl("indirect"));
 
 	private Backends() {

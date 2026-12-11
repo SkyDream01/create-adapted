@@ -9,6 +9,7 @@ import dev.engine_room.flywheel.api.event.ReloadLevelRendererEvent;
 import dev.engine_room.flywheel.backend.compile.FlwProgramsReloader;
 import dev.engine_room.flywheel.backend.engine.uniform.FrameUniforms;
 import dev.engine_room.flywheel.backend.engine.uniform.Uniforms;
+import dev.engine_room.flywheel.backend.vulkan.VulkanFrame;
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import dev.engine_room.flywheel.impl.event.RenderContextImpl;
 import dev.engine_room.flywheel.impl.event.LevelRenderMatrices;
@@ -43,6 +44,7 @@ public final class FlywheelNeoForge {
 				.getVersion();
 
 		IEventBus gameEventBus = NeoForge.EVENT_BUS;
+		VulkanFrame.enableLevelHook();
 
 		NeoForgeFlwConfig.INSTANCE.registerSpecs(modContainer);
 
@@ -106,7 +108,6 @@ public final class FlywheelNeoForge {
 		if (minecraft.level == null) {
 			return;
 		}
-
 		VisualizationManager manager = VisualizationManager.get(minecraft.level);
 		if (manager != null) {
 			// Sky passes may be omitted (e.g. Sodium fog culling underwater).

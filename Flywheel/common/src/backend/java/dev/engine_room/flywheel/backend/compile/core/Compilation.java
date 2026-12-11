@@ -3,7 +3,10 @@ package dev.engine_room.flywheel.backend.compile.core;
 import java.io.File;
 import java.io.FileWriter;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.function.Consumer;
 
 import org.lwjgl.opengl.GL20;
 
@@ -31,9 +34,34 @@ public class Compilation {
 	private final StringBuilder fullSource = new StringBuilder();
 	private int generatedLines = 0;
 
+	public static Compilation assemble(GlslVersion version, ShaderType type, Consumer<Compilation> configure, List<SourceComponent> sources) {
+		var compilation = new Compilation();
+		compilation.version(version);
+		compilation.define(type.define);
+		configure.accept(compilation);
+
+		var orderedSources = new LinkedHashSet<SourceComponent>();
+		for (var source : sources) {
+			include(orderedSources, source);
+		}
+		orderedSources.forEach(compilation::appendComponent);
+		return compilation;
+	}
+
+	private static void include(Set<SourceComponent> orderedSources, SourceComponent source) {
+		for (var dependency : source.included()) {
+			include(orderedSources, dependency);
+		}
+		orderedSources.add(source);
+	}
+
+	public String source() {
+		return fullSource.toString();
+	}
+
 	public ShaderResult compile(ShaderType shaderType, String name) {
 		int handle = GL20.glCreateShader(shaderType.glEnum);
-		var source = fullSource.toString();
+		var source = source();
 
 		GlCompat.safeShaderSource(handle, source);
 		GL20.glCompileShader(handle);

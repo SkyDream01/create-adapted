@@ -1,6 +1,10 @@
 // player.glsl - Holds uniforms for player state.
 
-layout (std140) uniform _FlwPlayerUniforms {
+#ifdef _FLW_VULKAN
+layout(std140, binding = 11) uniform _FlwPlayerUniforms {
+#else
+layout(std140) uniform _FlwPlayerUniforms {
+#endif
     vec4 _flw_eyePos;
 
     /** Alpha is 1 if any team color is present, 0 otherwise. */

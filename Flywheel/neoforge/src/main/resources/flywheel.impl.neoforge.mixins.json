@@ -2,9 +2,11 @@
   "required": true,
   "minVersion": "0.8",
   "package" : "dev.engine_room.flywheel.impl.mixin.neoforge",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_25",
   "refmap": "flywheel.refmap.json",
-  "client": [],
+  "client": [
+    "VulkanLevelRendererMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

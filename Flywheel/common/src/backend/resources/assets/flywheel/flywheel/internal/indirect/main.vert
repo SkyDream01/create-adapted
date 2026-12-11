@@ -19,9 +19,15 @@ layout(std430, binding = _FLW_MATRIX_BUFFER_BINDING) restrict buffer MatrixBuffe
 };
 #endif
 
+#ifdef _FLW_VULKAN
+layout(push_constant) uniform _FlwDrawParameters {
+    uint _flw_baseDraw;
+};
+#else
 uniform uint _flw_baseDraw;
+#endif
 
-flat out uvec2 _flw_packedMaterial;
+FLW_LOCATION(8) flat out uvec2 _flw_packedMaterial;
 
 #if __VERSION__ < 460
 #define flw_baseInstance gl_BaseInstanceARB
@@ -45,6 +51,8 @@ void main() {
 
     #ifdef _FLW_CRUMBLING
     uint instanceIndex = flw_baseInstance;
+    #elif defined(_FLW_VULKAN)
+    uint instanceIndex = _flw_instanceIndices[gl_InstanceIndex];
     #else
     uint instanceIndex = _flw_instanceIndices[flw_baseInstance + gl_InstanceID];
     #endif

@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import dev.engine_room.flywheel.api.Flywheel;
 import dev.engine_room.flywheel.backend.glsl.ShaderSources;
 import dev.engine_room.flywheel.backend.glsl.SourceComponent;
+import dev.engine_room.flywheel.backend.vulkan.VulkanEngine;
 import dev.engine_room.flywheel.lib.util.ResourceUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -29,6 +30,7 @@ public final class FlwPrograms {
 
 		var sources = new ShaderSources(resourceManager);
 		SOURCES = sources;
+		VulkanEngine.onResourceReload();
 
 		var fragmentComponentsHeader = sources.get(COMPONENTS_HEADER_FRAG);
 

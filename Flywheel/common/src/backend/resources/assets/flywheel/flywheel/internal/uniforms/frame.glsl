@@ -20,7 +20,11 @@ struct _FlwCullData {
     uint zZeroToOne;
 };
 
+#ifdef _FLW_VULKAN
+layout(std140, binding = 8) uniform _FlwFrameUniforms {
+#else
 layout(std140) uniform _FlwFrameUniforms {
+#endif
     FrustumPlanes flw_frustumPlanes;
 
     _FlwCullData _flw_cullData;
