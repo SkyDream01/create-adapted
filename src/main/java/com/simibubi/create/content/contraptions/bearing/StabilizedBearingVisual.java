@@ -12,6 +12,7 @@ import com.simibubi.create.foundation.render.AllInstanceTypes;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.FlatLit;
 import dev.engine_room.flywheel.lib.instance.InstanceTypes;
 import dev.engine_room.flywheel.lib.instance.OrientedInstance;
 import dev.engine_room.flywheel.lib.model.Models;
@@ -42,10 +43,8 @@ public class StabilizedBearingVisual extends ActorVisual {
         topInstance = instancerProvider.instancer(InstanceTypes.ORIENTED, Models.partial(AllPartialModels.BEARING_TOP))
 				.createInstance();
 
-		int blockLight = localBlockLight();
 		topInstance.position(movementContext.localPos)
 				.rotation(blockOrientation)
-				.light(blockLight, 0)
 				.setChanged();
 
 		shaft = instancerProvider.instancer(AllInstanceTypes.ROTATING, Models.partial(AllPartialModels.SHAFT_HALF))
@@ -57,8 +56,12 @@ public class StabilizedBearingVisual extends ActorVisual {
 			.setRotationOffset(KineticBlockEntityVisual.rotationOffset(blockState, axis, movementContext.localPos))
 			.setPosition(movementContext.localPos)
 			.rotateToFace(Direction.SOUTH, blockState.getValue(BlockStateProperties.FACING).getOpposite())
-			.light(blockLight, 0)
 			.setChanged();
+	}
+
+	@Override
+	protected void applyLight(int packedLight) {
+		FlatLit.relight(packedLight, topInstance, shaft);
 	}
 
 	@Override

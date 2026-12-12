@@ -80,6 +80,7 @@ public class ContraptionVisual<E extends AbstractContraptionEntity> extends Abst
 		var clientContraption = contraption.getOrCreateClientContraptionLazy();
 
 		setupStructure(clientContraption);
+		updateStructureLight(partialTick);
 		setupChildren(contraption, clientContraption, partialTick);
 	}
 
@@ -187,6 +188,7 @@ public class ContraptionVisual<E extends AbstractContraptionEntity> extends Abst
 			return;
 		}
 
+		visual.updateWorldLight(structure.light);
 		actors.add(visual);
 	}
 
@@ -212,7 +214,7 @@ public class ContraptionVisual<E extends AbstractContraptionEntity> extends Abst
 		var partialTick = context.partialTick();
 		setEmbeddingMatrices(partialTick);
 
-		checkAndUpdateLightSections();
+		checkAndUpdateLightSections(false);
 
 		var contraption = entity.getContraption();
 		var clientContraption = contraption.getOrCreateClientContraptionLazy();
@@ -221,8 +223,22 @@ public class ContraptionVisual<E extends AbstractContraptionEntity> extends Abst
 			setupStructure(clientContraption);
 		}
 
+		updateStructureLight(partialTick);
+
 		if (this.lastVersionChildren != clientContraption.childrenVersion()) {
 			setupChildren(contraption, clientContraption, partialTick);
+		}
+	}
+
+	private void updateStructureLight(float partialTick) {
+		// The virtual level has no sky. Give the mesh the same world light as its
+		// block entities even when Flywheel cannot sample an embedded light section.
+		int light = ContraptionEntityRenderer.getRealLevelLight(entity, partialTick);
+		if (structure.light != light) {
+			structure.light(light);
+			structure.setChanged();
+			for (ActorVisual actor : actors)
+				actor.updateWorldLight(light);
 		}
 	}
 
@@ -253,10 +269,11 @@ public class ContraptionVisual<E extends AbstractContraptionEntity> extends Abst
 	@Override
 	public void setSectionCollector(SectionCollector collector) {
 		this.sectionCollector = collector;
-		checkAndUpdateLightSections();
+		// Zero is a valid packed section position. Always publish the initial bounds.
+		checkAndUpdateLightSections(true);
 	}
 
-	private void checkAndUpdateLightSections() {
+	private void checkAndUpdateLightSections(boolean force) {
 		var boundingBox = entity.getBoundingBox();
 
 		var minSectionX = SectionPos.blockToSectionCoord(Mth.floor(boundingBox.minX) - lightPaddingBlocks);
@@ -266,7 +283,7 @@ public class ContraptionVisual<E extends AbstractContraptionEntity> extends Abst
 		int maxSectionY = SectionPos.blockToSectionCoord(Mth.ceil(boundingBox.maxY) + lightPaddingBlocks);
 		int maxSectionZ = SectionPos.blockToSectionCoord(Mth.ceil(boundingBox.maxZ) + lightPaddingBlocks);
 
-		if (minSection == SectionPos.asLong(minSectionX, minSectionY, minSectionZ) && maxSection == SectionPos.asLong(maxSectionX, maxSectionY, maxSectionZ)) {
+		if (!force && minSection == SectionPos.asLong(minSectionX, minSectionY, minSectionZ) && maxSection == SectionPos.asLong(maxSectionX, maxSectionY, maxSectionZ)) {
 			return;
 		}
 

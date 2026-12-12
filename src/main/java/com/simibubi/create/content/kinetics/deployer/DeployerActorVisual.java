@@ -15,6 +15,7 @@ import com.simibubi.create.foundation.render.AllInstanceTypes;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.FlatLit;
 import dev.engine_room.flywheel.lib.instance.InstanceTypes;
 import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.model.Models;
@@ -68,12 +69,9 @@ public class DeployerActorVisual extends ActorVisual {
 			.createInstance()
 			.rotateToFace(axis);
 
-        int blockLight = localBlockLight();
-
         shaft.setRotationAxis(axis)
 			.setRotationOffset(KineticBlockEntityVisual.rotationOffset(state, axis, context.localPos))
 			.setPosition(context.localPos)
-			.light(blockLight, 0)
 			.setChanged();
 
 		pole.translate(context.localPos)
@@ -82,7 +80,6 @@ public class DeployerActorVisual extends ActorVisual {
 			.rotate(xRot * Mth.DEG_TO_RAD, Direction.EAST)
 			.rotate(zRot * Mth.DEG_TO_RAD, Direction.SOUTH)
 			.uncenter()
-			.light(blockLight, 0)
 			.setChanged();
 
 		basePoleTransform = new Matrix4f(pole.pose);
@@ -92,10 +89,14 @@ public class DeployerActorVisual extends ActorVisual {
 			.rotate(yRot * Mth.DEG_TO_RAD, Direction.UP)
 			.rotate(xRot * Mth.DEG_TO_RAD, Direction.EAST)
 			.uncenter()
-			.light(blockLight, 0)
 			.setChanged();
 
 		baseHandTransform = new Matrix4f(hand.pose);
+	}
+
+	@Override
+	protected void applyLight(int packedLight) {
+		FlatLit.relight(packedLight, shaft, pole, hand);
 	}
 
     @Override

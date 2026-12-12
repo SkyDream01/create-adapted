@@ -5,6 +5,7 @@ import com.simibubi.create.content.contraptions.render.ActorVisual;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.FlatLit;
 import net.createmod.catnip.api.client.animation.AnimationTickHolder;
 import net.createmod.catnip.api.animation.LerpedFloat;
 
@@ -16,9 +17,11 @@ public class PSIActorVisual extends ActorVisual {
 		super(context, world, movementContext);
 
 		instance = new PIInstance(context.instancerProvider(), movementContext.state, movementContext.localPos, false);
+	}
 
-		instance.middle.light(localBlockLight(), 0);
-		instance.top.light(localBlockLight(), 0);
+	@Override
+	protected void applyLight(int packedLight) {
+		FlatLit.relight(packedLight, instance.middle, instance.top);
 	}
 
 	@Override

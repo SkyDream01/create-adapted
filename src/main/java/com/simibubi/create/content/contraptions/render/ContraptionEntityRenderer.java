@@ -196,7 +196,7 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity>
 	private static int getContraptionBlockLight(AbstractContraptionEntity entity, VirtualRenderWorld renderWorld,
 		BlockPos localPos, float partialTicks) {
 		int virtualLight = LightCoordsUtil.getLightCoords(renderWorld, localPos);
-		int realLight = getRealLevelLight(entity, localPos, partialTicks);
+		int realLight = getRealLevelLight(entity, partialTicks);
 		return maxLight(virtualLight, realLight);
 	}
 
@@ -208,7 +208,7 @@ public class ContraptionEntityRenderer<C extends AbstractContraptionEntity>
 		return state;
 	}
 
-	private static int getRealLevelLight(AbstractContraptionEntity entity, BlockPos localPos, float partialTicks) {
+	static int getRealLevelLight(AbstractContraptionEntity entity, float partialTicks) {
 		// Keep the outside-world light stable across the whole moving structure. Sampling
 		// every transformed block independently makes sails and other repeated blocks
 		// flash one at a time whenever they cross a light-cell boundary. Light sources

@@ -6,6 +6,7 @@ import com.simibubi.create.content.contraptions.render.ActorVisual;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.FlatLit;
 import dev.engine_room.flywheel.lib.instance.InstanceTypes;
 import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.model.Models;
@@ -42,7 +43,6 @@ public class HarvesterActorVisual extends ActorVisual {
 
         horizontalAngle = facing.toYRot() + ((facing.getAxis() == Direction.Axis.X) ? 180 : 0);
 
-		harvester.light(localBlockLight(), 0);
 		harvester.setChanged();
 	}
 
@@ -56,6 +56,11 @@ public class HarvesterActorVisual extends ActorVisual {
 
 	protected double getRadius() {
 		return 6.5;
+	}
+
+	@Override
+	protected void applyLight(int packedLight) {
+		FlatLit.relight(packedLight, harvester);
 	}
 
 	@Override

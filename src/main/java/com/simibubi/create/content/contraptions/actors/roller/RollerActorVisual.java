@@ -6,6 +6,7 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.FlatLit;
 import dev.engine_room.flywheel.lib.instance.InstanceTypes;
 import dev.engine_room.flywheel.lib.instance.TransformedInstance;
 import dev.engine_room.flywheel.lib.model.Models;
@@ -22,7 +23,12 @@ public class RollerActorVisual extends HarvesterActorVisual {
 
 		frame = instancerProvider.instancer(InstanceTypes.TRANSFORMED, Models.partial(AllPartialModels.ROLLER_FRAME))
 			.createInstance();
-		frame.light(localBlockLight(), 0);
+	}
+
+	@Override
+	protected void applyLight(int packedLight) {
+		super.applyLight(packedLight);
+		FlatLit.relight(packedLight, frame);
 	}
 
 	@Override

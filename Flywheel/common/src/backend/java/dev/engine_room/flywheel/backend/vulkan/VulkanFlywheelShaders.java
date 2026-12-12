@@ -22,20 +22,25 @@ final class VulkanFlywheelShaders {
 	static String vertex(InstanceType<?> instanceType, Material material, boolean embedded) {
 		var sources = FlwPrograms.SOURCES;
 		return Compilation.assemble(GlslVersion.V460, ShaderType.VERTEX, compilation -> {
-			compilation.define("_FLW_VULKAN");
-			if (embedded) {
-				compilation.define("FLW_EMBEDDED");
-			}
+			defineContext(compilation, embedded);
 		}, List.of(sources.get(ResourceUtil.rl("internal/api_impl.vert")), new InstanceStructComponent(instanceType),
 				sources.get(instanceType.vertexShader()), sources.get(material.shaders().vertexSource()),
 				sources.get(InternalVertex.LAYOUT_SHADER), new SsboInstanceComponent(instanceType),
 				sources.get(ResourceUtil.rl("internal/indirect/main.vert")))).source();
 	}
 
-	static String fragment(Material material) {
+	private static void defineContext(Compilation compilation, boolean embedded) {
+		compilation.define("_FLW_VULKAN");
+		// Embedded transforms and world-light sampling must agree across both stages.
+		if (embedded) {
+			compilation.define("FLW_EMBEDDED");
+		}
+	}
+
+	static String fragment(Material material, boolean embedded) {
 		var sources = FlwPrograms.SOURCES;
 		return Compilation.assemble(GlslVersion.V460, ShaderType.FRAGMENT, compilation -> {
-			compilation.define("_FLW_VULKAN");
+			defineContext(compilation, embedded);
 			BackendConfig.INSTANCE.lightSmoothness().onCompile(compilation);
 			if (material.cutout() != CutoutShaders.OFF) {
 				compilation.define("_FLW_USE_DISCARD");

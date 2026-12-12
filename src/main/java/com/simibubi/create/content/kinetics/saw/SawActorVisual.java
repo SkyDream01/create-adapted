@@ -7,6 +7,7 @@ import com.simibubi.create.content.kinetics.base.RotatingInstance;
 import com.simibubi.create.foundation.virtualWorld.VirtualRenderWorld;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.FlatLit;
 
 public class SawActorVisual extends ActorVisual {
 	private final RotatingInstance shaft;
@@ -22,8 +23,12 @@ public class SawActorVisual extends ActorVisual {
 		shaft.setRotationAxis(axis)
 			.setRotationOffset(KineticBlockEntityVisual.rotationOffset(state, axis, localPos))
 			.setPosition(localPos)
-			.light(localBlockLight(), 0)
 			.setChanged();
+	}
+
+	@Override
+	protected void applyLight(int packedLight) {
+		FlatLit.relight(packedLight, shaft);
 	}
 
 	@Override

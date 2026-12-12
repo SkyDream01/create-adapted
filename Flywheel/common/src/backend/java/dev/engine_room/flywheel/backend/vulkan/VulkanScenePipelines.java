@@ -120,7 +120,7 @@ final class VulkanScenePipelines {
 		long vertex = VulkanShader.compile(vk, shaderc_glsl_vertex_shader, type.vertexShader().toString(), VulkanFlywheelShaders.vertex(type, material, embedded));
 		long fragment = 0;
 		try {
-			fragment = VulkanShader.compile(vk, shaderc_glsl_fragment_shader, material.shaders().fragmentSource().toString(), VulkanFlywheelShaders.fragment(material));
+			fragment = VulkanShader.compile(vk, shaderc_glsl_fragment_shader, material.shaders().fragmentSource().toString(), VulkanFlywheelShaders.fragment(material, embedded));
 			return VulkanGraphicsPipeline.create(target, vk, graphicsLayout, material, vertex, fragment, InternalVertex.ATTRIBUTES.size());
 		} finally {
 			vkDestroyShaderModule(vk, fragment, null);

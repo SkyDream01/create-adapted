@@ -5,6 +5,7 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import dev.engine_room.flywheel.api.instance.InstancerProvider;
 import dev.engine_room.flywheel.api.visual.Visual;
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 
@@ -30,6 +31,13 @@ public abstract class ActorVisual implements Visual {
     protected int localBlockLight() {
         return simulationWorld.getBrightness(LightLayer.BLOCK, context.localPos);
     }
+
+	final void updateWorldLight(int worldLight) {
+		int block = Math.max(localBlockLight(), LightCoordsUtil.block(worldLight));
+		applyLight(LightCoordsUtil.pack(block, LightCoordsUtil.sky(worldLight)));
+	}
+
+	protected void applyLight(int packedLight) { }
 
 	public void update(float partialTick) {
 	}
